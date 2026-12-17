@@ -362,7 +362,7 @@ with st.sidebar:
     else:
         st.warning("⚠️ General model not loaded")
     if conditional_bundle is not None:
-        st.success(f"✅ Conditional model loaded (epoch {conditional_bundle[2]})")
+        st.success("✅ Conditional model loaded")
     else:
         st.warning("⚠️ Conditional model not loaded")
     st.title("🧬 PGD-Diff")
@@ -468,7 +468,7 @@ elif page == "🎯 Tissue-Targeted Generation":
         tissue, epoch_c = result["tissue"], result["epoch"]
         st.success(
             f"Successfully generated {len(sequences)} sequences for "
-            f"{TISSUE_LABELS[tissue]} (Prefix+MLP epoch {epoch_c}, seed {result['seed']})."
+            f"{TISSUE_LABELS[tissue]} (seed {result['seed']})."
         )
         df_out = pd.DataFrame({
             "Sequence ID": [f"{tissue}_{i:04d}" for i in range(1, len(sequences) + 1)],
