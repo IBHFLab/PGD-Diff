@@ -370,7 +370,7 @@ with st.sidebar:
         "Select Module:",
         [
             "🎯 Broad-Spectrum Generation",
-            "🎯 Tissue-Targeted Generation",
+            "🎯 Tissue-Associated Generation",
             "📊 Physicochemical Visualization",
             "📖 About Model",
             "📥 Dataset Download",
@@ -426,7 +426,7 @@ if page == "🎯 Broad-Spectrum Generation":
             )
 
 # ================= Page 2: Tissue-targeted generation =================
-elif page == "🎯 Tissue-Targeted Generation":
+elif page == "🎯 Tissue-Associated Generation":
     st.title("🎯 Tissue-Targeted Anticancer Peptide Generation")
     st.write("Select a cancer tissue type and set the parameters for candidate sequences.")
     col1, col2 = st.columns(2)
