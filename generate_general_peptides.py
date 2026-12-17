@@ -116,6 +116,22 @@ def generate_lengths(distribution, num_sequences):
     return length_list
 
 
+def _align_legacy_node_norm(state_dict, model):
+    """Align torch_geometric LayerNorm affine params across versions.
+
+    torch_geometric 2.0.x stored EGCL node_norm weight/bias as shape [1];
+    newer versions expect [hidden_dim]. A scalar is broadcast over channels, so
+    expanding it to the model's shape preserves the forward computation.
+    """
+    target = model.state_dict()
+    for key, value in list(state_dict.items()):
+        if '.node_norm.' in key and key in target and value.numel() == 1:
+            expected = target[key]
+            if tuple(value.shape) != tuple(expected.shape):
+                state_dict[key] = value.reshape(1).expand_as(expected).clone()
+    return state_dict
+
+
 def load_model(checkpoint_path, model_config):
     """加载预训练通用 PGD-Diff 模型（严格匹配检查点状态字典）"""
     try:
@@ -129,6 +145,7 @@ def load_model(checkpoint_path, model_config):
 
         checkpoint = torch.load(str(ckpt_path), map_location='cpu', weights_only=False)
         state_dict = checkpoint['state_dict'] if isinstance(checkpoint, dict) and 'state_dict' in checkpoint else checkpoint
+        state_dict = _align_legacy_node_norm(state_dict, model)
         model.load_state_dict(state_dict, strict=True)
         model.eval()
         for p in model.parameters():

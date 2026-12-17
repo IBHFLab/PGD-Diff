@@ -103,6 +103,22 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def _align_legacy_node_norm(state_dict, model):
+    """Expand torch_geometric 2.0.x scalar node_norm params to the model shape.
+
+    torch_geometric 2.0.1 stored LayerNorm weight/bias as shape [1]; newer
+    versions use [hidden_dim]. Scalar broadcasting is mathematically identical,
+    so expanding the checkpoint value keeps outputs unchanged.
+    """
+    target = model.state_dict()
+    for key, value in list(state_dict.items()):
+        if '.node_norm.' in key and key in target and value.numel() == 1:
+            expected = target[key]
+            if tuple(value.shape) != tuple(expected.shape):
+                state_dict[key] = value.reshape(1).expand_as(expected).clone()
+    return state_dict
+
+
 def load_models(backbone_path, checkpoint_path, device):
     """加载冻结骨干、注入并加载每层 K/V prefix 与 residual MLP head。"""
     backbone_path = Path(backbone_path).resolve()
@@ -117,6 +133,7 @@ def load_models(backbone_path, checkpoint_path, device):
         temperature=.1, learning_rate_struct=.001, learning_rate_seq=.001, learning_rate_cont=.001)
     original = torch.load(str(backbone_path), map_location='cpu', weights_only=False)
     original_state = original['state_dict'] if isinstance(original, dict) and 'state_dict' in original else original
+    original_state = _align_legacy_node_norm(original_state, model)
     model.load_state_dict(original_state, strict=True)
     for p in model.parameters():
         p.requires_grad_(False)

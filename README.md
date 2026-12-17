@@ -19,6 +19,8 @@ Run the commands below from the repository root with `pgddiff` active. The proje
 
 General training also uses an online ESMC feature worker. It requires a separate `esm` environment and local ESMC-600M weights. Set `PGD_ESMC_PYTHON` and `PGD_ESMC_WEIGHTS` to override the defaults in `util/runtime/esmc_feature_client.py`.
 
+Checkpoint compatibility: the released checkpoints were trained with `torch_geometric==2.0.1`, which stores EGCL `node_norm` affine parameters with shape `[1]`. Newer `torch_geometric` versions expect `[hidden_dim]`. Both generation loaders automatically expand scalar `node_norm` values to the model shape (broadcasting-equivalent), so no `torch_geometric` version pin is required.
+
 ---
 
 ## 1. Training
@@ -165,3 +167,7 @@ They should not be considered experimentally validated peptides or guaranteed to
 Experimental validation and appropriate safety assessment are required before any biological application.
 
 ---
+
+## 📄 License
+
+Please refer to the repository license for information about permitted use, modification, and redistribution.
