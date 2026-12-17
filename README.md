@@ -165,7 +165,3 @@ They should not be considered experimentally validated peptides or guaranteed to
 Experimental validation and appropriate safety assessment are required before any biological application.
 
 ---
-
-## 📄 License
-
-Please refer to the repository license for information about permitted use, modification, and redistribution.
