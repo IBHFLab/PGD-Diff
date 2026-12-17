@@ -57,30 +57,72 @@ st.set_page_config(
 
 
 def add_custom_css():
-    st.markdown(
-        """
-        <style>
-        .stButton > button {
-            background: linear-gradient(135deg, #00CED1 0%, #4A90E2 100%);
-            color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: all 0.3s ease;
+    custom_css = """
+    <style>
+    .stButton > button, .stDownloadButton > button {
+        background: linear-gradient(135deg, #00CED1 0%, #4A90E2 100%);
+        color: white;
+        border: none;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    .stButton > button:hover, .stDownloadButton > button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 206, 209, 0.4);
+    }
+    .stTextInput input, .stTextArea textarea, .stSelectbox [data-baseweb="select"] > div,
+    .stNumberInput input {
+        border-radius: 8px;
+        border: 1px solid #444;
+        background-color: #262730;
+        color: #E0E0E0;
+    }
+    [data-testid="stDataFrame"] {
+        background-color: #1E1E1E;
+        border-radius: 12px;
+        padding: 10px;
+        border: 1px solid #333;
+    }
+    [data-testid="stSidebar"] {
+        background-color: #181818;
+    }
+    [data-testid="stSidebar"] :is(p, h1, label) {
+        color: #FFFFFF !important;
+    }
+    [data-testid="stSidebar"] h1 {
+        font-size: 28px !important;
+        margin-bottom: 20px !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label p {
+        font-size: 18px !important;
+        line-height: 1.5 !important;
+        padding-left: 5px !important;
+    }
+    [data-testid="stSidebar"] label p {
+        font-size: 16px !important;
+        margin-block: 8px !important;
+    }
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        align-items: center;
+    }
+    [data-testid="stSidebar"] [data-testid="stAlert"] {
+        border: 1px solid #ffffff24;
+        border-radius: 8px;
+    }
+    .stNumberInput input, .stTextArea textarea {
+        -webkit-text-fill-color: #E0E0E0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .stButton > button, .stDownloadButton > button {
+            transition: none;
+            transform: none !important;
         }
-        .stButton > button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0, 206, 209, 0.4);
-        }
-        [data-testid="stDataFrame"] {
-            border-radius: 12px;
-            padding: 10px;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
+    }
+    </style>
+    """
+    st.markdown(custom_css, unsafe_allow_html=True)
 
 
 add_custom_css()
@@ -309,7 +351,6 @@ general_model, general_error = load_general_model()
 conditional_bundle, conditional_error = load_conditional_model()
 
 with st.sidebar:
-    st.title("🧬 PGD-Diff")
     if general_model is not None:
         st.success("✅ General model loaded")
     else:
@@ -318,6 +359,7 @@ with st.sidebar:
         st.success(f"✅ Conditional model loaded (epoch {conditional_bundle[2]})")
     else:
         st.warning("⚠️ Conditional model not loaded")
+    st.title("🧬 PGD-Diff")
     page = st.radio(
         "Select Module:",
         [
@@ -333,16 +375,12 @@ with st.sidebar:
 # ================= Page 1: Broad-spectrum generation =================
 if page == "🎯 Broad-Spectrum Generation":
     st.title("🎯 Broad-Spectrum Anticancer Peptide Generation")
-    st.write(
-        "Generate peptides with the frozen general PGD-Diff generator "
-        "(`weights/generators/PGD-Diff.ckpt`)."
-    )
-    col1, col2, col3 = st.columns(3)
+    st.write("Choose a peptide length and the number of candidate sequences.")
+    col1, col2 = st.columns(2)
     with col1:
         length = st.slider("Peptide Length", min_value=5, max_value=50, value=15, key="gen_len")
-    with col2:
         num = st.slider("Number of Sequences", min_value=1, max_value=20, value=5, key="gen_num")
-    with col3:
+    with col2:
         seed = st.number_input("Random Seed", min_value=0, max_value=10**9, value=2026, key="gen_seed")
 
     if st.button("🚀 Generate Sequences"):
@@ -384,23 +422,20 @@ if page == "🎯 Broad-Spectrum Generation":
 # ================= Page 2: Tissue-targeted generation =================
 elif page == "🎯 Tissue-Targeted Generation":
     st.title("🎯 Tissue-Targeted Anticancer Peptide Generation")
-    st.write(
-        "Tissue-conditioned generation with the frozen PGD-Diff backbone plus trained "
-        "per-layer K/V prefixes and terminal residual MLP (`weights/conditional/Prefix_MLP.pt`)."
-    )
-    col1, col2, col3, col4 = st.columns(4)
+    st.write("Select a cancer tissue type and set the parameters for candidate sequences.")
+    col1, col2 = st.columns(2)
     with col1:
         tissue = st.selectbox(
-            "Target Tissue",
+            "Select Cancer Tissue Type",
             TISSUES,
             format_func=lambda t: TISSUE_LABELS[t],
             key="cond_tissue",
         )
     with col2:
         length = st.slider("Peptide Length", min_value=5, max_value=50, value=20, key="cond_len")
-    with col3:
+    with col1:
         num = st.slider("Number of Sequences", min_value=1, max_value=20, value=5, key="cond_num")
-    with col4:
+    with col2:
         seed = st.number_input("Random Seed", min_value=0, max_value=10**9, value=42, key="cond_seed")
 
     if st.button("🚀 Generate Targeted Sequences"):
@@ -491,6 +526,7 @@ elif page == "📖 About Model":
           Cervix, Liver, Lung, Prostate, Skin.
         """
     )
+    st.subheader("Model Architecture")
     image_path = PROJECT_ROOT / "images" / "Figure 1.tif"
     if image_path.exists():
         st.image(str(image_path), caption="Architecture of the PGD-Diff Framework", width=800)
@@ -564,6 +600,9 @@ elif page == "📞 Contact Us":
     col1, col2 = st.columns(2)
     with col1:
         st.subheader("👨‍🏫 Principal Investigator")
+        photo = PROJECT_ROOT / "images" / "liangPic.png"
+        if photo.is_file():
+            st.image(str(photo), width=150)
         st.markdown(
             """
             **Professor Guizhao Liang**  
@@ -579,6 +618,9 @@ elif page == "📞 Contact Us":
         )
     with col2:
         st.subheader("👨‍💻 Developer")
+        photo = PROJECT_ROOT / "images" / "xiaoPic.jpg"
+        if photo.is_file():
+            st.image(str(photo), width=150)
         st.markdown(
             """
             **Xiao Liang**  
