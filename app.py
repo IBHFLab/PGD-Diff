@@ -107,9 +107,15 @@ def add_custom_css():
     [data-testid="stSidebar"] [role="radiogroup"] label {
         align-items: center;
     }
-    [data-testid="stSidebar"] [data-testid="stAlert"] {
-        border: 1px solid #ffffff24;
+    /* Keep status messages legible independently of the sidebar theme. */
+    [data-testid="stSidebar"] [data-testid="stAlert"],
+    [data-testid="stSidebar"] [role="alert"] {
+        background-color: #fff !important;
         border-radius: 8px;
+    }
+    [data-testid="stSidebar"] :is([data-testid="stAlert"], [role="alert"]) :is(p, span, strong) {
+        color: #111 !important;
+        -webkit-text-fill-color: #111;
     }
     .stNumberInput input, .stTextArea textarea {
         -webkit-text-fill-color: #E0E0E0;
