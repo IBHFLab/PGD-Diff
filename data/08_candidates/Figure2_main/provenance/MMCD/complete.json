@@ -1,0 +1,13 @@
+{
+  "n": 10000,
+  "unique": 10000,
+  "seconds": 31123.277583072002,
+  "mean_seconds": 3.1123277583072,
+  "projected_10000_hours": 8.645354884186668,
+  "epoch_completed": 200,
+  "diffusion_timesteps": 200,
+  "device": "cpu",
+  "threads": 1,
+  "checkpoint_sha256": "7bae14008262c55102724c7fc33b2277115e41a7d37833d426d337f251e15207",
+  "sampler": "Native denoise_seq_sample; no reduced timesteps; no activity filtering"
+}

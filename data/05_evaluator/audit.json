@@ -1,0 +1,40 @@
+{
+  "original_counts": {
+    "1": 1068,
+    "0": 458
+  },
+  "removed_counts": {
+    "1": 38,
+    "0": 65
+  },
+  "retained_counts": {
+    "1": 1030,
+    "0": 393
+  },
+  "counts": {
+    "train": {
+      "1": 726,
+      "0": 272
+    },
+    "validation": {
+      "1": 144,
+      "0": 66
+    },
+    "test": {
+      "1": 160,
+      "0": 55
+    }
+  },
+  "removed_total": 103,
+  "retained_total": 1423,
+  "remaining_exact_overlap": 0,
+  "remaining_prior_CDHIT90_hits": 13,
+  "split_policy": "Preserve all original family roles; no reshuffling or reassignment",
+  "generator_manifest_sha256": "be238b559ed0dab2ed844f8b025f1ded17f03a1c8c412f084570a7132ccf2c54",
+  "source_manifest_sha256": "e70d4e0a0462d901fa9846a0d58f20b633951885a2fb9e4ebb0340c75acef479",
+  "filtered_manifest_sha256": "d0d7d2fc71159c28b905f04a3200b9d7aaa683b2583f824f1be279a7b52de23e",
+  "limits": [
+    "Exact non-overlap only; remaining similarity hits are reported, not silently removed.",
+    "Historical validation/test data were inspected previously; not pristine external confirmation."
+  ]
+}

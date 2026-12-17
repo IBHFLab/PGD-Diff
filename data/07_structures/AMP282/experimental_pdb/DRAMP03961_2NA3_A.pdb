@@ -1,0 +1,53 @@
+EXPDTA    SOLUTION NMR
+REMARK AMP source IDs DRAMP03961; RCSB 2NA3; label_asym A; auth_asym A; model 1
+REMARK EXPERIMENT SOLUTION NMR; source coordinates unchanged; backbone-only export
+ATOM      1  N   LYS A   1       1.329   0.000   0.000  1.00  0.00           N
+ATOM      2  CA  LYS A   1       2.094  -0.002  -1.241  1.00  0.00           C
+ATOM      3  C   LYS A   1       3.184  -1.068  -1.207  1.00  0.00           C
+ATOM      4  O   LYS A   1       4.093  -1.013  -0.378  1.00  0.00           O
+ATOM      5  N   ARG A   2       3.087  -2.036  -2.112  1.00  0.00           N
+ATOM      6  CA  ARG A   2       4.065  -3.115  -2.185  1.00  0.00           C
+ATOM      7  C   ARG A   2       5.234  -2.730  -3.087  1.00  0.00           C
+ATOM      8  O   ARG A   2       5.063  -2.535  -4.291  1.00  0.00           O
+ATOM      9  N   ILE A   3       6.419  -2.620  -2.496  1.00  0.00           N
+ATOM     10  CA  ILE A   3       7.615  -2.259  -3.247  1.00  0.00           C
+ATOM     11  C   ILE A   3       8.428  -3.495  -3.615  1.00  0.00           C
+ATOM     12  O   ILE A   3       9.437  -3.403  -4.314  1.00  0.00           O
+ATOM     13  N   VAL A   4       7.980  -4.654  -3.141  1.00  0.00           N
+ATOM     14  CA  VAL A   4       8.664  -5.910  -3.423  1.00  0.00           C
+ATOM     15  C   VAL A   4       8.796  -6.140  -4.924  1.00  0.00           C
+ATOM     16  O   VAL A   4       9.750  -6.767  -5.384  1.00  0.00           O
+ATOM     17  N   GLN A   5       7.833  -5.626  -5.682  1.00  0.00           N
+ATOM     18  CA  GLN A   5       7.842  -5.776  -7.133  1.00  0.00           C
+ATOM     19  C   GLN A   5       9.028  -5.040  -7.748  1.00  0.00           C
+ATOM     20  O   GLN A   5       9.497  -5.393  -8.831  1.00  0.00           O
+ATOM     21  N   ARG A   6       9.508  -4.015  -7.052  1.00  0.00           N
+ATOM     22  CA  ARG A   6      10.638  -3.228  -7.531  1.00  0.00           C
+ATOM     23  C   ARG A   6      11.943  -4.004  -7.381  1.00  0.00           C
+ATOM     24  O   ARG A   6      12.826  -3.923  -8.236  1.00  0.00           O
+ATOM     25  N   ILE A   7      12.058  -4.754  -6.290  1.00  0.00           N
+ATOM     26  CA  ILE A   7      13.255  -5.544  -6.030  1.00  0.00           C
+ATOM     27  C   ILE A   7      13.248  -6.835  -6.841  1.00  0.00           C
+ATOM     28  O   ILE A   7      14.183  -7.115  -7.592  1.00  0.00           O
+ATOM     29  N   LYS A   8      12.187  -7.620  -6.686  1.00  0.00           N
+ATOM     30  CA  LYS A   8      12.056  -8.881  -7.406  1.00  0.00           C
+ATOM     31  C   LYS A   8      12.265  -8.677  -8.903  1.00  0.00           C
+ATOM     32  O   LYS A   8      12.737  -9.574  -9.602  1.00  0.00           O
+ATOM     33  N   ASP A   9      11.912  -7.492  -9.389  1.00  0.00           N
+ATOM     34  CA  ASP A   9      12.063  -7.169 -10.803  1.00  0.00           C
+ATOM     35  C   ASP A   9      13.448  -6.593 -11.084  1.00  0.00           C
+ATOM     36  O   ASP A   9      13.978  -6.731 -12.187  1.00  0.00           O
+ATOM     37  N   PHE A  10      14.028  -5.945 -10.079  1.00  0.00           N
+ATOM     38  CA  PHE A  10      15.350  -5.345 -10.218  1.00  0.00           C
+ATOM     39  C   PHE A  10      16.408  -6.414 -10.477  1.00  0.00           C
+ATOM     40  O   PHE A  10      17.341  -6.205 -11.252  1.00  0.00           O
+ATOM     41  N   LEU A  11      16.255  -7.560  -9.822  1.00  0.00           N
+ATOM     42  CA  LEU A  11      17.196  -8.663  -9.979  1.00  0.00           C
+ATOM     43  C   LEU A  11      17.052  -9.310 -11.353  1.00  0.00           C
+ATOM     44  O   LEU A  11      16.132  -8.991 -12.107  1.00  0.00           O
+ATOM     45  N   ARG A  12      17.965 -10.222 -11.671  1.00  0.00           N
+ATOM     46  CA  ARG A  12      17.938 -10.915 -12.953  1.00  0.00           C
+ATOM     47  C   ARG A  12      17.385 -12.328 -12.796  1.00  0.00           C
+ATOM     48  O   ARG A  12      17.110 -13.011 -13.783  1.00  0.00           O
+TER
+END

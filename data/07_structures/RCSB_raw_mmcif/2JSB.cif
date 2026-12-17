@@ -1,0 +1,1141 @@
+data_2JSB
+# 
+_entry.id   2JSB 
+# 
+_audit_conform.dict_name       mmcif_pdbx.dic 
+_audit_conform.dict_version    5.399 
+_audit_conform.dict_location   http://mmcif.pdb.org/dictionaries/ascii/mmcif_pdbx.dic 
+# 
+loop_
+_database_2.database_id 
+_database_2.database_code 
+_database_2.pdbx_database_accession 
+_database_2.pdbx_DOI 
+PDB   2JSB         pdb_00002jsb 10.2210/pdb2jsb/pdb 
+RCSB  RCSB100227   ?            ?                   
+WWPDB D_1000100227 ?            ?                   
+BMRB  15359        ?            10.13018/BMR15359   
+# 
+loop_
+_pdbx_audit_revision_history.ordinal 
+_pdbx_audit_revision_history.data_content_type 
+_pdbx_audit_revision_history.major_revision 
+_pdbx_audit_revision_history.minor_revision 
+_pdbx_audit_revision_history.revision_date 
+1 'Structure model' 1 0 2008-02-05 
+2 'Structure model' 1 1 2011-07-13 
+3 'Structure model' 1 2 2020-02-19 
+4 'Structure model' 1 3 2024-11-20 
+# 
+_pdbx_audit_revision_details.ordinal             1 
+_pdbx_audit_revision_details.revision_ordinal    1 
+_pdbx_audit_revision_details.data_content_type   'Structure model' 
+_pdbx_audit_revision_details.provider            repository 
+_pdbx_audit_revision_details.type                'Initial release' 
+_pdbx_audit_revision_details.description         ? 
+_pdbx_audit_revision_details.details             ? 
+# 
+loop_
+_pdbx_audit_revision_group.ordinal 
+_pdbx_audit_revision_group.revision_ordinal 
+_pdbx_audit_revision_group.data_content_type 
+_pdbx_audit_revision_group.group 
+1 2 'Structure model' 'Version format compliance' 
+2 3 'Structure model' 'Database references'       
+3 3 'Structure model' 'Derived calculations'      
+4 3 'Structure model' Other                       
+5 3 'Structure model' 'Source and taxonomy'       
+6 4 'Structure model' 'Data collection'           
+7 4 'Structure model' 'Database references'       
+8 4 'Structure model' 'Structure summary'         
+# 
+loop_
+_pdbx_audit_revision_category.ordinal 
+_pdbx_audit_revision_category.revision_ordinal 
+_pdbx_audit_revision_category.data_content_type 
+_pdbx_audit_revision_category.category 
+1  3 'Structure model' database_2                
+2  3 'Structure model' pdbx_database_status      
+3  3 'Structure model' pdbx_entity_src_syn       
+4  3 'Structure model' pdbx_struct_assembly      
+5  3 'Structure model' pdbx_struct_oper_list     
+6  4 'Structure model' chem_comp_atom            
+7  4 'Structure model' chem_comp_bond            
+8  4 'Structure model' database_2                
+9  4 'Structure model' pdbx_entry_details        
+10 4 'Structure model' pdbx_modification_feature 
+# 
+loop_
+_pdbx_audit_revision_item.ordinal 
+_pdbx_audit_revision_item.revision_ordinal 
+_pdbx_audit_revision_item.data_content_type 
+_pdbx_audit_revision_item.item 
+1 3 'Structure model' '_pdbx_database_status.status_code_cs'      
+2 3 'Structure model' '_pdbx_entity_src_syn.details'              
+3 3 'Structure model' '_pdbx_entity_src_syn.ncbi_taxonomy_id'     
+4 3 'Structure model' '_pdbx_entity_src_syn.organism_common_name' 
+5 3 'Structure model' '_pdbx_entity_src_syn.organism_scientific'  
+6 4 'Structure model' '_database_2.pdbx_DOI'                      
+7 4 'Structure model' '_database_2.pdbx_database_accession'       
+# 
+_pdbx_database_status.deposit_site                    BMRB 
+_pdbx_database_status.entry_id                        2JSB 
+_pdbx_database_status.process_site                    RCSB 
+_pdbx_database_status.recvd_initial_deposition_date   2007-07-02 
+_pdbx_database_status.SG_entry                        ? 
+_pdbx_database_status.status_code                     REL 
+_pdbx_database_status.status_code_mr                  ? 
+_pdbx_database_status.status_code_sf                  ? 
+_pdbx_database_status.pdb_format_compatible           Y 
+_pdbx_database_status.status_code_cs                  REL 
+_pdbx_database_status.methods_development_category    ? 
+_pdbx_database_status.status_code_nmr_data            ? 
+# 
+_pdbx_database_related.db_id          15359 
+_pdbx_database_related.db_name        BMRB 
+_pdbx_database_related.details        . 
+_pdbx_database_related.content_type   unspecified 
+# 
+loop_
+_audit_author.name 
+_audit_author.pdbx_ordinal 
+'Jakovkin, I.B.'         1 
+'Hecht, O.'              2 
+'Gelhaus, C.'            3 
+'Krasnosdembskaya, A.D.' 4 
+'Fedders, H.'            5 
+'Leippe, M.'             6 
+'Groetzinger, J.'        7 
+# 
+_citation.id                        primary 
+_citation.title                     'Structure and mode of action of the antimicrobial peptide arenicin' 
+_citation.journal_abbrev            Biochem.J. 
+_citation.journal_volume            410 
+_citation.page_first                113 
+_citation.page_last                 122 
+_citation.year                      2008 
+_citation.journal_id_ASTM           BIJOAK 
+_citation.country                   UK 
+_citation.journal_id_ISSN           0264-6021 
+_citation.journal_id_CSD            0043 
+_citation.book_publisher            ? 
+_citation.pdbx_database_id_PubMed   17935487 
+_citation.pdbx_database_id_DOI      10.1042/BJ20071051 
+# 
+loop_
+_citation_author.citation_id 
+_citation_author.name 
+_citation_author.ordinal 
+_citation_author.identifier_ORCID 
+primary 'Andra, J.'              1 ? 
+primary 'Jakovkin, I.'           2 ? 
+primary 'Grotzinger, J.'         3 ? 
+primary 'Hecht, O.'              4 ? 
+primary 'Krasnosdembskaya, A.D.' 5 ? 
+primary 'Goldmann, T.'           6 ? 
+primary 'Gutsmann, T.'           7 ? 
+primary 'Leippe, M.'             8 ? 
+# 
+_entity.id                         1 
+_entity.type                       polymer 
+_entity.src_method                 syn 
+_entity.pdbx_description           Arenicin-1 
+_entity.formula_weight             2766.346 
+_entity.pdbx_number_of_molecules   1 
+_entity.pdbx_ec                    ? 
+_entity.pdbx_mutation              ? 
+_entity.pdbx_fragment              'sequence database residues 182-202' 
+_entity.details                    ? 
+# 
+_entity_poly.entity_id                      1 
+_entity_poly.type                           'polypeptide(L)' 
+_entity_poly.nstd_linkage                   no 
+_entity_poly.nstd_monomer                   no 
+_entity_poly.pdbx_seq_one_letter_code       RWCVYAYVRVRGVLVRYRRCW 
+_entity_poly.pdbx_seq_one_letter_code_can   RWCVYAYVRVRGVLVRYRRCW 
+_entity_poly.pdbx_strand_id                 A 
+_entity_poly.pdbx_target_identifier         ? 
+# 
+loop_
+_entity_poly_seq.entity_id 
+_entity_poly_seq.num 
+_entity_poly_seq.mon_id 
+_entity_poly_seq.hetero 
+1 1  ARG n 
+1 2  TRP n 
+1 3  CYS n 
+1 4  VAL n 
+1 5  TYR n 
+1 6  ALA n 
+1 7  TYR n 
+1 8  VAL n 
+1 9  ARG n 
+1 10 VAL n 
+1 11 ARG n 
+1 12 GLY n 
+1 13 VAL n 
+1 14 LEU n 
+1 15 VAL n 
+1 16 ARG n 
+1 17 TYR n 
+1 18 ARG n 
+1 19 ARG n 
+1 20 CYS n 
+1 21 TRP n 
+# 
+_pdbx_entity_src_syn.entity_id              1 
+_pdbx_entity_src_syn.pdbx_src_id            1 
+_pdbx_entity_src_syn.pdbx_alt_source_flag   sample 
+_pdbx_entity_src_syn.pdbx_beg_seq_num       ? 
+_pdbx_entity_src_syn.pdbx_end_seq_num       ? 
+_pdbx_entity_src_syn.organism_scientific    'Arenicola marina' 
+_pdbx_entity_src_syn.organism_common_name   Lugworm 
+_pdbx_entity_src_syn.ncbi_taxonomy_id       6344 
+_pdbx_entity_src_syn.details                ? 
+# 
+loop_
+_chem_comp.id 
+_chem_comp.type 
+_chem_comp.mon_nstd_flag 
+_chem_comp.name 
+_chem_comp.pdbx_synonyms 
+_chem_comp.formula 
+_chem_comp.formula_weight 
+ALA 'L-peptide linking' y ALANINE    ? 'C3 H7 N O2'     89.093  
+ARG 'L-peptide linking' y ARGININE   ? 'C6 H15 N4 O2 1' 175.209 
+CYS 'L-peptide linking' y CYSTEINE   ? 'C3 H7 N O2 S'   121.158 
+GLY 'peptide linking'   y GLYCINE    ? 'C2 H5 N O2'     75.067  
+LEU 'L-peptide linking' y LEUCINE    ? 'C6 H13 N O2'    131.173 
+TRP 'L-peptide linking' y TRYPTOPHAN ? 'C11 H12 N2 O2'  204.225 
+TYR 'L-peptide linking' y TYROSINE   ? 'C9 H11 N O3'    181.189 
+VAL 'L-peptide linking' y VALINE     ? 'C5 H11 N O2'    117.146 
+# 
+loop_
+_pdbx_poly_seq_scheme.asym_id 
+_pdbx_poly_seq_scheme.entity_id 
+_pdbx_poly_seq_scheme.seq_id 
+_pdbx_poly_seq_scheme.mon_id 
+_pdbx_poly_seq_scheme.ndb_seq_num 
+_pdbx_poly_seq_scheme.pdb_seq_num 
+_pdbx_poly_seq_scheme.auth_seq_num 
+_pdbx_poly_seq_scheme.pdb_mon_id 
+_pdbx_poly_seq_scheme.auth_mon_id 
+_pdbx_poly_seq_scheme.pdb_strand_id 
+_pdbx_poly_seq_scheme.pdb_ins_code 
+_pdbx_poly_seq_scheme.hetero 
+A 1 1  ARG 1  1  1  ARG ARG A . n 
+A 1 2  TRP 2  2  2  TRP TRP A . n 
+A 1 3  CYS 3  3  3  CYS CYS A . n 
+A 1 4  VAL 4  4  4  VAL VAL A . n 
+A 1 5  TYR 5  5  5  TYR TYR A . n 
+A 1 6  ALA 6  6  6  ALA ALA A . n 
+A 1 7  TYR 7  7  7  TYR TYR A . n 
+A 1 8  VAL 8  8  8  VAL VAL A . n 
+A 1 9  ARG 9  9  9  ARG ARG A . n 
+A 1 10 VAL 10 10 10 VAL VAL A . n 
+A 1 11 ARG 11 11 11 ARG ARG A . n 
+A 1 12 GLY 12 12 12 GLY GLY A . n 
+A 1 13 VAL 13 13 13 VAL VAL A . n 
+A 1 14 LEU 14 14 14 LEU LEU A . n 
+A 1 15 VAL 15 15 15 VAL VAL A . n 
+A 1 16 ARG 16 16 16 ARG ARG A . n 
+A 1 17 TYR 17 17 17 TYR TYR A . n 
+A 1 18 ARG 18 18 18 ARG ARG A . n 
+A 1 19 ARG 19 19 19 ARG ARG A . n 
+A 1 20 CYS 20 20 20 CYS CYS A . n 
+A 1 21 TRP 21 21 21 TRP TRP A . n 
+# 
+_exptl.absorpt_coefficient_mu     ? 
+_exptl.absorpt_correction_T_max   ? 
+_exptl.absorpt_correction_T_min   ? 
+_exptl.absorpt_correction_type    ? 
+_exptl.absorpt_process_details    ? 
+_exptl.crystals_number            ? 
+_exptl.details                    ? 
+_exptl.entry_id                   2JSB 
+_exptl.method                     'SOLUTION NMR' 
+_exptl.method_details             ? 
+# 
+_struct.entry_id                  2JSB 
+_struct.title                     'Solution structure of arenicin-1' 
+_struct.pdbx_model_details        ? 
+_struct.pdbx_CASP_flag            ? 
+_struct.pdbx_model_type_details   'minimized average' 
+# 
+_struct_keywords.entry_id        2JSB 
+_struct_keywords.pdbx_keywords   'ANTIMICROBIAL PROTEIN' 
+_struct_keywords.text            'arenicin, arenicin-1, antimicrobial, Arenicola marina, poreforming, ANTIMICROBIAL PROTEIN' 
+# 
+_struct_asym.id                            A 
+_struct_asym.pdbx_blank_PDB_chainid_flag   N 
+_struct_asym.pdbx_modified                 N 
+_struct_asym.entity_id                     1 
+_struct_asym.details                       ? 
+# 
+_struct_ref.id                         1 
+_struct_ref.db_name                    UNP 
+_struct_ref.db_code                    ANN1_AREMA 
+_struct_ref.pdbx_db_accession          Q5SC60 
+_struct_ref.entity_id                  1 
+_struct_ref.pdbx_seq_one_letter_code   RWCVYAYVRVRGVLVRYRRCW 
+_struct_ref.pdbx_align_begin           182 
+_struct_ref.pdbx_db_isoform            ? 
+# 
+_struct_ref_seq.align_id                      1 
+_struct_ref_seq.ref_id                        1 
+_struct_ref_seq.pdbx_PDB_id_code              2JSB 
+_struct_ref_seq.pdbx_strand_id                A 
+_struct_ref_seq.seq_align_beg                 1 
+_struct_ref_seq.pdbx_seq_align_beg_ins_code   ? 
+_struct_ref_seq.seq_align_end                 21 
+_struct_ref_seq.pdbx_seq_align_end_ins_code   ? 
+_struct_ref_seq.pdbx_db_accession             Q5SC60 
+_struct_ref_seq.db_align_beg                  182 
+_struct_ref_seq.pdbx_db_align_beg_ins_code    ? 
+_struct_ref_seq.db_align_end                  202 
+_struct_ref_seq.pdbx_db_align_end_ins_code    ? 
+_struct_ref_seq.pdbx_auth_seq_align_beg       1 
+_struct_ref_seq.pdbx_auth_seq_align_end       21 
+# 
+_pdbx_struct_assembly.id                   1 
+_pdbx_struct_assembly.details              author_defined_assembly 
+_pdbx_struct_assembly.method_details       ? 
+_pdbx_struct_assembly.oligomeric_details   monomeric 
+_pdbx_struct_assembly.oligomeric_count     1 
+# 
+_pdbx_struct_assembly_gen.assembly_id       1 
+_pdbx_struct_assembly_gen.oper_expression   1 
+_pdbx_struct_assembly_gen.asym_id_list      A 
+# 
+_pdbx_struct_oper_list.id                   1 
+_pdbx_struct_oper_list.type                 'identity operation' 
+_pdbx_struct_oper_list.name                 1_555 
+_pdbx_struct_oper_list.symmetry_operation   ? 
+_pdbx_struct_oper_list.matrix[1][1]         1.0000000000 
+_pdbx_struct_oper_list.matrix[1][2]         0.0000000000 
+_pdbx_struct_oper_list.matrix[1][3]         0.0000000000 
+_pdbx_struct_oper_list.vector[1]            0.0000000000 
+_pdbx_struct_oper_list.matrix[2][1]         0.0000000000 
+_pdbx_struct_oper_list.matrix[2][2]         1.0000000000 
+_pdbx_struct_oper_list.matrix[2][3]         0.0000000000 
+_pdbx_struct_oper_list.vector[2]            0.0000000000 
+_pdbx_struct_oper_list.matrix[3][1]         0.0000000000 
+_pdbx_struct_oper_list.matrix[3][2]         0.0000000000 
+_pdbx_struct_oper_list.matrix[3][3]         1.0000000000 
+_pdbx_struct_oper_list.vector[3]            0.0000000000 
+# 
+_struct_conn.id                            disulf1 
+_struct_conn.conn_type_id                  disulf 
+_struct_conn.pdbx_leaving_atom_flag        ? 
+_struct_conn.pdbx_PDB_id                   ? 
+_struct_conn.ptnr1_label_asym_id           A 
+_struct_conn.ptnr1_label_comp_id           CYS 
+_struct_conn.ptnr1_label_seq_id            3 
+_struct_conn.ptnr1_label_atom_id           SG 
+_struct_conn.pdbx_ptnr1_label_alt_id       ? 
+_struct_conn.pdbx_ptnr1_PDB_ins_code       ? 
+_struct_conn.pdbx_ptnr1_standard_comp_id   ? 
+_struct_conn.ptnr1_symmetry                1_555 
+_struct_conn.ptnr2_label_asym_id           A 
+_struct_conn.ptnr2_label_comp_id           CYS 
+_struct_conn.ptnr2_label_seq_id            20 
+_struct_conn.ptnr2_label_atom_id           SG 
+_struct_conn.pdbx_ptnr2_label_alt_id       ? 
+_struct_conn.pdbx_ptnr2_PDB_ins_code       ? 
+_struct_conn.ptnr1_auth_asym_id            A 
+_struct_conn.ptnr1_auth_comp_id            CYS 
+_struct_conn.ptnr1_auth_seq_id             3 
+_struct_conn.ptnr2_auth_asym_id            A 
+_struct_conn.ptnr2_auth_comp_id            CYS 
+_struct_conn.ptnr2_auth_seq_id             20 
+_struct_conn.ptnr2_symmetry                1_555 
+_struct_conn.pdbx_ptnr3_label_atom_id      ? 
+_struct_conn.pdbx_ptnr3_label_seq_id       ? 
+_struct_conn.pdbx_ptnr3_label_comp_id      ? 
+_struct_conn.pdbx_ptnr3_label_asym_id      ? 
+_struct_conn.pdbx_ptnr3_label_alt_id       ? 
+_struct_conn.pdbx_ptnr3_PDB_ins_code       ? 
+_struct_conn.details                       ? 
+_struct_conn.pdbx_dist_value               2.036 
+_struct_conn.pdbx_value_order              ? 
+_struct_conn.pdbx_role                     ? 
+# 
+_struct_conn_type.id          disulf 
+_struct_conn_type.criteria    ? 
+_struct_conn_type.reference   ? 
+# 
+_pdbx_modification_feature.ordinal                            1 
+_pdbx_modification_feature.label_comp_id                      CYS 
+_pdbx_modification_feature.label_asym_id                      A 
+_pdbx_modification_feature.label_seq_id                       3 
+_pdbx_modification_feature.label_alt_id                       ? 
+_pdbx_modification_feature.modified_residue_label_comp_id     CYS 
+_pdbx_modification_feature.modified_residue_label_asym_id     A 
+_pdbx_modification_feature.modified_residue_label_seq_id      20 
+_pdbx_modification_feature.modified_residue_label_alt_id      ? 
+_pdbx_modification_feature.auth_comp_id                       CYS 
+_pdbx_modification_feature.auth_asym_id                       A 
+_pdbx_modification_feature.auth_seq_id                        3 
+_pdbx_modification_feature.PDB_ins_code                       ? 
+_pdbx_modification_feature.symmetry                           1_555 
+_pdbx_modification_feature.modified_residue_auth_comp_id      CYS 
+_pdbx_modification_feature.modified_residue_auth_asym_id      A 
+_pdbx_modification_feature.modified_residue_auth_seq_id       20 
+_pdbx_modification_feature.modified_residue_PDB_ins_code      ? 
+_pdbx_modification_feature.modified_residue_symmetry          1_555 
+_pdbx_modification_feature.comp_id_linking_atom               SG 
+_pdbx_modification_feature.modified_residue_id_linking_atom   SG 
+_pdbx_modification_feature.modified_residue_id                . 
+_pdbx_modification_feature.ref_pcm_id                         . 
+_pdbx_modification_feature.ref_comp_id                        . 
+_pdbx_modification_feature.type                               None 
+_pdbx_modification_feature.category                           'Disulfide bridge' 
+# 
+_struct_sheet.id               A 
+_struct_sheet.type             ? 
+_struct_sheet.number_strands   2 
+_struct_sheet.details          ? 
+# 
+_struct_sheet_order.sheet_id     A 
+_struct_sheet_order.range_id_1   1 
+_struct_sheet_order.range_id_2   2 
+_struct_sheet_order.offset       ? 
+_struct_sheet_order.sense        anti-parallel 
+# 
+loop_
+_struct_sheet_range.sheet_id 
+_struct_sheet_range.id 
+_struct_sheet_range.beg_label_comp_id 
+_struct_sheet_range.beg_label_asym_id 
+_struct_sheet_range.beg_label_seq_id 
+_struct_sheet_range.pdbx_beg_PDB_ins_code 
+_struct_sheet_range.end_label_comp_id 
+_struct_sheet_range.end_label_asym_id 
+_struct_sheet_range.end_label_seq_id 
+_struct_sheet_range.pdbx_end_PDB_ins_code 
+_struct_sheet_range.beg_auth_comp_id 
+_struct_sheet_range.beg_auth_asym_id 
+_struct_sheet_range.beg_auth_seq_id 
+_struct_sheet_range.end_auth_comp_id 
+_struct_sheet_range.end_auth_asym_id 
+_struct_sheet_range.end_auth_seq_id 
+A 1 TRP A 2  ? VAL A 10 ? TRP A 2  VAL A 10 
+A 2 VAL A 13 ? TRP A 21 ? VAL A 13 TRP A 21 
+# 
+_pdbx_struct_sheet_hbond.sheet_id                A 
+_pdbx_struct_sheet_hbond.range_id_1              1 
+_pdbx_struct_sheet_hbond.range_id_2              2 
+_pdbx_struct_sheet_hbond.range_1_label_atom_id   N 
+_pdbx_struct_sheet_hbond.range_1_label_comp_id   VAL 
+_pdbx_struct_sheet_hbond.range_1_label_asym_id   A 
+_pdbx_struct_sheet_hbond.range_1_label_seq_id    8 
+_pdbx_struct_sheet_hbond.range_1_PDB_ins_code    ? 
+_pdbx_struct_sheet_hbond.range_1_auth_atom_id    N 
+_pdbx_struct_sheet_hbond.range_1_auth_comp_id    VAL 
+_pdbx_struct_sheet_hbond.range_1_auth_asym_id    A 
+_pdbx_struct_sheet_hbond.range_1_auth_seq_id     8 
+_pdbx_struct_sheet_hbond.range_2_label_atom_id   O 
+_pdbx_struct_sheet_hbond.range_2_label_comp_id   VAL 
+_pdbx_struct_sheet_hbond.range_2_label_asym_id   A 
+_pdbx_struct_sheet_hbond.range_2_label_seq_id    15 
+_pdbx_struct_sheet_hbond.range_2_PDB_ins_code    ? 
+_pdbx_struct_sheet_hbond.range_2_auth_atom_id    O 
+_pdbx_struct_sheet_hbond.range_2_auth_comp_id    VAL 
+_pdbx_struct_sheet_hbond.range_2_auth_asym_id    A 
+_pdbx_struct_sheet_hbond.range_2_auth_seq_id     15 
+# 
+_pdbx_entry_details.entry_id                   2JSB 
+_pdbx_entry_details.compound_details           ? 
+_pdbx_entry_details.source_details             ? 
+_pdbx_entry_details.nonpolymer_details         ? 
+_pdbx_entry_details.sequence_details           ? 
+_pdbx_entry_details.has_ligand_of_interest     ? 
+_pdbx_entry_details.has_protein_modification   Y 
+# 
+_pdbx_validate_rmsd_angle.id                         1 
+_pdbx_validate_rmsd_angle.PDB_model_num              1 
+_pdbx_validate_rmsd_angle.auth_atom_id_1             CB 
+_pdbx_validate_rmsd_angle.auth_asym_id_1             A 
+_pdbx_validate_rmsd_angle.auth_comp_id_1             TYR 
+_pdbx_validate_rmsd_angle.auth_seq_id_1              17 
+_pdbx_validate_rmsd_angle.PDB_ins_code_1             ? 
+_pdbx_validate_rmsd_angle.label_alt_id_1             ? 
+_pdbx_validate_rmsd_angle.auth_atom_id_2             CG 
+_pdbx_validate_rmsd_angle.auth_asym_id_2             A 
+_pdbx_validate_rmsd_angle.auth_comp_id_2             TYR 
+_pdbx_validate_rmsd_angle.auth_seq_id_2              17 
+_pdbx_validate_rmsd_angle.PDB_ins_code_2             ? 
+_pdbx_validate_rmsd_angle.label_alt_id_2             ? 
+_pdbx_validate_rmsd_angle.auth_atom_id_3             CD2 
+_pdbx_validate_rmsd_angle.auth_asym_id_3             A 
+_pdbx_validate_rmsd_angle.auth_comp_id_3             TYR 
+_pdbx_validate_rmsd_angle.auth_seq_id_3              17 
+_pdbx_validate_rmsd_angle.PDB_ins_code_3             ? 
+_pdbx_validate_rmsd_angle.label_alt_id_3             ? 
+_pdbx_validate_rmsd_angle.angle_value                116.53 
+_pdbx_validate_rmsd_angle.angle_target_value         121.00 
+_pdbx_validate_rmsd_angle.angle_deviation            -4.47 
+_pdbx_validate_rmsd_angle.angle_standard_deviation   0.60 
+_pdbx_validate_rmsd_angle.linker_flag                N 
+# 
+loop_
+_pdbx_validate_torsion.id 
+_pdbx_validate_torsion.PDB_model_num 
+_pdbx_validate_torsion.auth_comp_id 
+_pdbx_validate_torsion.auth_asym_id 
+_pdbx_validate_torsion.auth_seq_id 
+_pdbx_validate_torsion.PDB_ins_code 
+_pdbx_validate_torsion.label_alt_id 
+_pdbx_validate_torsion.phi 
+_pdbx_validate_torsion.psi 
+1 1 ALA A 6  ? ? -176.94 -176.59 
+2 1 VAL A 8  ? ? -59.28  -178.87 
+3 1 ARG A 9  ? ? -152.87 82.39   
+4 1 ARG A 16 ? ? -39.56  132.97  
+5 1 TYR A 17 ? ? -162.85 -160.69 
+# 
+loop_
+_pdbx_validate_planes.id 
+_pdbx_validate_planes.PDB_model_num 
+_pdbx_validate_planes.auth_comp_id 
+_pdbx_validate_planes.auth_asym_id 
+_pdbx_validate_planes.auth_seq_id 
+_pdbx_validate_planes.PDB_ins_code 
+_pdbx_validate_planes.label_alt_id 
+_pdbx_validate_planes.rmsd 
+_pdbx_validate_planes.type 
+1 1 TYR A 5  ? ? 0.075 'SIDE CHAIN' 
+2 1 TYR A 17 ? ? 0.075 'SIDE CHAIN' 
+# 
+_pdbx_nmr_ensemble.average_constraint_violations_per_residue     ? 
+_pdbx_nmr_ensemble.average_constraints_per_residue               ? 
+_pdbx_nmr_ensemble.average_distance_constraint_violation         ? 
+_pdbx_nmr_ensemble.average_torsion_angle_constraint_violation    ? 
+_pdbx_nmr_ensemble.conformer_selection_criteria                  'target function' 
+_pdbx_nmr_ensemble.conformers_calculated_total_number            500 
+_pdbx_nmr_ensemble.conformers_submitted_total_number             1 
+_pdbx_nmr_ensemble.distance_constraint_violation_method          ? 
+_pdbx_nmr_ensemble.entry_id                                      2JSB 
+_pdbx_nmr_ensemble.maximum_distance_constraint_violation         ? 
+_pdbx_nmr_ensemble.maximum_lower_distance_constraint_violation   ? 
+_pdbx_nmr_ensemble.maximum_torsion_angle_constraint_violation    ? 
+_pdbx_nmr_ensemble.maximum_upper_distance_constraint_violation   ? 
+_pdbx_nmr_ensemble.torsion_angle_constraint_violation_method     ? 
+# 
+_pdbx_nmr_representative.conformer_id         1 
+_pdbx_nmr_representative.entry_id             2JSB 
+_pdbx_nmr_representative.selection_criteria   'minimized average structure' 
+# 
+_pdbx_nmr_sample_details.contents         '1.8 mg/mL peptide, 2 % [U-2H] acetic acid, 90% H2O/10% D2O' 
+_pdbx_nmr_sample_details.solution_id      1 
+_pdbx_nmr_sample_details.solvent_system   '90% H2O/10% D2O' 
+# 
+loop_
+_pdbx_nmr_exptl_sample.component 
+_pdbx_nmr_exptl_sample.concentration 
+_pdbx_nmr_exptl_sample.concentration_units 
+_pdbx_nmr_exptl_sample.isotopic_labeling 
+_pdbx_nmr_exptl_sample.solution_id 
+entity        1.8 mg/mL ?        1 
+'acetic acid' 2   %     '[U-2H]' 1 
+# 
+_pdbx_nmr_exptl_sample_conditions.conditions_id       1 
+_pdbx_nmr_exptl_sample_conditions.ionic_strength      ? 
+_pdbx_nmr_exptl_sample_conditions.pH                  3.5 
+_pdbx_nmr_exptl_sample_conditions.pressure            ambient 
+_pdbx_nmr_exptl_sample_conditions.pressure_units      ? 
+_pdbx_nmr_exptl_sample_conditions.temperature         283 
+_pdbx_nmr_exptl_sample_conditions.temperature_units   K 
+# 
+loop_
+_pdbx_nmr_exptl.conditions_id 
+_pdbx_nmr_exptl.experiment_id 
+_pdbx_nmr_exptl.solution_id 
+_pdbx_nmr_exptl.type 
+1 1 1 '2D 1H-1H TOCSY' 
+1 2 1 '2D 1H-1H NOESY' 
+# 
+_pdbx_nmr_refine.entry_id           2JSB 
+_pdbx_nmr_refine.method             'simulated annealing' 
+_pdbx_nmr_refine.details            ? 
+_pdbx_nmr_refine.software_ordinal   1 
+# 
+loop_
+_pdbx_nmr_software.authors 
+_pdbx_nmr_software.classification 
+_pdbx_nmr_software.name 
+_pdbx_nmr_software.version 
+_pdbx_nmr_software.ordinal 
+'Delaglio, Grzesiek, Vuister, Zhu, Pfeifer and Bax' processing                  NMRPipe ? 1 
+'Johnson, One Moon Scientific'                      'chemical shift assignment' NMRView ? 2 
+'Guntert, Mumenthaler and Wuthrich'                 'structure solution'        CYANA   ? 3 
+'Guntert, Mumenthaler and Wuthrich'                 refinement                  CYANA   ? 4 
+# 
+loop_
+_chem_comp_atom.comp_id 
+_chem_comp_atom.atom_id 
+_chem_comp_atom.type_symbol 
+_chem_comp_atom.pdbx_aromatic_flag 
+_chem_comp_atom.pdbx_stereo_config 
+_chem_comp_atom.pdbx_ordinal 
+ALA N    N N N 1   
+ALA CA   C N S 2   
+ALA C    C N N 3   
+ALA O    O N N 4   
+ALA CB   C N N 5   
+ALA OXT  O N N 6   
+ALA H    H N N 7   
+ALA H2   H N N 8   
+ALA HA   H N N 9   
+ALA HB1  H N N 10  
+ALA HB2  H N N 11  
+ALA HB3  H N N 12  
+ALA HXT  H N N 13  
+ARG N    N N N 14  
+ARG CA   C N S 15  
+ARG C    C N N 16  
+ARG O    O N N 17  
+ARG CB   C N N 18  
+ARG CG   C N N 19  
+ARG CD   C N N 20  
+ARG NE   N N N 21  
+ARG CZ   C N N 22  
+ARG NH1  N N N 23  
+ARG NH2  N N N 24  
+ARG OXT  O N N 25  
+ARG H    H N N 26  
+ARG H2   H N N 27  
+ARG HA   H N N 28  
+ARG HB2  H N N 29  
+ARG HB3  H N N 30  
+ARG HG2  H N N 31  
+ARG HG3  H N N 32  
+ARG HD2  H N N 33  
+ARG HD3  H N N 34  
+ARG HE   H N N 35  
+ARG HH11 H N N 36  
+ARG HH12 H N N 37  
+ARG HH21 H N N 38  
+ARG HH22 H N N 39  
+ARG HXT  H N N 40  
+CYS N    N N N 41  
+CYS CA   C N R 42  
+CYS C    C N N 43  
+CYS O    O N N 44  
+CYS CB   C N N 45  
+CYS SG   S N N 46  
+CYS OXT  O N N 47  
+CYS H    H N N 48  
+CYS H2   H N N 49  
+CYS HA   H N N 50  
+CYS HB2  H N N 51  
+CYS HB3  H N N 52  
+CYS HG   H N N 53  
+CYS HXT  H N N 54  
+GLY N    N N N 55  
+GLY CA   C N N 56  
+GLY C    C N N 57  
+GLY O    O N N 58  
+GLY OXT  O N N 59  
+GLY H    H N N 60  
+GLY H2   H N N 61  
+GLY HA2  H N N 62  
+GLY HA3  H N N 63  
+GLY HXT  H N N 64  
+LEU N    N N N 65  
+LEU CA   C N S 66  
+LEU C    C N N 67  
+LEU O    O N N 68  
+LEU CB   C N N 69  
+LEU CG   C N N 70  
+LEU CD1  C N N 71  
+LEU CD2  C N N 72  
+LEU OXT  O N N 73  
+LEU H    H N N 74  
+LEU H2   H N N 75  
+LEU HA   H N N 76  
+LEU HB2  H N N 77  
+LEU HB3  H N N 78  
+LEU HG   H N N 79  
+LEU HD11 H N N 80  
+LEU HD12 H N N 81  
+LEU HD13 H N N 82  
+LEU HD21 H N N 83  
+LEU HD22 H N N 84  
+LEU HD23 H N N 85  
+LEU HXT  H N N 86  
+TRP N    N N N 87  
+TRP CA   C N S 88  
+TRP C    C N N 89  
+TRP O    O N N 90  
+TRP CB   C N N 91  
+TRP CG   C Y N 92  
+TRP CD1  C Y N 93  
+TRP CD2  C Y N 94  
+TRP NE1  N Y N 95  
+TRP CE2  C Y N 96  
+TRP CE3  C Y N 97  
+TRP CZ2  C Y N 98  
+TRP CZ3  C Y N 99  
+TRP CH2  C Y N 100 
+TRP OXT  O N N 101 
+TRP H    H N N 102 
+TRP H2   H N N 103 
+TRP HA   H N N 104 
+TRP HB2  H N N 105 
+TRP HB3  H N N 106 
+TRP HD1  H N N 107 
+TRP HE1  H N N 108 
+TRP HE3  H N N 109 
+TRP HZ2  H N N 110 
+TRP HZ3  H N N 111 
+TRP HH2  H N N 112 
+TRP HXT  H N N 113 
+TYR N    N N N 114 
+TYR CA   C N S 115 
+TYR C    C N N 116 
+TYR O    O N N 117 
+TYR CB   C N N 118 
+TYR CG   C Y N 119 
+TYR CD1  C Y N 120 
+TYR CD2  C Y N 121 
+TYR CE1  C Y N 122 
+TYR CE2  C Y N 123 
+TYR CZ   C Y N 124 
+TYR OH   O N N 125 
+TYR OXT  O N N 126 
+TYR H    H N N 127 
+TYR H2   H N N 128 
+TYR HA   H N N 129 
+TYR HB2  H N N 130 
+TYR HB3  H N N 131 
+TYR HD1  H N N 132 
+TYR HD2  H N N 133 
+TYR HE1  H N N 134 
+TYR HE2  H N N 135 
+TYR HH   H N N 136 
+TYR HXT  H N N 137 
+VAL N    N N N 138 
+VAL CA   C N S 139 
+VAL C    C N N 140 
+VAL O    O N N 141 
+VAL CB   C N N 142 
+VAL CG1  C N N 143 
+VAL CG2  C N N 144 
+VAL OXT  O N N 145 
+VAL H    H N N 146 
+VAL H2   H N N 147 
+VAL HA   H N N 148 
+VAL HB   H N N 149 
+VAL HG11 H N N 150 
+VAL HG12 H N N 151 
+VAL HG13 H N N 152 
+VAL HG21 H N N 153 
+VAL HG22 H N N 154 
+VAL HG23 H N N 155 
+VAL HXT  H N N 156 
+# 
+loop_
+_chem_comp_bond.comp_id 
+_chem_comp_bond.atom_id_1 
+_chem_comp_bond.atom_id_2 
+_chem_comp_bond.value_order 
+_chem_comp_bond.pdbx_aromatic_flag 
+_chem_comp_bond.pdbx_stereo_config 
+_chem_comp_bond.pdbx_ordinal 
+ALA N   CA   sing N N 1   
+ALA N   H    sing N N 2   
+ALA N   H2   sing N N 3   
+ALA CA  C    sing N N 4   
+ALA CA  CB   sing N N 5   
+ALA CA  HA   sing N N 6   
+ALA C   O    doub N N 7   
+ALA C   OXT  sing N N 8   
+ALA CB  HB1  sing N N 9   
+ALA CB  HB2  sing N N 10  
+ALA CB  HB3  sing N N 11  
+ALA OXT HXT  sing N N 12  
+ARG N   CA   sing N N 13  
+ARG N   H    sing N N 14  
+ARG N   H2   sing N N 15  
+ARG CA  C    sing N N 16  
+ARG CA  CB   sing N N 17  
+ARG CA  HA   sing N N 18  
+ARG C   O    doub N N 19  
+ARG C   OXT  sing N N 20  
+ARG CB  CG   sing N N 21  
+ARG CB  HB2  sing N N 22  
+ARG CB  HB3  sing N N 23  
+ARG CG  CD   sing N N 24  
+ARG CG  HG2  sing N N 25  
+ARG CG  HG3  sing N N 26  
+ARG CD  NE   sing N N 27  
+ARG CD  HD2  sing N N 28  
+ARG CD  HD3  sing N N 29  
+ARG NE  CZ   sing N N 30  
+ARG NE  HE   sing N N 31  
+ARG CZ  NH1  sing N N 32  
+ARG CZ  NH2  doub N N 33  
+ARG NH1 HH11 sing N N 34  
+ARG NH1 HH12 sing N N 35  
+ARG NH2 HH21 sing N N 36  
+ARG NH2 HH22 sing N N 37  
+ARG OXT HXT  sing N N 38  
+CYS N   CA   sing N N 39  
+CYS N   H    sing N N 40  
+CYS N   H2   sing N N 41  
+CYS CA  C    sing N N 42  
+CYS CA  CB   sing N N 43  
+CYS CA  HA   sing N N 44  
+CYS C   O    doub N N 45  
+CYS C   OXT  sing N N 46  
+CYS CB  SG   sing N N 47  
+CYS CB  HB2  sing N N 48  
+CYS CB  HB3  sing N N 49  
+CYS SG  HG   sing N N 50  
+CYS OXT HXT  sing N N 51  
+GLY N   CA   sing N N 52  
+GLY N   H    sing N N 53  
+GLY N   H2   sing N N 54  
+GLY CA  C    sing N N 55  
+GLY CA  HA2  sing N N 56  
+GLY CA  HA3  sing N N 57  
+GLY C   O    doub N N 58  
+GLY C   OXT  sing N N 59  
+GLY OXT HXT  sing N N 60  
+LEU N   CA   sing N N 61  
+LEU N   H    sing N N 62  
+LEU N   H2   sing N N 63  
+LEU CA  C    sing N N 64  
+LEU CA  CB   sing N N 65  
+LEU CA  HA   sing N N 66  
+LEU C   O    doub N N 67  
+LEU C   OXT  sing N N 68  
+LEU CB  CG   sing N N 69  
+LEU CB  HB2  sing N N 70  
+LEU CB  HB3  sing N N 71  
+LEU CG  CD1  sing N N 72  
+LEU CG  CD2  sing N N 73  
+LEU CG  HG   sing N N 74  
+LEU CD1 HD11 sing N N 75  
+LEU CD1 HD12 sing N N 76  
+LEU CD1 HD13 sing N N 77  
+LEU CD2 HD21 sing N N 78  
+LEU CD2 HD22 sing N N 79  
+LEU CD2 HD23 sing N N 80  
+LEU OXT HXT  sing N N 81  
+TRP N   CA   sing N N 82  
+TRP N   H    sing N N 83  
+TRP N   H2   sing N N 84  
+TRP CA  C    sing N N 85  
+TRP CA  CB   sing N N 86  
+TRP CA  HA   sing N N 87  
+TRP C   O    doub N N 88  
+TRP C   OXT  sing N N 89  
+TRP CB  CG   sing N N 90  
+TRP CB  HB2  sing N N 91  
+TRP CB  HB3  sing N N 92  
+TRP CG  CD1  doub Y N 93  
+TRP CG  CD2  sing Y N 94  
+TRP CD1 NE1  sing Y N 95  
+TRP CD1 HD1  sing N N 96  
+TRP CD2 CE2  doub Y N 97  
+TRP CD2 CE3  sing Y N 98  
+TRP NE1 CE2  sing Y N 99  
+TRP NE1 HE1  sing N N 100 
+TRP CE2 CZ2  sing Y N 101 
+TRP CE3 CZ3  doub Y N 102 
+TRP CE3 HE3  sing N N 103 
+TRP CZ2 CH2  doub Y N 104 
+TRP CZ2 HZ2  sing N N 105 
+TRP CZ3 CH2  sing Y N 106 
+TRP CZ3 HZ3  sing N N 107 
+TRP CH2 HH2  sing N N 108 
+TRP OXT HXT  sing N N 109 
+TYR N   CA   sing N N 110 
+TYR N   H    sing N N 111 
+TYR N   H2   sing N N 112 
+TYR CA  C    sing N N 113 
+TYR CA  CB   sing N N 114 
+TYR CA  HA   sing N N 115 
+TYR C   O    doub N N 116 
+TYR C   OXT  sing N N 117 
+TYR CB  CG   sing N N 118 
+TYR CB  HB2  sing N N 119 
+TYR CB  HB3  sing N N 120 
+TYR CG  CD1  doub Y N 121 
+TYR CG  CD2  sing Y N 122 
+TYR CD1 CE1  sing Y N 123 
+TYR CD1 HD1  sing N N 124 
+TYR CD2 CE2  doub Y N 125 
+TYR CD2 HD2  sing N N 126 
+TYR CE1 CZ   doub Y N 127 
+TYR CE1 HE1  sing N N 128 
+TYR CE2 CZ   sing Y N 129 
+TYR CE2 HE2  sing N N 130 
+TYR CZ  OH   sing N N 131 
+TYR OH  HH   sing N N 132 
+TYR OXT HXT  sing N N 133 
+VAL N   CA   sing N N 134 
+VAL N   H    sing N N 135 
+VAL N   H2   sing N N 136 
+VAL CA  C    sing N N 137 
+VAL CA  CB   sing N N 138 
+VAL CA  HA   sing N N 139 
+VAL C   O    doub N N 140 
+VAL C   OXT  sing N N 141 
+VAL CB  CG1  sing N N 142 
+VAL CB  CG2  sing N N 143 
+VAL CB  HB   sing N N 144 
+VAL CG1 HG11 sing N N 145 
+VAL CG1 HG12 sing N N 146 
+VAL CG1 HG13 sing N N 147 
+VAL CG2 HG21 sing N N 148 
+VAL CG2 HG22 sing N N 149 
+VAL CG2 HG23 sing N N 150 
+VAL OXT HXT  sing N N 151 
+# 
+_pdbx_nmr_spectrometer.field_strength    600 
+_pdbx_nmr_spectrometer.manufacturer      Varian 
+_pdbx_nmr_spectrometer.model             INOVA 
+_pdbx_nmr_spectrometer.spectrometer_id   1 
+_pdbx_nmr_spectrometer.type              'Varian INOVA' 
+# 
+_atom_sites.entry_id                    2JSB 
+_atom_sites.fract_transf_matrix[1][1]   1.000000 
+_atom_sites.fract_transf_matrix[1][2]   0.000000 
+_atom_sites.fract_transf_matrix[1][3]   0.000000 
+_atom_sites.fract_transf_matrix[2][1]   0.000000 
+_atom_sites.fract_transf_matrix[2][2]   1.000000 
+_atom_sites.fract_transf_matrix[2][3]   0.000000 
+_atom_sites.fract_transf_matrix[3][1]   0.000000 
+_atom_sites.fract_transf_matrix[3][2]   0.000000 
+_atom_sites.fract_transf_matrix[3][3]   1.000000 
+_atom_sites.fract_transf_vector[1]      0.00000 
+_atom_sites.fract_transf_vector[2]      0.00000 
+_atom_sites.fract_transf_vector[3]      0.00000 
+# 
+loop_
+_atom_type.symbol 
+C 
+N 
+O 
+S 
+# 
+loop_
+_atom_site.group_PDB 
+_atom_site.id 
+_atom_site.type_symbol 
+_atom_site.label_atom_id 
+_atom_site.label_alt_id 
+_atom_site.label_comp_id 
+_atom_site.label_asym_id 
+_atom_site.label_entity_id 
+_atom_site.label_seq_id 
+_atom_site.pdbx_PDB_ins_code 
+_atom_site.Cartn_x 
+_atom_site.Cartn_y 
+_atom_site.Cartn_z 
+_atom_site.occupancy 
+_atom_site.B_iso_or_equiv 
+_atom_site.pdbx_formal_charge 
+_atom_site.auth_seq_id 
+_atom_site.auth_comp_id 
+_atom_site.auth_asym_id 
+_atom_site.auth_atom_id 
+_atom_site.pdbx_PDB_model_num 
+ATOM 1   N N   . ARG A 1 1  ? 1.250  0.000   0.030   1.00 12.00 ? 1  ARG A N   1 
+ATOM 2   C CA  . ARG A 1 1  ? 2.070  0.020   -1.200  1.00 12.00 ? 1  ARG A CA  1 
+ATOM 3   C C   . ARG A 1 1  ? 3.570  -0.150  -0.920  1.00 12.00 ? 1  ARG A C   1 
+ATOM 4   O O   . ARG A 1 1  ? 4.100  0.310   0.090   1.00 12.00 ? 1  ARG A O   1 
+ATOM 5   C CB  . ARG A 1 1  ? 1.830  1.330   -1.950  1.00 12.00 ? 1  ARG A CB  1 
+ATOM 6   C CG  . ARG A 1 1  ? 0.660  1.220   -2.930  1.00 12.00 ? 1  ARG A CG  1 
+ATOM 7   C CD  . ARG A 1 1  ? 0.070  2.610   -3.140  1.00 12.00 ? 1  ARG A CD  1 
+ATOM 8   N NE  . ARG A 1 1  ? -0.570 2.730   -4.450  1.00 12.00 ? 1  ARG A NE  1 
+ATOM 9   C CZ  . ARG A 1 1  ? -0.900 3.890   -5.030  1.00 12.00 ? 1  ARG A CZ  1 
+ATOM 10  N NH1 . ARG A 1 1  ? -0.680 5.050   -4.410  1.00 12.00 ? 1  ARG A NH1 1 
+ATOM 11  N NH2 . ARG A 1 1  ? -1.400 3.920   -6.250  1.00 12.00 ? 1  ARG A NH2 1 
+ATOM 12  N N   . TRP A 1 2  ? 4.210  -0.870  -1.840  1.00 12.00 ? 2  TRP A N   1 
+ATOM 13  C CA  . TRP A 1 2  ? 5.650  -1.150  -1.790  1.00 12.00 ? 2  TRP A CA  1 
+ATOM 14  C C   . TRP A 1 2  ? 6.140  -1.580  -3.170  1.00 12.00 ? 2  TRP A C   1 
+ATOM 15  O O   . TRP A 1 2  ? 5.340  -1.790  -4.090  1.00 12.00 ? 2  TRP A O   1 
+ATOM 16  C CB  . TRP A 1 2  ? 5.940  -2.220  -0.720  1.00 12.00 ? 2  TRP A CB  1 
+ATOM 17  C CG  . TRP A 1 2  ? 7.410  -2.230  -0.260  1.00 12.00 ? 2  TRP A CG  1 
+ATOM 18  C CD1 . TRP A 1 2  ? 8.200  -3.290  -0.300  1.00 12.00 ? 2  TRP A CD1 1 
+ATOM 19  C CD2 . TRP A 1 2  ? 8.160  -1.180  0.280   1.00 12.00 ? 2  TRP A CD2 1 
+ATOM 20  N NE1 . TRP A 1 2  ? 9.410  -2.990  0.160   1.00 12.00 ? 2  TRP A NE1 1 
+ATOM 21  C CE2 . TRP A 1 2  ? 9.440  -1.710  0.520   1.00 12.00 ? 2  TRP A CE2 1 
+ATOM 22  C CE3 . TRP A 1 2  ? 7.880  0.170   0.590   1.00 12.00 ? 2  TRP A CE3 1 
+ATOM 23  C CZ2 . TRP A 1 2  ? 10.460 -0.910  1.060   1.00 12.00 ? 2  TRP A CZ2 1 
+ATOM 24  C CZ3 . TRP A 1 2  ? 8.900  0.980   1.120   1.00 12.00 ? 2  TRP A CZ3 1 
+ATOM 25  C CH2 . TRP A 1 2  ? 10.180 0.440   1.360   1.00 12.00 ? 2  TRP A CH2 1 
+ATOM 26  N N   . CYS A 1 3  ? 7.450  -1.440  -3.360  1.00 12.00 ? 3  CYS A N   1 
+ATOM 27  C CA  . CYS A 1 3  ? 8.120  -1.800  -4.620  1.00 12.00 ? 3  CYS A CA  1 
+ATOM 28  C C   . CYS A 1 3  ? 9.080  -2.950  -4.330  1.00 12.00 ? 3  CYS A C   1 
+ATOM 29  O O   . CYS A 1 3  ? 9.810  -2.930  -3.340  1.00 12.00 ? 3  CYS A O   1 
+ATOM 30  C CB  . CYS A 1 3  ? 8.910  -0.620  -5.160  1.00 12.00 ? 3  CYS A CB  1 
+ATOM 31  S SG  . CYS A 1 3  ? 7.980  0.950   -5.260  1.00 12.00 ? 3  CYS A SG  1 
+ATOM 32  N N   . VAL A 1 4  ? 8.940  -4.000  -5.140  1.00 12.00 ? 4  VAL A N   1 
+ATOM 33  C CA  . VAL A 1 4  ? 9.790  -5.200  -5.020  1.00 12.00 ? 4  VAL A CA  1 
+ATOM 34  C C   . VAL A 1 4  ? 10.200 -5.660  -6.430  1.00 12.00 ? 4  VAL A C   1 
+ATOM 35  O O   . VAL A 1 4  ? 9.720  -5.130  -7.440  1.00 12.00 ? 4  VAL A O   1 
+ATOM 36  C CB  . VAL A 1 4  ? 9.180  -6.350  -4.160  1.00 12.00 ? 4  VAL A CB  1 
+ATOM 37  C CG1 . VAL A 1 4  ? 8.440  -5.850  -2.910  1.00 12.00 ? 4  VAL A CG1 1 
+ATOM 38  C CG2 . VAL A 1 4  ? 8.250  -7.310  -4.900  1.00 12.00 ? 4  VAL A CG2 1 
+ATOM 39  N N   . TYR A 1 5  ? 11.100 -6.650  -6.450  1.00 12.00 ? 5  TYR A N   1 
+ATOM 40  C CA  . TYR A 1 5  ? 11.530 -7.370  -7.660  1.00 12.00 ? 5  TYR A CA  1 
+ATOM 41  C C   . TYR A 1 5  ? 10.340 -7.690  -8.590  1.00 12.00 ? 5  TYR A C   1 
+ATOM 42  O O   . TYR A 1 5  ? 9.240  -7.960  -8.120  1.00 12.00 ? 5  TYR A O   1 
+ATOM 43  C CB  . TYR A 1 5  ? 12.180 -8.680  -7.220  1.00 12.00 ? 5  TYR A CB  1 
+ATOM 44  C CG  . TYR A 1 5  ? 13.360 -9.070  -8.120  1.00 12.00 ? 5  TYR A CG  1 
+ATOM 45  C CD1 . TYR A 1 5  ? 14.430 -8.170  -8.240  1.00 12.00 ? 5  TYR A CD1 1 
+ATOM 46  C CD2 . TYR A 1 5  ? 13.390 -10.360 -8.690  1.00 12.00 ? 5  TYR A CD2 1 
+ATOM 47  C CE1 . TYR A 1 5  ? 15.580 -8.560  -8.950  1.00 12.00 ? 5  TYR A CE1 1 
+ATOM 48  C CE2 . TYR A 1 5  ? 14.550 -10.760 -9.410  1.00 12.00 ? 5  TYR A CE2 1 
+ATOM 49  C CZ  . TYR A 1 5  ? 15.630 -9.850  -9.510  1.00 12.00 ? 5  TYR A CZ  1 
+ATOM 50  O OH  . TYR A 1 5  ? 16.810 -10.270 -10.030 1.00 12.00 ? 5  TYR A OH  1 
+ATOM 51  N N   . ALA A 1 6  ? 10.600 -7.580  -9.890  1.00 12.00 ? 6  ALA A N   1 
+ATOM 52  C CA  . ALA A 1 6  ? 9.600  -7.760  -10.960 1.00 12.00 ? 6  ALA A CA  1 
+ATOM 53  C C   . ALA A 1 6  ? 10.240 -7.640  -12.360 1.00 12.00 ? 6  ALA A C   1 
+ATOM 54  O O   . ALA A 1 6  ? 11.460 -7.590  -12.500 1.00 12.00 ? 6  ALA A O   1 
+ATOM 55  C CB  . ALA A 1 6  ? 8.470  -6.720  -10.810 1.00 12.00 ? 6  ALA A CB  1 
+ATOM 56  N N   . TYR A 1 7  ? 9.390  -7.720  -13.380 1.00 12.00 ? 7  TYR A N   1 
+ATOM 57  C CA  . TYR A 1 7  ? 9.810  -7.650  -14.790 1.00 12.00 ? 7  TYR A CA  1 
+ATOM 58  C C   . TYR A 1 7  ? 8.950  -6.610  -15.530 1.00 12.00 ? 7  TYR A C   1 
+ATOM 59  O O   . TYR A 1 7  ? 7.720  -6.750  -15.540 1.00 12.00 ? 7  TYR A O   1 
+ATOM 60  C CB  . TYR A 1 7  ? 9.650  -9.040  -15.430 1.00 12.00 ? 7  TYR A CB  1 
+ATOM 61  C CG  . TYR A 1 7  ? 10.540 -10.110 -14.760 1.00 12.00 ? 7  TYR A CG  1 
+ATOM 62  C CD1 . TYR A 1 7  ? 11.860 -10.270 -15.230 1.00 12.00 ? 7  TYR A CD1 1 
+ATOM 63  C CD2 . TYR A 1 7  ? 10.020 -10.910 -13.720 1.00 12.00 ? 7  TYR A CD2 1 
+ATOM 64  C CE1 . TYR A 1 7  ? 12.690 -11.230 -14.630 1.00 12.00 ? 7  TYR A CE1 1 
+ATOM 65  C CE2 . TYR A 1 7  ? 10.860 -11.880 -13.120 1.00 12.00 ? 7  TYR A CE2 1 
+ATOM 66  C CZ  . TYR A 1 7  ? 12.180 -12.020 -13.580 1.00 12.00 ? 7  TYR A CZ  1 
+ATOM 67  O OH  . TYR A 1 7  ? 12.980 -12.960 -13.020 1.00 12.00 ? 7  TYR A OH  1 
+ATOM 68  N N   . VAL A 1 8  ? 9.570  -5.520  -15.990 1.00 12.00 ? 8  VAL A N   1 
+ATOM 69  C CA  . VAL A 1 8  ? 8.890  -4.470  -16.780 1.00 12.00 ? 8  VAL A CA  1 
+ATOM 70  C C   . VAL A 1 8  ? 8.310  -5.090  -18.050 1.00 12.00 ? 8  VAL A C   1 
+ATOM 71  O O   . VAL A 1 8  ? 8.580  -6.250  -18.350 1.00 12.00 ? 8  VAL A O   1 
+ATOM 72  C CB  . VAL A 1 8  ? 9.780  -3.210  -17.060 1.00 12.00 ? 8  VAL A CB  1 
+ATOM 73  C CG1 . VAL A 1 8  ? 10.620 -3.200  -18.330 1.00 12.00 ? 8  VAL A CG1 1 
+ATOM 74  C CG2 . VAL A 1 8  ? 8.940  -1.940  -17.120 1.00 12.00 ? 8  VAL A CG2 1 
+ATOM 75  N N   . ARG A 1 9  ? 7.700  -4.230  -18.840 1.00 12.00 ? 9  ARG A N   1 
+ATOM 76  C CA  . ARG A 1 9  ? 7.100  -4.570  -20.130 1.00 12.00 ? 9  ARG A CA  1 
+ATOM 77  C C   . ARG A 1 9  ? 7.090  -3.360  -21.050 1.00 12.00 ? 9  ARG A C   1 
+ATOM 78  O O   . ARG A 1 9  ? 6.120  -2.600  -21.120 1.00 12.00 ? 9  ARG A O   1 
+ATOM 79  C CB  . ARG A 1 9  ? 5.680  -5.140  -19.960 1.00 12.00 ? 9  ARG A CB  1 
+ATOM 80  C CG  . ARG A 1 9  ? 5.770  -6.610  -19.560 1.00 12.00 ? 9  ARG A CG  1 
+ATOM 81  C CD  . ARG A 1 9  ? 4.480  -7.370  -19.870 1.00 12.00 ? 9  ARG A CD  1 
+ATOM 82  N NE  . ARG A 1 9  ? 4.810  -8.530  -20.720 1.00 12.00 ? 9  ARG A NE  1 
+ATOM 83  C CZ  . ARG A 1 9  ? 5.560  -9.590  -20.390 1.00 12.00 ? 9  ARG A CZ  1 
+ATOM 84  N NH1 . ARG A 1 9  ? 6.140  -9.720  -19.200 1.00 12.00 ? 9  ARG A NH1 1 
+ATOM 85  N NH2 . ARG A 1 9  ? 5.760  -10.550 -21.290 1.00 12.00 ? 9  ARG A NH2 1 
+ATOM 86  N N   . VAL A 1 10 ? 8.230  -3.140  -21.690 1.00 12.00 ? 10 VAL A N   1 
+ATOM 87  C CA  . VAL A 1 10 ? 8.360  -2.040  -22.660 1.00 12.00 ? 10 VAL A CA  1 
+ATOM 88  C C   . VAL A 1 10 ? 8.420  -2.640  -24.070 1.00 12.00 ? 10 VAL A C   1 
+ATOM 89  O O   . VAL A 1 10 ? 9.160  -3.580  -24.310 1.00 12.00 ? 10 VAL A O   1 
+ATOM 90  C CB  . VAL A 1 10 ? 9.580  -1.150  -22.320 1.00 12.00 ? 10 VAL A CB  1 
+ATOM 91  C CG1 . VAL A 1 10 ? 9.930  -0.140  -23.420 1.00 12.00 ? 10 VAL A CG1 1 
+ATOM 92  C CG2 . VAL A 1 10 ? 9.310  -0.370  -21.030 1.00 12.00 ? 10 VAL A CG2 1 
+ATOM 93  N N   . ARG A 1 11 ? 7.520  -2.150  -24.920 1.00 12.00 ? 11 ARG A N   1 
+ATOM 94  C CA  . ARG A 1 11 ? 7.390  -2.560  -26.340 1.00 12.00 ? 11 ARG A CA  1 
+ATOM 95  C C   . ARG A 1 11 ? 7.230  -4.080  -26.510 1.00 12.00 ? 11 ARG A C   1 
+ATOM 96  O O   . ARG A 1 11 ? 7.980  -4.750  -27.220 1.00 12.00 ? 11 ARG A O   1 
+ATOM 97  C CB  . ARG A 1 11 ? 8.580  -2.060  -27.180 1.00 12.00 ? 11 ARG A CB  1 
+ATOM 98  C CG  . ARG A 1 11 ? 8.860  -0.560  -27.010 1.00 12.00 ? 11 ARG A CG  1 
+ATOM 99  C CD  . ARG A 1 11 ? 9.450  0.020   -28.290 1.00 12.00 ? 11 ARG A CD  1 
+ATOM 100 N NE  . ARG A 1 11 ? 8.330  0.340   -29.200 1.00 12.00 ? 11 ARG A NE  1 
+ATOM 101 C CZ  . ARG A 1 11 ? 8.450  0.780   -30.450 1.00 12.00 ? 11 ARG A CZ  1 
+ATOM 102 N NH1 . ARG A 1 11 ? 9.630  0.920   -31.030 1.00 12.00 ? 11 ARG A NH1 1 
+ATOM 103 N NH2 . ARG A 1 11 ? 7.370  1.140   -31.130 1.00 12.00 ? 11 ARG A NH2 1 
+ATOM 104 N N   . GLY A 1 12 ? 6.270  -4.620  -25.760 1.00 12.00 ? 12 GLY A N   1 
+ATOM 105 C CA  . GLY A 1 12 ? 6.000  -6.080  -25.650 1.00 12.00 ? 12 GLY A CA  1 
+ATOM 106 C C   . GLY A 1 12 ? 7.270  -6.920  -25.400 1.00 12.00 ? 12 GLY A C   1 
+ATOM 107 O O   . GLY A 1 12 ? 7.360  -8.060  -25.850 1.00 12.00 ? 12 GLY A O   1 
+ATOM 108 N N   . VAL A 1 13 ? 8.240  -6.320  -24.720 1.00 12.00 ? 13 VAL A N   1 
+ATOM 109 C CA  . VAL A 1 13 ? 9.540  -6.910  -24.390 1.00 12.00 ? 13 VAL A CA  1 
+ATOM 110 C C   . VAL A 1 13 ? 9.730  -6.710  -22.890 1.00 12.00 ? 13 VAL A C   1 
+ATOM 111 O O   . VAL A 1 13 ? 9.870  -5.590  -22.390 1.00 12.00 ? 13 VAL A O   1 
+ATOM 112 C CB  . VAL A 1 13 ? 10.650 -6.250  -25.250 1.00 12.00 ? 13 VAL A CB  1 
+ATOM 113 C CG1 . VAL A 1 13 ? 12.080 -6.430  -24.730 1.00 12.00 ? 13 VAL A CG1 1 
+ATOM 114 C CG2 . VAL A 1 13 ? 10.570 -6.750  -26.700 1.00 12.00 ? 13 VAL A CG2 1 
+ATOM 115 N N   . LEU A 1 14 ? 9.450  -7.800  -22.180 1.00 12.00 ? 14 LEU A N   1 
+ATOM 116 C CA  . LEU A 1 14 ? 9.680  -7.850  -20.730 1.00 12.00 ? 14 LEU A CA  1 
+ATOM 117 C C   . LEU A 1 14 ? 11.160 -7.590  -20.420 1.00 12.00 ? 14 LEU A C   1 
+ATOM 118 O O   . LEU A 1 14 ? 12.050 -7.990  -21.180 1.00 12.00 ? 14 LEU A O   1 
+ATOM 119 C CB  . LEU A 1 14 ? 9.190  -9.160  -20.090 1.00 12.00 ? 14 LEU A CB  1 
+ATOM 120 C CG  . LEU A 1 14 ? 10.120 -10.350 -20.310 1.00 12.00 ? 14 LEU A CG  1 
+ATOM 121 C CD1 . LEU A 1 14 ? 10.530 -10.930 -18.960 1.00 12.00 ? 14 LEU A CD1 1 
+ATOM 122 C CD2 . LEU A 1 14 ? 9.480  -11.400 -21.220 1.00 12.00 ? 14 LEU A CD2 1 
+ATOM 123 N N   . VAL A 1 15 ? 11.380 -6.780  -19.400 1.00 12.00 ? 15 VAL A N   1 
+ATOM 124 C CA  . VAL A 1 15 ? 12.760 -6.400  -19.030 1.00 12.00 ? 15 VAL A CA  1 
+ATOM 125 C C   . VAL A 1 15 ? 12.820 -6.250  -17.510 1.00 12.00 ? 15 VAL A C   1 
+ATOM 126 O O   . VAL A 1 15 ? 12.120 -5.430  -16.930 1.00 12.00 ? 15 VAL A O   1 
+ATOM 127 C CB  . VAL A 1 15 ? 13.260 -5.090  -19.690 1.00 12.00 ? 15 VAL A CB  1 
+ATOM 128 C CG1 . VAL A 1 15 ? 14.730 -5.260  -20.060 1.00 12.00 ? 15 VAL A CG1 1 
+ATOM 129 C CG2 . VAL A 1 15 ? 12.520 -4.620  -20.950 1.00 12.00 ? 15 VAL A CG2 1 
+ATOM 130 N N   . ARG A 1 16 ? 13.570 -7.140  -16.850 1.00 12.00 ? 16 ARG A N   1 
+ATOM 131 C CA  . ARG A 1 16 ? 13.710 -7.130  -15.380 1.00 12.00 ? 16 ARG A CA  1 
+ATOM 132 C C   . ARG A 1 16 ? 13.820 -5.710  -14.790 1.00 12.00 ? 16 ARG A C   1 
+ATOM 133 O O   . ARG A 1 16 ? 14.530 -4.870  -15.340 1.00 12.00 ? 16 ARG A O   1 
+ATOM 134 C CB  . ARG A 1 16 ? 14.940 -7.950  -14.960 1.00 12.00 ? 16 ARG A CB  1 
+ATOM 135 C CG  . ARG A 1 16 ? 14.980 -8.120  -13.440 1.00 12.00 ? 16 ARG A CG  1 
+ATOM 136 C CD  . ARG A 1 16 ? 16.350 -8.600  -12.960 1.00 12.00 ? 16 ARG A CD  1 
+ATOM 137 N NE  . ARG A 1 16 ? 16.510 -10.030 -13.230 1.00 12.00 ? 16 ARG A NE  1 
+ATOM 138 C CZ  . ARG A 1 16 ? 17.630 -10.730 -13.020 1.00 12.00 ? 16 ARG A CZ  1 
+ATOM 139 N NH1 . ARG A 1 16 ? 18.740 -10.150 -12.570 1.00 12.00 ? 16 ARG A NH1 1 
+ATOM 140 N NH2 . ARG A 1 16 ? 17.630 -12.040 -13.190 1.00 12.00 ? 16 ARG A NH2 1 
+ATOM 141 N N   . TYR A 1 17 ? 13.040 -5.470  -13.730 1.00 12.00 ? 17 TYR A N   1 
+ATOM 142 C CA  . TYR A 1 17 ? 12.990 -4.150  -13.050 1.00 12.00 ? 17 TYR A CA  1 
+ATOM 143 C C   . TYR A 1 17 ? 12.360 -4.240  -11.630 1.00 12.00 ? 17 TYR A C   1 
+ATOM 144 O O   . TYR A 1 17 ? 12.050 -5.320  -11.150 1.00 12.00 ? 17 TYR A O   1 
+ATOM 145 C CB  . TYR A 1 17 ? 12.230 -3.160  -13.960 1.00 12.00 ? 17 TYR A CB  1 
+ATOM 146 C CG  . TYR A 1 17 ? 10.710 -3.020  -13.730 1.00 12.00 ? 17 TYR A CG  1 
+ATOM 147 C CD1 . TYR A 1 17 ? 9.910  -4.140  -13.400 1.00 12.00 ? 17 TYR A CD1 1 
+ATOM 148 C CD2 . TYR A 1 17 ? 10.170 -1.730  -13.870 1.00 12.00 ? 17 TYR A CD2 1 
+ATOM 149 C CE1 . TYR A 1 17 ? 8.520  -3.980  -13.260 1.00 12.00 ? 17 TYR A CE1 1 
+ATOM 150 C CE2 . TYR A 1 17 ? 8.770  -1.560  -13.730 1.00 12.00 ? 17 TYR A CE2 1 
+ATOM 151 C CZ  . TYR A 1 17 ? 7.980  -2.690  -13.450 1.00 12.00 ? 17 TYR A CZ  1 
+ATOM 152 O OH  . TYR A 1 17 ? 6.630  -2.560  -13.540 1.00 12.00 ? 17 TYR A OH  1 
+ATOM 153 N N   . ARG A 1 18 ? 11.920 -3.080  -11.140 1.00 12.00 ? 18 ARG A N   1 
+ATOM 154 C CA  . ARG A 1 18 ? 11.060 -2.950  -9.950  1.00 12.00 ? 18 ARG A CA  1 
+ATOM 155 C C   . ARG A 1 18 ? 9.650  -2.450  -10.280 1.00 12.00 ? 18 ARG A C   1 
+ATOM 156 O O   . ARG A 1 18 ? 9.480  -1.410  -10.900 1.00 12.00 ? 18 ARG A O   1 
+ATOM 157 C CB  . ARG A 1 18 ? 11.680 -1.960  -8.980  1.00 12.00 ? 18 ARG A CB  1 
+ATOM 158 C CG  . ARG A 1 18 ? 12.340 -2.800  -7.900  1.00 12.00 ? 18 ARG A CG  1 
+ATOM 159 C CD  . ARG A 1 18 ? 13.370 -1.940  -7.190  1.00 12.00 ? 18 ARG A CD  1 
+ATOM 160 N NE  . ARG A 1 18 ? 14.330 -2.880  -6.620  1.00 12.00 ? 18 ARG A NE  1 
+ATOM 161 C CZ  . ARG A 1 18 ? 15.540 -2.570  -6.120  1.00 12.00 ? 18 ARG A CZ  1 
+ATOM 162 N NH1 . ARG A 1 18 ? 15.960 -1.300  -6.130  1.00 12.00 ? 18 ARG A NH1 1 
+ATOM 163 N NH2 . ARG A 1 18 ? 16.300 -3.500  -5.640  1.00 12.00 ? 18 ARG A NH2 1 
+ATOM 164 N N   . ARG A 1 19 ? 8.680  -3.120  -9.670  1.00 12.00 ? 19 ARG A N   1 
+ATOM 165 C CA  . ARG A 1 19 ? 7.270  -2.730  -9.820  1.00 12.00 ? 19 ARG A CA  1 
+ATOM 166 C C   . ARG A 1 19 ? 6.660  -2.380  -8.460  1.00 12.00 ? 19 ARG A C   1 
+ATOM 167 O O   . ARG A 1 19 ? 6.960  -3.010  -7.450  1.00 12.00 ? 19 ARG A O   1 
+ATOM 168 C CB  . ARG A 1 19 ? 6.490  -3.860  -10.480 1.00 12.00 ? 19 ARG A CB  1 
+ATOM 169 C CG  . ARG A 1 19 ? 5.130  -3.440  -11.030 1.00 12.00 ? 19 ARG A CG  1 
+ATOM 170 C CD  . ARG A 1 19 ? 4.600  -4.430  -12.080 1.00 12.00 ? 19 ARG A CD  1 
+ATOM 171 N NE  . ARG A 1 19 ? 4.730  -5.830  -11.640 1.00 12.00 ? 19 ARG A NE  1 
+ATOM 172 C CZ  . ARG A 1 19 ? 4.020  -6.860  -12.090 1.00 12.00 ? 19 ARG A CZ  1 
+ATOM 173 N NH1 . ARG A 1 19 ? 3.090  -6.710  -13.020 1.00 12.00 ? 19 ARG A NH1 1 
+ATOM 174 N NH2 . ARG A 1 19 ? 4.270  -8.080  -11.640 1.00 12.00 ? 19 ARG A NH2 1 
+ATOM 175 N N   . CYS A 1 20 ? 5.890  -1.300  -8.500  1.00 12.00 ? 20 CYS A N   1 
+ATOM 176 C CA  . CYS A 1 20 ? 5.180  -0.760  -7.330  1.00 12.00 ? 20 CYS A CA  1 
+ATOM 177 C C   . CYS A 1 20 ? 3.670  -0.890  -7.590  1.00 12.00 ? 20 CYS A C   1 
+ATOM 178 O O   . CYS A 1 20 ? 3.200  -0.760  -8.720  1.00 12.00 ? 20 CYS A O   1 
+ATOM 179 C CB  . CYS A 1 20 ? 5.530  0.710   -7.140  1.00 12.00 ? 20 CYS A CB  1 
+ATOM 180 S SG  . CYS A 1 20 ? 7.320  1.100   -7.180  1.00 12.00 ? 20 CYS A SG  1 
+ATOM 181 N N   . TRP A 1 21 ? 2.980  -1.200  -6.500  1.00 12.00 ? 21 TRP A N   1 
+ATOM 182 C CA  . TRP A 1 21 ? 1.530  -1.520  -6.450  1.00 12.00 ? 21 TRP A CA  1 
+ATOM 183 C C   . TRP A 1 21 ? 1.070  -1.720  -5.000  1.00 12.00 ? 21 TRP A C   1 
+ATOM 184 O O   . TRP A 1 21 ? 1.880  -1.570  -4.060  1.00 12.00 ? 21 TRP A O   1 
+ATOM 185 C CB  . TRP A 1 21 ? 1.180  -2.770  -7.290  1.00 12.00 ? 21 TRP A CB  1 
+ATOM 186 C CG  . TRP A 1 21 ? 2.300  -3.800  -7.530  1.00 12.00 ? 21 TRP A CG  1 
+ATOM 187 C CD1 . TRP A 1 21 ? 2.580  -4.320  -8.720  1.00 12.00 ? 21 TRP A CD1 1 
+ATOM 188 C CD2 . TRP A 1 21 ? 3.320  -4.230  -6.670  1.00 12.00 ? 21 TRP A CD2 1 
+ATOM 189 N NE1 . TRP A 1 21 ? 3.710  -5.010  -8.690  1.00 12.00 ? 21 TRP A NE1 1 
+ATOM 190 C CE2 . TRP A 1 21 ? 4.220  -4.970  -7.460  1.00 12.00 ? 21 TRP A CE2 1 
+ATOM 191 C CE3 . TRP A 1 21 ? 3.550  -4.090  -5.280  1.00 12.00 ? 21 TRP A CE3 1 
+ATOM 192 C CZ2 . TRP A 1 21 ? 5.370  -5.560  -6.900  1.00 12.00 ? 21 TRP A CZ2 1 
+ATOM 193 C CZ3 . TRP A 1 21 ? 4.700  -4.660  -4.710  1.00 12.00 ? 21 TRP A CZ3 1 
+ATOM 194 C CH2 . TRP A 1 21 ? 5.600  -5.380  -5.520  1.00 12.00 ? 21 TRP A CH2 1 
+# 

@@ -1,0 +1,24 @@
+{
+  "seed": 2025,
+  "epochs": 30,
+  "batch_size": 8,
+  "backbone_sha256": "6fc79aac2501200fe3448822415952f5c1fddec0a2da4ccd07e605b04a3437a0",
+  "data_hashes": {
+    "train.csv": "e41e2870e59033c7f42aa4d29a7cfaf284d303eac382ba98ddb8f751af89e59b",
+    "development_original.csv": "af1173339077eeaaa636e7d4637f772553633e8ab558c71dcfa994188f6572a9",
+    "test_original_multilabel.csv": "59e0304cbb2fdc32519eb1f0e1aabfdb7bf9d8f9478b2d5b62c1cb8c710be917"
+  },
+  "prefix_length": 10,
+  "prefix_layers": 8,
+  "prefix_lr": 0.0003,
+  "MLP_lr": 0.001,
+  "ESMC": "zero during training and sampling",
+  "CFG": 1,
+  "temperature": 1,
+  "training_records": 964,
+  "development_records": 26,
+  "test_records": 73,
+  "trainable_parameters": 175188,
+  "architecture": "Native per-layer tissue K/V prefixes plus terminal residual MLP; generic backbone frozen",
+  "sampling_checkpoint": "Final requested epoch; no test-based checkpoint selection"
+}

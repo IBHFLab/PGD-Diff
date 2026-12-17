@@ -1,0 +1,53 @@
+{
+  "source_sha256": {
+    "README.md": "35d1bd7d13968efad8baac1d60d6f8f65ac60e2491cafc7b7a924d33ce30d2b7",
+    "train_AMP_GPT.py": "0e051f8c49f8c0a26b54a1118af028fe3206d3ddd2477088cfab5f0db09119e2",
+    "train_prompt_contrast.py": "9a60faa0a2b13f392d971b78f75a2f46a71786516676efde7e59b7ca3bcb9724",
+    "soft_prompt_embedding.py": "6673c6072e49fc01a7556fb9ed136362af0b90fb693f367ee3b096f1e980820f",
+    "prompt_model_generator.py": "eb3cdd2777e44e0469d7e4f95287ce2a1646a61fa7d2597896f7e83e0027184b",
+    "AMP_GPT_generator.py": "b1cd0c37a0686a7a070df91127d70b409534c48cf252472230a8f8f68d61c992",
+    "AMP_prompt_generator.py": "57224610bc38a2ca163ae42d781b92a699a8cfbda9883fce2e89754815209afc",
+    "train_distilation.py": "23452c90d3d1edc4e6a7b9c8a6ab225a9f75be598674ab81195a15ecf9e8dd2b",
+    "AMP_distiilation.py": "33597789440431df462665ed87fb32c705e32a7eeeb5610bbb770b004aefe962",
+    "early_stop/pytorchtools.py": "3b1371397f2be4b8baadd914fee72b7bcea243fdab28dd8f1ca78b39bb052e65",
+    "voc/vocab.txt": "6db8c6cd6361eb233005b2dfe665d40d7f1ba78951bdf0fe61fa670ce192419a",
+    "gpt2/config.json": "1ae52d7de594a8d8d4562639dc63175756cbdef837dadaaa2a84eec7e295fece"
+  },
+  "manifest_sha256": "f016e816cd40331f6a652eead6325c72d917f3f251666632cc30ecbb74081b1e",
+  "counts": {
+    "train": {
+      "ACP": 1657,
+      "nonACP": 1657
+    },
+    "validation": {
+      "ACP": 207,
+      "nonACP": 207
+    },
+    "test": {
+      "ACP": 207,
+      "nonACP": 207
+    }
+  },
+  "initialization": "Fresh GPT2; no original learned weights or old AMP/UniProt data are loaded.",
+  "base_training_pool": "All 3314 training sequences as unlabeled protein language-model data.",
+  "prompt_training_pool": "Same 1657 ACP + 1657 nonACP, with class labels; fixed validation only.",
+  "GPT2": {
+    "n_layer": 12,
+    "n_embd": 768,
+    "n_head": 8,
+    "n_positions": 62,
+    "vocab_size": 25
+  },
+  "changes": [
+    "Fixed published dataset partitions, no internal random resplit.",
+    "train() restored each epoch; real validation early stopping and best/last checkpoints.",
+    "Position capacity 50 -> 62 to retain 50 residues + CLS/SEP + 10 prompt positions; no sequence truncation.",
+    "Two class-specific native SoftEmbedding banks replace the ineffective shared bank.",
+    "Ten dummy prefix tokens prevent removal of nine sequence tokens.",
+    "Classification CE uses both labels; class 0 is not a padding class.",
+    "Validation uses the same class-conditioned prompt objective as training.",
+    "Same character tokenizer during training and generation; proper special-token decoding.",
+    "This is an explicitly corrected ACP adaptation, not an unmodified official reproduction."
+  ],
+  "stages": "GPT -> contrastive soft prompt -> direct prompt sampling. Distillation is a separate optional student and not implemented here."
+}

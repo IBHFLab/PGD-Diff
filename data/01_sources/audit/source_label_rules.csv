@@ -1,0 +1,19 @@
+﻿source,file,label_rule
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_alter_train_neg.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_alter_train_pos.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_alter_valid_neg.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_alter_valid_pos.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_main_train_neg.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_main_train_pos.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_valid_neg.fasta,filename_class
+AntiCP2.0,D:\Issue\2024_2025\data\ACP\dataset 1\AntiCP_valid_pos.fasta,filename_class
+ACP-500,D:\Issue\2024_2025\data\ACP\dataset 2\ACP500_main_pos.fasta,"filename_class; historical source convention, not a universal numeric-header convention"
+ACP-500,D:\Issue\2024_2025\data\ACP\dataset 2\ACP500_main_neg.fasta,"filename_class; historical source convention, not a universal numeric-header convention"
+ACP-164,D:\Issue\2024_2025\data\ACP\dataset 2\ACP164_valid_pos.fasta,"filename_class; historical source convention, not a universal numeric-header convention"
+ACP-164,D:\Issue\2024_2025\data\ACP\dataset 2\ACP164_valid_neg.fasta,"filename_class; historical source convention, not a universal numeric-header convention"
+ACP740,D:\Issue\2024_2025\data\ACP\dataset 3\ACP740_main.fasta,terminal_label_1_positive
+ACP240,D:\Issue\2024_2025\data\ACP\dataset 4\ACP240_main.fasta,terminal_label_1_positive
+LEE_Dataset,D:\Issue\2024_2025\data\ACP\dataset 5\LEE_main.csv,"CSV Label:1=ACP,0=nonACP"
+MLACP2.0,D:\Issue\2024_2025\data\ACP\dataset 7\MLACP2.0-Training.txt,Positive_Negative_header
+MLACP2.0,D:\Issue\2024_2025\data\ACP\dataset 7\MLACP2.0-independent-All-seq.txt,Positive_Negative_header
+CancerPPD2,D:\Issue\2024_2025\code\data\source\fasta\origin\CancerPPD_ACP.fasta,all ACP records in supplied historical source FASTA

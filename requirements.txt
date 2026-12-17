@@ -7,7 +7,7 @@ torch_geometric>=2.4.0
 accelerate>=0.20.0
 streamlit>=1.28.0
 torchmetrics>=1.0.0
-pytorch-lightning>=1.9.5
+pytorch-lightning==1.9.5
 pytorch-metric-learning>=2.0.0
 pandas>=1.5.3
 numpy>=1.26.4

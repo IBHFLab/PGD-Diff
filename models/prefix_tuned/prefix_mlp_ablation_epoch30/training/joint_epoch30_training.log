@@ -1,0 +1,13 @@
+D:\anaconda\envs\esm\lib\site-packages\transformers\utils\hub.py:128: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+PREFIX_AND_MLP_CHECK_PASSED
+EPOCH {"epoch": 21, "train_objective": 2.323884071397387, "validation_NLL": 2.720299170567439, "seconds": 21.08485722541809}
+EPOCH {"epoch": 22, "train_objective": 2.322793599987818, "validation_NLL": 2.725189905900222, "seconds": 18.27552580833435}
+EPOCH {"epoch": 23, "train_objective": 2.3220733798239843, "validation_NLL": 2.700843462577233, "seconds": 18.218072414398193}
+EPOCH {"epoch": 24, "train_objective": 2.320524602882133, "validation_NLL": 2.6903313306661754, "seconds": 18.071497201919556}
+EPOCH {"epoch": 25, "train_objective": 2.3216628703204067, "validation_NLL": 2.7050097722273607, "seconds": 18.76512098312378}
+EPOCH {"epoch": 26, "train_objective": 2.3202715491460375, "validation_NLL": 2.6920243409963756, "seconds": 18.349276065826416}
+EPOCH {"epoch": 27, "train_objective": 2.3209553001340755, "validation_NLL": 2.679840271289532, "seconds": 18.4704110622406}
+EPOCH {"epoch": 28, "train_objective": 2.319405095636352, "validation_NLL": 2.696322514460637, "seconds": 18.277618408203125}
+EPOCH {"epoch": 29, "train_objective": 2.3169985871669674, "validation_NLL": 2.72334938782912, "seconds": 17.496989488601685}
+EPOCH {"epoch": 30, "train_objective": 2.3177196112546055, "validation_NLL": 2.696171137002798, "seconds": 17.567402601242065}

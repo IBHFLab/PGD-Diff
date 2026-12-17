@@ -1,0 +1,279 @@
+{
+  "final_total": 4142,
+  "positive": 2071,
+  "negative": 2071,
+  "mapped_final_by_class": {
+    "1": 2071,
+    "0": 2071
+  },
+  "unmatched_final": 0,
+  "source_union_cross_label_conflicts": 519,
+  "final_with_opposite_source_labels": 156,
+  "raw_records": 15720,
+  "source_counts": [
+    {
+      "source": "AntiCP2.0",
+      "raw_records_positive": 1831,
+      "normalized_unique_positive": 970,
+      "eligible_unique_positive": 966,
+      "shared_same_label_positive": 932,
+      "final_matched_positive": 442,
+      "final_exclusive_positive": 18,
+      "cross_label_conflicts_positive": 485,
+      "raw_records_negative": 1831,
+      "normalized_unique_negative": 1831,
+      "eligible_unique_negative": 1829,
+      "shared_same_label_negative": 174,
+      "final_matched_negative": 855,
+      "final_exclusive_negative": 768,
+      "cross_label_conflicts_negative": 25
+    },
+    {
+      "source": "ACP-500",
+      "raw_records_positive": 250,
+      "normalized_unique_positive": 250,
+      "eligible_unique_positive": 245,
+      "shared_same_label_positive": 245,
+      "final_matched_positive": 207,
+      "final_exclusive_positive": 0,
+      "cross_label_conflicts_positive": 158,
+      "raw_records_negative": 250,
+      "normalized_unique_negative": 250,
+      "eligible_unique_negative": 224,
+      "shared_same_label_negative": 40,
+      "final_matched_negative": 0,
+      "final_exclusive_negative": 0,
+      "cross_label_conflicts_negative": 224
+    },
+    {
+      "source": "ACP-164",
+      "raw_records_positive": 82,
+      "normalized_unique_positive": 82,
+      "eligible_unique_positive": 78,
+      "shared_same_label_positive": 78,
+      "final_matched_positive": 63,
+      "final_exclusive_positive": 0,
+      "cross_label_conflicts_positive": 23,
+      "raw_records_negative": 82,
+      "normalized_unique_negative": 82,
+      "eligible_unique_negative": 76,
+      "shared_same_label_negative": 13,
+      "final_matched_negative": 0,
+      "final_exclusive_negative": 0,
+      "cross_label_conflicts_negative": 76
+    },
+    {
+      "source": "ACP740",
+      "raw_records_positive": 376,
+      "normalized_unique_positive": 376,
+      "eligible_unique_positive": 345,
+      "shared_same_label_positive": 345,
+      "final_matched_positive": 91,
+      "final_exclusive_positive": 0,
+      "cross_label_conflicts_positive": 226,
+      "raw_records_negative": 364,
+      "normalized_unique_negative": 364,
+      "eligible_unique_negative": 363,
+      "shared_same_label_negative": 27,
+      "final_matched_negative": 6,
+      "final_exclusive_negative": 0,
+      "cross_label_conflicts_negative": 157
+    },
+    {
+      "source": "ACP240",
+      "raw_records_positive": 129,
+      "normalized_unique_positive": 129,
+      "eligible_unique_positive": 123,
+      "shared_same_label_positive": 123,
+      "final_matched_positive": 29,
+      "final_exclusive_positive": 0,
+      "cross_label_conflicts_positive": 79,
+      "raw_records_negative": 111,
+      "normalized_unique_negative": 111,
+      "eligible_unique_negative": 92,
+      "shared_same_label_negative": 72,
+      "final_matched_negative": 30,
+      "final_exclusive_negative": 0,
+      "cross_label_conflicts_negative": 24
+    },
+    {
+      "source": "LEE_Dataset",
+      "raw_records_positive": 422,
+      "normalized_unique_positive": 422,
+      "eligible_unique_positive": 422,
+      "shared_same_label_positive": 409,
+      "final_matched_positive": 264,
+      "final_exclusive_positive": 7,
+      "cross_label_conflicts_positive": 131,
+      "raw_records_negative": 422,
+      "normalized_unique_negative": 422,
+      "eligible_unique_negative": 422,
+      "shared_same_label_negative": 142,
+      "final_matched_negative": 149,
+      "final_exclusive_negative": 112,
+      "cross_label_conflicts_negative": 69
+    },
+    {
+      "source": "MLACP2.0",
+      "raw_records_positive": 1853,
+      "normalized_unique_positive": 1848,
+      "eligible_unique_positive": 1848,
+      "shared_same_label_positive": 664,
+      "final_matched_positive": 1502,
+      "final_exclusive_positive": 1154,
+      "cross_label_conflicts_positive": 403,
+      "raw_records_negative": 2371,
+      "normalized_unique_negative": 2371,
+      "eligible_unique_negative": 2371,
+      "shared_same_label_negative": 186,
+      "final_matched_negative": 1160,
+      "final_exclusive_negative": 1075,
+      "cross_label_conflicts_negative": 5
+    },
+    {
+      "source": "CancerPPD2",
+      "raw_records_positive": 5346,
+      "normalized_unique_positive": 1195,
+      "eligible_unique_positive": 1144,
+      "shared_same_label_positive": 621,
+      "final_matched_positive": 783,
+      "final_exclusive_positive": 376,
+      "cross_label_conflicts_positive": 160,
+      "raw_records_negative": 0,
+      "normalized_unique_negative": 0,
+      "eligible_unique_negative": 0,
+      "shared_same_label_negative": 0,
+      "final_matched_negative": 0,
+      "final_exclusive_negative": 0,
+      "cross_label_conflicts_negative": 0
+    }
+  ],
+  "definitions": {
+    "normalization": "Uppercase; remove whitespace and br formatting only. Other nonstandard characters excluded from eligible pool; chemical modifications not decoded.",
+    "eligible": "Unique normalized source sequences containing20 standard letters and5-50 residues, before source-union conflict removal.",
+    "shared": "An eligible sequence occurs with the SAME label in at least one other audited source.",
+    "final_exclusive": "Final representative matches this source and no other audited source with the same label. Exact-match membership, not primary experimental provenance or CD-HIT cluster contribution.",
+    "charge_proxy": "Count(K)+Count(R)-Count(D)-Count(E); not a pH-specific net charge or modified-peptide charge.",
+    "GRAVY": "Mean Kyte-Doolittle hydropathy from Biopython ProteinAnalysis.gravy.",
+    "figure_population": "Final4142 representatives matched by sequence and operational label; unique once within each source. Shared peptides appear in multiple source groups, so groups are not independent."
+  },
+  "limits": [
+    "Source metadata and operational labels do not establish assay-level activity/inactivity under all conditions.",
+    "Source composition, sequence length, charge proxy and hydropathy are descriptive checks; do not establish absence of source bias.",
+    "The audit does not alter the frozen final dataset or choose new partitions.",
+    "Label disagreements discovered in the wider source union are reported separately; source-specific conventions/annotations require adjudication."
+  ],
+  "input_sha256": {
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_train_neg.fasta": "6f478503abca4f7be63df7a7bf36f78166839afb024b5c216f7a8a5ec5147eda",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_train_pos.fasta": "ce822e6a8fe24c618a03b029ff73ba146cf3baf06ef630bf88b9abded173838e",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_valid_neg.fasta": "63bede1e067a0de5b1aa2e9176064f3c2b4548633120bb86d1187654db5dbd91",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_valid_pos.fasta": "c737e7288155215ce2eae0aa1600269ab16b14750b1dcc02ed0fcbd85c5ca9f3",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_main_train_neg.fasta": "f19df2b25fc59d339840d904ea50835a8ffc0f95fb247fabe499f7b70677352a",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_main_train_pos.fasta": "e556222175daa34afa0a89d8784e7c4607074e2f8a40e76312bb41c593fc3107",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_valid_neg.fasta": "99d3fe578f0147bd7b1edb22a3d6844655ed1b6cd2f743bf8277a989f6fd38fb",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_valid_pos.fasta": "e877192c19cf86555b57e34e310b906383780b1b3123bebb0af4edcdbf6e3111",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP500_main_pos.fasta": "27d9efca63f1885d2c8b5f500f169d93631b821fd179e54301af6901d6b313a6",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP500_main_neg.fasta": "fc3e908246a3328ec9c0773320b8bfd33a3777e69bd2cf2c0d6f2d19baa0477d",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP164_valid_pos.fasta": "8827756548f4d5aab0dfdf710702f9700dfba3fa5d1d20630837808a04324eb7",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP164_valid_neg.fasta": "6385ce1dbeaaeb1e93b4a931765a02da26189b9db6fd63db54eb52da027c6ffa",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 3\\ACP740_main.fasta": "8894809fb6fd661e75d365124390e551cecf5e27357f6e388d188a9e9459abfc",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 4\\ACP240_main.fasta": "02ef2f8c35711bd107f0b5b144143205e194d250c6669d3b27567b8d2c56dd56",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 5\\LEE_main.csv": "1c57c5ee33311ccb344fb7cd844705c7af0276e977f46fd463ac1d1d763474fc",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 7\\MLACP2.0-Training.txt": "eee679858b53980266543777e137941c8de00c6cdbd2895d23fa95178fac996e",
+    "D:\\Issue\\2024_2025\\data\\ACP\\dataset 7\\MLACP2.0-independent-All-seq.txt": "fe4bad43e524abbdc0ac55d29af15fd00f50f7b75ea9951804d88a3b94b08709",
+    "D:\\Issue\\2024_2025\\code\\data\\source\\fasta\\origin\\CancerPPD_ACP.fasta": "e5ffb57579f862d195139a2b328be668caf5d90382d7e97c8a88898a2d81de20",
+    "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\CDHIT90_balanced_datasetAI\\balanced_manifestAI.csv": "be238b559ed0dab2ed844f8b025f1ded17f03a1c8c412f084570a7132ccf2c54"
+  },
+  "source_label_rules": [
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_train_neg.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_train_pos.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_valid_neg.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_alter_valid_pos.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_main_train_neg.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_main_train_pos.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_valid_neg.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "AntiCP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 1\\AntiCP_valid_pos.fasta",
+      "label_rule": "filename_class"
+    },
+    {
+      "source": "ACP-500",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP500_main_pos.fasta",
+      "label_rule": "filename_class; historical source convention, not a universal numeric-header convention"
+    },
+    {
+      "source": "ACP-500",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP500_main_neg.fasta",
+      "label_rule": "filename_class; historical source convention, not a universal numeric-header convention"
+    },
+    {
+      "source": "ACP-164",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP164_valid_pos.fasta",
+      "label_rule": "filename_class; historical source convention, not a universal numeric-header convention"
+    },
+    {
+      "source": "ACP-164",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 2\\ACP164_valid_neg.fasta",
+      "label_rule": "filename_class; historical source convention, not a universal numeric-header convention"
+    },
+    {
+      "source": "ACP740",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 3\\ACP740_main.fasta",
+      "label_rule": "terminal_label_1_positive"
+    },
+    {
+      "source": "ACP240",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 4\\ACP240_main.fasta",
+      "label_rule": "terminal_label_1_positive"
+    },
+    {
+      "source": "LEE_Dataset",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 5\\LEE_main.csv",
+      "label_rule": "CSV Label:1=ACP,0=nonACP"
+    },
+    {
+      "source": "MLACP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 7\\MLACP2.0-Training.txt",
+      "label_rule": "Positive_Negative_header"
+    },
+    {
+      "source": "MLACP2.0",
+      "file": "D:\\Issue\\2024_2025\\data\\ACP\\dataset 7\\MLACP2.0-independent-All-seq.txt",
+      "label_rule": "Positive_Negative_header"
+    },
+    {
+      "source": "CancerPPD2",
+      "file": "D:\\Issue\\2024_2025\\code\\data\\source\\fasta\\origin\\CancerPPD_ACP.fasta",
+      "label_rule": "all ACP records in supplied historical source FASTA"
+    }
+  ]
+}

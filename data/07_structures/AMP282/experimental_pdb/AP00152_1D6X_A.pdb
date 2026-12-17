@@ -1,0 +1,57 @@
+EXPDTA    SOLUTION NMR
+REMARK AMP source IDs AP00152,DRAMP02975; RCSB 1D6X; label_asym A; auth_asym A; model 1
+REMARK EXPERIMENT SOLUTION NMR; source coordinates unchanged; backbone-only export
+ATOM      1  N   VAL A   1      16.587   1.159  -7.592  1.00  0.00           N
+ATOM      2  CA  VAL A   1      17.468   0.242  -6.824  1.00  0.00           C
+ATOM      3  C   VAL A   1      17.843   0.843  -5.474  1.00  0.00           C
+ATOM      4  O   VAL A   1      18.212   2.015  -5.387  1.00  0.00           O
+ATOM      5  N   ARG A   2      17.749   0.034  -4.424  1.00  0.00           N
+ATOM      6  CA  ARG A   2      18.079   0.489  -3.079  1.00  0.00           C
+ATOM      7  C   ARG A   2      18.867  -0.570  -2.323  1.00  0.00           C
+ATOM      8  O   ARG A   2      18.553  -1.759  -2.387  1.00  0.00           O
+ATOM      9  N   ARG A   3      19.898  -0.129  -1.614  1.00  0.00           N
+ATOM     10  CA  ARG A   3      20.741  -1.037  -0.850  1.00  0.00           C
+ATOM     11  C   ARG A   3      21.774  -0.273  -0.033  1.00  0.00           C
+ATOM     12  O   ARG A   3      22.080  -0.644   1.100  1.00  0.00           O
+ATOM     13  N   PHE A   4      22.307   0.796  -0.621  1.00  0.00           N
+ATOM     14  CA  PHE A   4      23.298   1.634   0.014  1.00  0.00           C
+ATOM     15  C   PHE A   4      23.078   1.759   1.521  1.00  0.00           C
+ATOM     16  O   PHE A   4      22.286   2.577   1.983  1.00  0.00           O
+ATOM     17  N   PRO A   5      23.788   0.948   2.307  1.00  0.00           N
+ATOM     18  CA  PRO A   5      23.675   0.984   3.762  1.00  0.00           C
+ATOM     19  C   PRO A   5      24.205   2.299   4.328  1.00  0.00           C
+ATOM     20  O   PRO A   5      24.126   3.338   3.674  1.00  0.00           O
+ATOM     21  N   TRP A   6      24.757   2.249   5.528  1.00  0.00           N
+ATOM     22  CA  TRP A   6      25.322   3.427   6.164  1.00  0.00           C
+ATOM     23  C   TRP A   6      26.793   3.170   6.447  1.00  0.00           C
+ATOM     24  O   TRP A   6      27.439   3.890   7.209  1.00  0.00           O
+ATOM     25  N   TRP A   7      27.306   2.114   5.819  1.00  0.00           N
+ATOM     26  CA  TRP A   7      28.687   1.710   5.972  1.00  0.00           C
+ATOM     27  C   TRP A   7      29.319   1.392   4.613  1.00  0.00           C
+ATOM     28  O   TRP A   7      30.483   1.000   4.541  1.00  0.00           O
+ATOM     29  N   TRP A   8      28.546   1.569   3.534  1.00  0.00           N
+ATOM     30  CA  TRP A   8      29.032   1.309   2.194  1.00  0.00           C
+ATOM     31  C   TRP A   8      30.045   2.365   1.727  1.00  0.00           C
+ATOM     32  O   TRP A   8      30.936   2.059   0.940  1.00  0.00           O
+ATOM     33  N   PRO A   9      29.917   3.637   2.170  1.00  0.00           N
+ATOM     34  CA  PRO A   9      30.801   4.711   1.765  1.00  0.00           C
+ATOM     35  C   PRO A   9      32.247   4.261   1.550  1.00  0.00           C
+ATOM     36  O   PRO A   9      32.951   4.790   0.689  1.00  0.00           O
+ATOM     37  N   PHE A  10      32.683   3.284   2.343  1.00  0.00           N
+ATOM     38  CA  PHE A  10      34.044   2.767   2.247  1.00  0.00           C
+ATOM     39  C   PHE A  10      34.185   1.768   1.100  1.00  0.00           C
+ATOM     40  O   PHE A  10      35.193   1.766   0.392  1.00  0.00           O
+ATOM     41  N   LEU A  11      33.177   0.920   0.917  1.00  0.00           N
+ATOM     42  CA  LEU A  11      33.214  -0.079  -0.152  1.00  0.00           C
+ATOM     43  C   LEU A  11      33.018   0.578  -1.514  1.00  0.00           C
+ATOM     44  O   LEU A  11      32.308   1.577  -1.637  1.00  0.00           O
+ATOM     45  N   ARG A  12      33.653   0.014  -2.535  1.00  0.00           N
+ATOM     46  CA  ARG A  12      33.546   0.548  -3.887  1.00  0.00           C
+ATOM     47  C   ARG A  12      34.271  -0.349  -4.887  1.00  0.00           C
+ATOM     48  O   ARG A  12      33.642  -1.007  -5.714  1.00  0.00           O
+ATOM     49  N   ARG A  13      35.597  -0.366  -4.807  1.00  0.00           N
+ATOM     50  CA  ARG A  13      36.405  -1.176  -5.702  1.00  0.00           C
+ATOM     51  C   ARG A  13      36.567  -2.594  -5.163  1.00  0.00           C
+ATOM     52  O   ARG A  13      35.795  -2.973  -4.258  1.00  0.00           O
+TER
+END

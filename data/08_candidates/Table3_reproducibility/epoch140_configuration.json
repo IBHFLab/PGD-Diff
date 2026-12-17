@@ -1,0 +1,36 @@
+{
+  "n": 10000,
+  "seed": 2026,
+  "threads": 1,
+  "checkpoint_sha256": "13079f29be4956bb7d55ecc43dc179884df2b62322a5b2a990e96badb032a727",
+  "training_seed": 2025,
+  "completed_epochs": 140,
+  "diffusion_timesteps": 200,
+  "beta_end": 0.01,
+  "temperature": 0.1,
+  "mode": "ESMC zero-block sampling ablation",
+  "feature_order": [
+    "blosum",
+    "pam",
+    "hydrophobicity",
+    "esmc",
+    "aac",
+    "aarpc",
+    "cksapp"
+  ],
+  "block_widths": [
+    20,
+    20,
+    20,
+    1152,
+    20,
+    20,
+    800
+  ],
+  "ESMC_slice_start": 60,
+  "ESMC_slice_stop": 1212,
+  "bio_width": 2052,
+  "reference": null,
+  "reference_hashes": {},
+  "script_sha256": "d760419753693732c3c09a076e5834baccf567d60fda3f11fc240ca7f41eb43f"
+}

@@ -1,0 +1,36 @@
+{
+  "n": 60,
+  "split_counts": {
+    "train": 45,
+    "test": 8,
+    "validation": 7
+  },
+  "class_counts": {
+    "ACP": 51,
+    "nonACP": 9
+  },
+  "unique_pdb_entries": 60,
+  "median_CA_RMSD_A": 3.1439833403987123,
+  "median_CA_RMSD_CI95": [
+    2.3774409451874936,
+    3.8619904977004347
+  ],
+  "spearman_rho": -0.5325368157821617,
+  "spearman_CI95": [
+    -0.7134506632432359,
+    -0.30569759241273636
+  ],
+  "experimental_methods": {
+    "SOLUTION NMR": 49,
+    "X-RAY DIFFRACTION": 8,
+    "ELECTRON MICROSCOPY": 3
+  },
+  "reference_policy": "Predetermined method/resolution/identifier ordering, first MODEL; not chosen by prediction agreement.",
+  "bootstrap": "2000 resamples, unique sequence as unit, seed2026",
+  "limits": [
+    "Reference and prediction may differ in chemical modifications or experimental environment.",
+    "Distinct PDB entries do not establish statistical independence or chemical equivalence.",
+    "Final training input coordinates were not replaced by this archival operation.",
+    "Heldout15 and perturbation414 fixed-weight analyses unchanged; no retraining equivalence claim."
+  ]
+}

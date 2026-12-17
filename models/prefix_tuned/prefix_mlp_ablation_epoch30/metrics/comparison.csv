@@ -1,0 +1,5 @@
+metric,MLP_only,Prefix_MLP,delta
+Test-referenced agreement,0.45,0.4625,0.0125
+Test-referenced Macro-F1,0.4121148313004131,0.4065459800187232,-0.0055688512816899
+Training-referenced agreement,0.55,0.55625,0.0062499999999999
+Training-referenced Macro-F1,0.524104130349609,0.5247896441874847,0.0006855138378757

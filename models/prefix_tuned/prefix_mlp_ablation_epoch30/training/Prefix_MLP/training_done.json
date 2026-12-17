@@ -1,0 +1,4 @@
+{
+  "epochs": 30,
+  "checkpoint": "weights/Prefix_MLP_epoch030.pt"
+}

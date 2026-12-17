@@ -1,211 +1,347 @@
-# generate_conditional_peptides.py (最终修正版 - 支持分层长度采样)
-# 修改点：
-# 1. 新增 length_sampling_strategy 参数，支持 'uniform' (默认) 和 'stratified' (分层比例)。
-# 2. 实现 stratified 采样逻辑：5-15(1/6), 15-25(2/6), 25-35(2/6), 35-50(1/6)。
-# 3. 从检查点提取 hyper_parameters，用其构造模型。
-# 4. 自动适配检查点的类别数，从 cancer_to_idx.json 中截取对应数量的类别。
+#!/usr/bin/env python
+"""
+组织条件肽段生成脚本
+加载冻结的通用 PGD-Diff 骨干 (weights/generators/PGD-Diff.ckpt) 与
+联合训练的 K/V prefix + terminal residual MLP 权重 (weights/conditional/Prefix_MLP.pt)，
+按组织标签进行条件扩散采样。
 
-import torch
+默认 paired 模式与 train/run_prefix_MLP.py 的采样逻辑一致：
+每个长度同时生成所有选定组织（batch 内共享长度），速度快且可复现。
+也支持 --mode per-tissue 为每个组织独立采样长度并单独生成。
+"""
+
+# Resolve imports and project paths independently of this entry point location.
+import sys as _pgd_sys
+from pathlib import Path as _PgdPath
+_pgd_base = next(p for p in _PgdPath(__file__).resolve().parents if (p / "util" / "_project_layout.py").is_file())
+_pgd_sys.path.insert(0, str(_pgd_base))
+from util._project_layout import ROOT as _PGD_ROOT, script_path as _pgd_script_path
+import os
+import sys
 import json
-import numpy as np
+import csv
+import time
+import hashlib
+import argparse
+import contextlib
+from functools import lru_cache
 from pathlib import Path
-from models.prefix_tuned.PGD_Diff_condition import PGD_Diff
-import warnings
-import inspect
 
-def parse_lengths(lengths_str):
-    return [int(x) for x in lengths_str.split(',')]
+os.environ.setdefault('USE_TF', '0')
+os.environ.setdefault('HF_HUB_OFFLINE', '1')
+os.environ.setdefault('TRANSFORMERS_OFFLINE', '1')
+os.environ.setdefault('PYTHONDONTWRITEBYTECODE', '1')
+try:
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+except Exception:
+    pass
 
-def sample_stratified_lengths(n_seq, min_len=5, max_len=50, seed=None):
-    """
-    按照 1:2:2:1 的比例在不同长度区间采样
-    区间定义:
-    1. [5, 15]
-    2. [15, 25]
-    3. [25, 35]
-    4. [35, 50]
-    """
+ROOT = Path(_PGD_ROOT)
+RUNTIME = ROOT / 'data/06_tissue/mlp_runtime/runtime'
+DATA = ROOT / 'data/06_tissue/mlp_reference'
+TISSUES = ['blood', 'brain', 'breast', 'cervix', 'liver', 'lung', 'prostate', 'skin']
+TISSUE_TO_IDX = {t: i for i, t in enumerate(TISSUES)}
+
+DEFAULT_BACKBONE = ROOT / 'weights/generators/PGD-Diff.ckpt'
+DEFAULT_CHECKPOINT = ROOT / 'weights/conditional/Prefix_MLP.pt'
+DEFAULT_OUTPUT = ROOT / 'data/output/conditional_peptides'
+
+if not RUNTIME.is_dir():
+    raise FileNotFoundError(f'Missing runtime snapshot: {RUNTIME}')
+if not DATA.is_dir():
+    raise FileNotFoundError(f'Missing mlp_reference data: {DATA}')
+
+# 与 train/run_prefix_MLP.py 保持一致：在 runtime 快照目录工作，
+# 以便 util.constant 读取训练时使用的 data/source/fasta/ACP.fasta。
+os.chdir(RUNTIME)
+sys.path.insert(0, str(RUNTIME))
+
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+
+from models.PGD_Diff import PGD_Diff
+import util.embed.sequence as features
+from util.embed.embedding import sequence_embedding
+from util.embed.sequence import index_to_fasta
+from util.constant import aa_count_freq
+
+# 训练与采样均使用 zero ESMC（与 run_prefix_MLP.py 相同）。
+features.get_esmc_embedding_from_peptide = lambda s: np.zeros((len(s), 1152), np.float32)
+
+
+class ResidualMLP(nn.Module):
+    """与 train/run_prefix_MLP.py 中的 terminal residual MLP 完全一致。"""
+
+    def __init__(self):
+        super().__init__()
+        self.norm = nn.LayerNorm(128)
+        self.mlp = nn.Sequential(nn.Linear(152, 64), nn.SiLU(), nn.Linear(64, 20))
+        nn.init.zeros_(self.mlp[-1].weight)
+        nn.init.zeros_(self.mlp[-1].bias)
+
+    def forward(self, h, c, t):
+        f = 2. ** torch.arange(8, device=h.device, dtype=h.dtype)
+        a = t.to(h.dtype)[:, None] / 199 * f[None, :] * np.pi
+        return 2 * torch.tanh(self.mlp(torch.cat([
+            self.norm(h), c, torch.sin(a), torch.cos(a)], -1)) / 2)
+
+
+def resolve_path(path):
+    """相对路径按项目根目录解析（脚本内部会 chdir 到 runtime 快照目录）。"""
+    p = Path(path)
+    return p if p.is_absolute() else (ROOT / p)
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1048576), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def load_models(backbone_path, checkpoint_path, device):
+    """加载冻结骨干、注入并加载每层 K/V prefix 与 residual MLP head。"""
+    backbone_path = Path(backbone_path).resolve()
+    checkpoint_path = Path(checkpoint_path).resolve()
+    if not backbone_path.is_file():
+        raise FileNotFoundError(f'Backbone checkpoint not found: {backbone_path}')
+    if not checkpoint_path.is_file():
+        raise FileNotFoundError(f'Prefix_MLP checkpoint not found: {checkpoint_path}')
+
+    model = PGD_Diff(
+        n_timestep=200, beta_schedule='linear', beta_start=1e-7, beta_end=.01,
+        temperature=.1, learning_rate_struct=.001, learning_rate_seq=.001, learning_rate_cont=.001)
+    original = torch.load(str(backbone_path), map_location='cpu', weights_only=False)
+    original_state = original['state_dict'] if isinstance(original, dict) and 'state_dict' in original else original
+    model.load_state_dict(original_state, strict=True)
+    for p in model.parameters():
+        p.requires_grad_(False)
+
+    # 激活原生 prefix 路径，结构与 run_prefix_MLP.py 一致。
+    prefix_params = []
+    for block in model.transformer.blocks:
+        width = block.attn_global.query.in_features
+        block.prefix_k = nn.Parameter(torch.zeros(8, 10, width))
+        block.prefix_v = nn.Parameter(torch.zeros(8, 10, width))
+        prefix_params.extend([block.prefix_k, block.prefix_v])
+
+    saved = torch.load(str(checkpoint_path), map_location='cpu', weights_only=False)
+    if not isinstance(saved, dict) or 'prefix' not in saved or 'head' not in saved:
+        raise ValueError('Prefix_MLP checkpoint must contain prefix and head entries')
+    saved_prefix = saved['prefix']
+    named_params = dict(model.named_parameters())
+    missing = sorted(set(saved_prefix) - set(named_params))
+    if missing:
+        raise KeyError(f'Checkpoint prefix keys missing in model: {missing}')
+    with torch.no_grad():
+        for name, tensor in saved_prefix.items():
+            if tuple(named_params[name].shape) != tuple(tensor.shape):
+                raise ValueError(f'Shape mismatch for {name}: model {tuple(named_params[name].shape)} vs ckpt {tuple(tensor.shape)}')
+            named_params[name].copy_(tensor)
+
+    head = ResidualMLP()
+    head.load_state_dict(saved['head'], strict=True)
+
+    model.to(device).eval()
+    head.to(device).eval()
+    if hasattr(model, 'seq_constant_data') and isinstance(model.seq_constant_data, torch.Tensor):
+        model.seq_constant_data = model.seq_constant_data.to(device)
+
+    epoch = int(saved.get('epoch', -1)) if saved.get('epoch') is not None else None
+    return model, head, epoch, original_state
+
+
+def make_logits(model, head, device):
+    @lru_cache(maxsize=8192)
+    def embed(seq):
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink):
+            return sequence_embedding(fasta=seq).astype(np.float32)
+
+    def logits(seqs, times, labels):
+        lengths = torch.tensor([len(s) for s in seqs], device=device)
+        batch = torch.repeat_interleave(torch.arange(len(seqs), device=device), lengths)
+        tt = torch.repeat_interleave(torch.tensor(times, device=device), lengths)
+        ids = torch.tensor(labels, device=device)
+        x = torch.tensor(np.concatenate([embed(s) for s in seqs]), device=device)
+        with open(os.devnull, 'w', encoding='utf-8') as sink, contextlib.redirect_stdout(sink):
+            h = model.transformer(model.projection(x), tt, batch, cancer_idx=ids)
+        base = model.seq_ffn(h)
+        condition = torch.nn.functional.one_hot(ids, 8).float()[batch]
+        delta = head(h, condition, tt)
+        return base + delta, batch
+
+    return logits
+
+
+def sample_batch(logits, model, tissue_ids, length, seed, device, prior):
+    """采样 batch 个共享长度的序列；返回每个样本的序列与采样 seed。"""
+    batch_size = len(tissue_ids)
+    g = torch.Generator().manual_seed(int(seed))
+    uniforms = torch.rand((model.num_timestep, int(length)), generator=g).to(device)
+    z = (prior.cumsum(-1)[None, :] < uniforms[0, :, None]).sum(-1).clamp(max=19).repeat(batch_size)
+    with torch.inference_mode():
+        for t in range(model.num_timestep - 1, 0, -1):
+            seqs = [index_to_fasta(v) for v in z.view(batch_size, int(length))]
+            logits_val, batch = logits(seqs, [t] * batch_size, tissue_ids)
+            post = model.q_posterior(
+                logits_val.softmax(-1),
+                torch.full((batch_size,), t, device=device, dtype=torch.long),
+                batch).double()
+            post = post / post.sum(-1, keepdim=True)
+            z = (post.cumsum(-1) < uniforms[model.num_timestep - t].repeat(batch_size)[:, None]).sum(-1).clamp(max=19)
+    return [index_to_fasta(v) for v in z.view(batch_size, int(length))]
+
+
+def sample_one(logits, model, tissue_id, length, seed, device, prior):
+    return sample_batch(logits, model, [tissue_id], length, seed, device, prior)[0]
+
+
+def collect_lengths(fit_df, tissues, n, seed, mode, fixed_length=None):
     rng = np.random.default_rng(seed)
-    
-    # 定义区间边界 (左闭右开或左闭右闭需统一，这里采用左闭右闭，注意重叠点处理)
-    # 为了避免边界重复，我们定义互斥区间:
-    # Range 1: 5-14
-    # Range 2: 15-24
-    # Range 3: 25-34
-    # Range 4: 35-50
-    # 但用户要求是 5-15, 15-25... 通常意味着包含边界。
-    # 为了简单且符合直觉，我们使用以下互斥分段：
-    # R1: [5, 14] (10个值) -> 比例 1
-    # R2: [15, 24] (10个值) -> 比例 2
-    # R3: [25, 34] (10个值) -> 比例 2
-    # R4: [35, 50] (16个值) -> 比例 1
-    
-    # 如果用户坚持 5-15, 15-25 这种重叠写法，通常在编程中处理为 [5,15), [15,25)...
-    # 这里我们采用更自然的生物序列长度分布逻辑：
-    # Bucket 1: 5-15 (含15)
-    # Bucket 2: 16-25
-    # Bucket 3: 26-35
-    # Bucket 4: 36-50
-    
-    buckets = [
-        (5, 15),   # 1份
-        (16, 25),  # 2份
-        (26, 35),  # 2份
-        (36, 50)   # 1份
-    ]
-    ratios = [1, 2, 2, 1]
-    total_ratio = sum(ratios)
-    
-    lengths = []
-    remaining_samples = n_seq
-    remaining_ratio = total_ratio
-    
-    for i, (low, high) in enumerate(buckets):
-        ratio = ratios[i]
-        # 计算当前桶应分配的样本数，使用向下取整，最后余数补到最后一个桶或随机分配
-        count = int(np.round(n_seq * ratio / total_ratio))
-        
-        # 修正最后一个桶的数量以匹配总数
-        if i == len(buckets) - 1:
-            count = n_seq - len(lengths)
-            
-        if count > 0:
-            # 在 [low, high] 之间均匀采样
-            sampled = rng.integers(low, high + 1, size=count).tolist()
-            lengths.extend(sampled)
-            
-    # 打乱顺序，避免相同长度的序列聚集在一起
-    rng.shuffle(lengths)
-    return lengths
-
-def main():
-    import argparse
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--ckpt', type=str, default="models/prefix_tuned/last.ckpt")
-    parser.add_argument('--cancer', type=str, required=True)
-    parser.add_argument('--n_seq', type=int, default=None)
-    parser.add_argument('--lengths', type=str, default=None)
-    parser.add_argument('--min_len', type=int, default=5)
-    parser.add_argument('--max_len', type=int, default=50)
-    parser.add_argument('--fasta_out', action='store_true')
-    parser.add_argument('--guidance_scale', type=float, default=3.0)
-    parser.add_argument('--temperature', type=float, default=0.8)
-    # 新增参数：长度采样策略
-    parser.add_argument('--length_strategy', type=str, default='stratified', 
-                        choices=['uniform', 'stratified'],
-                        help="长度采样策略: uniform(均匀随机), stratified(1:2:2:1分层)")
-    args = parser.parse_args()
-
-    # 确定长度列表
-    if args.lengths:
-        lengths = parse_lengths(args.lengths)
-        n_seq = len(lengths)
+    plan = {}
+    if fixed_length is not None:
+        for tissue in tissues:
+            plan[tissue] = [int(fixed_length)] * n
+        return plan
+    if mode == 'paired':
+        pool = [len(s) for s in fit_df['sequence'].astype(str)]
+        if not pool:
+            raise RuntimeError('No training sequences available for length sampling')
+        lengths = rng.choice(pool, n, replace=len(pool) < n).astype(int).tolist()
+        for tissue in tissues:
+            plan[tissue] = lengths
     else:
-        if args.n_seq is None:
-            raise ValueError("请提供 --n_seq 或 --lengths")
-        n_seq = args.n_seq
-        
-        if args.length_strategy == 'stratified':
-            print(f"📏 使用分层长度采样策略 (5-15:1, 16-25:2, 26-35:2, 36-50:1)")
-            lengths = sample_stratified_lengths(n_seq, min_len=args.min_len, max_len=args.max_len)
-        else:
-            print(f"📏 使用均匀长度采样策略 ({args.min_len}-{args.max_len})")
-            rng = np.random.default_rng()
-            lengths = rng.integers(args.min_len, args.max_len + 1, size=n_seq).tolist()
+        for tissue in tissues:
+            pool = [len(s) for s in fit_df.loc[fit_df['labels'] == tissue, 'sequence'].astype(str)]
+            if not pool:
+                raise RuntimeError(f'No fit lengths for tissue: {tissue}')
+            plan[tissue] = rng.choice(pool, n, replace=len(pool) < n).astype(int).tolist()
+    return plan
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description='组织条件肽段生成 (PGD-Diff + Prefix_MLP.pt)')
+    p.add_argument('--n', type=int, default=20, help='每个组织生成的序列条数 (默认 20)')
+    p.add_argument('--seed', type=int, default=42, help='采样随机种子 (默认 42)')
+    p.add_argument('--tissues', nargs='+', choices=TISSUES, default=TISSUES, help='目标组织列表')
+    p.add_argument('--checkpoint', type=Path, default=DEFAULT_CHECKPOINT, help='Prefix_MLP.pt 路径')
+    p.add_argument('--backbone', type=Path, default=DEFAULT_BACKBONE, help='通用 PGD-Diff.ckpt 路径')
+    p.add_argument('--output', type=Path, default=DEFAULT_OUTPUT, help='输出目录')
+    p.add_argument('--mode', choices=['paired', 'per-tissue'], default='paired',
+                   help='paired: 同长度批量生成各组织（与 run_prefix_MLP 一致）; per-tissue: 每组织独立采样长度')
+    p.add_argument('--length', type=int, default=None, help='固定生成长度（可选，5-50）')
+    p.add_argument('--overwrite', action='store_true', help='允许覆盖已有输出目录')
+    return p.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    if args.n < 1:
+        raise ValueError('--n 必须大于 0')
+    if args.length is not None and not 5 <= args.length <= 50:
+        raise ValueError('--length 必须在 5-50 之间')
+    if len(set(args.tissues)) != len(args.tissues):
+        raise ValueError('--tissues 不允许重复')
+
+    out = resolve_path(args.output)
+    backbone_path = resolve_path(args.backbone)
+    checkpoint_path = resolve_path(args.checkpoint)
+    if out.exists() and any(out.iterdir()) and not args.overwrite:
+        raise RuntimeError(f'Output directory is not empty: {out} (use --overwrite to replace)')
+    out.mkdir(parents=True, exist_ok=True)
 
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
+    torch.set_num_threads(2)
+    print(f'Device: {device}')
+    print(f'Loading backbone: {backbone_path}')
+    print(f'Loading Prefix_MLP: {checkpoint_path}')
+    model, head, epoch, backbone_state = load_models(backbone_path, checkpoint_path, device)
 
-    # ========== 1. 加载检查点并提取超参数 ==========
-    print(f"📦 加载检查点: {args.ckpt}")
-    ckpt = torch.load(args.ckpt, map_location='cpu')
-    hparams = ckpt.get('hyper_parameters', {})
-    # 确保 num_cancer_types 存在
-    if 'num_cancer_types' not in hparams:
-        state_dict = ckpt['state_dict']
-        if 'cancer_embedding.weight' in state_dict:
-            hparams['num_cancer_types'] = state_dict['cancer_embedding.weight'].shape[0]
-        elif 'transformer.blocks.0.prefix_k' in state_dict:
-            hparams['num_cancer_types'] = state_dict['transformer.blocks.0.prefix_k'].shape[0]
-        else:
-            raise ValueError("无法从检查点推断 num_cancer_types")
-    model_num_classes = hparams['num_cancer_types']
-    print(f"📌 检查点中的癌症类别数: {model_num_classes}")
+    fit = pd.read_csv(DATA / 'train.csv')
+    assert all(row_label in TISSUES for row_label in fit['labels'].unique())
+    plan = collect_lengths(fit, args.tissues, args.n, args.seed, args.mode, args.length)
+    logits = make_logits(model, head, device)
+    prior = torch.tensor(aa_count_freq, dtype=torch.float32, device=device)
 
-    # ========== 2. 读取映射文件，截取前 model_num_classes 个类别 ==========
-    ckpt_dir = Path(args.ckpt).parent
-    mapping_file = ckpt_dir / "cancer_to_idx.json"
-    if not mapping_file.exists():
-        raise FileNotFoundError(f"未找到映射文件: {mapping_file}")
-    with open(mapping_file, 'r') as f:
-        full_cancer_to_idx = json.load(f)
-    all_cancer_names = sorted(full_cancer_to_idx.keys())
-    if len(all_cancer_names) < model_num_classes:
-        raise ValueError(f"mapping 文件只有 {len(all_cancer_names)} 个类别，少于检查点的 {model_num_classes}")
-    elif len(all_cancer_names) > model_num_classes:
-        warnings.warn(f"mapping 文件包含 {len(all_cancer_names)} 个类别，但检查点只有 {model_num_classes} 个。"
-                      f"将只使用前 {model_num_classes} 个类别: {all_cancer_names[:model_num_classes]}")
-        cancer_names = all_cancer_names[:model_num_classes]
+    config = {
+        'backbone': str(backbone_path),
+        'backbone_sha256': sha256_file(backbone_path),
+        'checkpoint': str(checkpoint_path),
+        'checkpoint_sha256': sha256_file(checkpoint_path),
+        'checkpoint_epoch': epoch,
+        'mode': args.mode,
+        'n_per_tissue': args.n,
+        'seed': args.seed,
+        'tissues': args.tissues,
+        'tissue_to_idx': {t: TISSUE_TO_IDX[t] for t in args.tissues},
+        'lengths': plan,
+        'fixed_length': args.length,
+        'ESMC': 'zero (same as run_prefix_MLP training)',
+        'CFG': 1,
+        'temperature': 1,
+        'sampler': 'native posterior / 200 diffusion steps; inverse-CDF categorical draw',
+    }
+    (out / 'configuration.json').write_text(json.dumps(config, indent=2, ensure_ascii=False), encoding='utf-8')
+
+    rows = []
+    if args.mode == 'paired':
+        tissue_ids = [TISSUE_TO_IDX[t] for t in args.tissues]
+        lengths = plan[args.tissues[0]]
+        for i, length in enumerate(lengths):
+            length = int(length)
+            seed = args.seed + i
+            started = time.time()
+            seqs = sample_batch(logits, model, tissue_ids, length, seed, device, prior)
+            for tissue, seq in zip(args.tissues, seqs):
+                row = {'tissue': tissue, 'index': i + 1, 'length': len(seq), 'sequence': seq,
+                       'sample_seed': seed, 'seconds': round(time.time() - started, 3)}
+                rows.append(row)
+            print(f'[{i + 1}/{len(lengths)}] length={length} generated {len(args.tissues)} sequences in {time.time() - started:.2f}s', flush=True)
     else:
-        cancer_names = all_cancer_names
-    cancer_to_idx = {name: i for i, name in enumerate(cancer_names)}
-    print(f"✅ 模型使用的癌症类别: {cancer_names}")
+        for tissue in args.tissues:
+            for i, length in enumerate(plan[tissue]):
+                length = int(length)
+                seed = args.seed + TISSUES.index(tissue) * 100000 + i
+                started = time.time()
+                seq = sample_one(logits, model, TISSUE_TO_IDX[tissue], length, seed, device, prior)
+                rows.append({'tissue': tissue, 'index': i + 1, 'length': len(seq), 'sequence': seq,
+                             'sample_seed': seed, 'seconds': round(time.time() - started, 3)})
+                print(f'[{tissue} {i + 1}/{len(plan[tissue])}] length={length} in {time.time() - started:.2f}s', flush=True)
 
-    # ========== 3. 解析用户指定的癌症名称，构建多热向量 ==========
-    user_cancers = [c.strip() for c in args.cancer.split(',')]
-    multi_hot = torch.zeros(model_num_classes, dtype=torch.float32)
-    unknown = []
-    for name in user_cancers:
-        if name in cancer_to_idx:
-            multi_hot[cancer_to_idx[name]] = 1.0
-        else:
-            unknown.append(name)
-    if unknown:
-        print(f"⚠️ 未知癌症: {unknown}")
-        print(f"   可用: {cancer_names}")
-        return
-    multi_hot_batch = multi_hot.unsqueeze(0).repeat(n_seq, 1)
-    print(f"✅ 生成针对 [{args.cancer}] 的 {n_seq} 条序列")
-    print(f"   多热向量: {multi_hot.tolist()}")
+    valid = set('ACDEFGHIKLMNPQRSTVWY')
+    for r in rows:
+        assert len(r['sequence']) == r['length'] and set(r['sequence']) <= valid, r
 
-    # ========== 4. 使用检查点中的超参数实例化模型 ==========
-    print("🔄 使用检查点超参数实例化模型...")
-    # 获取 PGD_Diff 的默认参数
-    sig = inspect.signature(PGD_Diff.__init__)
-    defaults = {k: v.default for k, v in sig.parameters.items() if v.default is not inspect.Parameter.empty}
-    # 合并，hparams 覆盖默认值
-    merged_params = {**defaults, **hparams}
-    # 创建模型
-    model = PGD_Diff(**merged_params)
-    # 加载权重
-    model.load_state_dict(ckpt['state_dict'], strict=False)
-    model.eval()
-    model.to(device)
-    print("✅ 模型加载成功")
+    with (out / 'candidates.csv').open('w', newline='', encoding='utf-8') as f:
+        writer = csv.DictWriter(f, fieldnames=['tissue', 'index', 'length', 'sequence', 'sample_seed', 'seconds'])
+        writer.writeheader()
+        writer.writerows(rows)
 
-    # ========== 5. 生成 ==========
-    print(f"🚀 开始生成... (guidance_scale={args.guidance_scale})")
-    sequences, _, _ = model.denoise_seq_sample_with_prefix(
-        cancer_multi_hot=multi_hot_batch,
-        n_seq=n_seq,
-        seq_length=lengths,
-        fasta_out_statue=args.fasta_out,
-        guidance_scale=args.guidance_scale
-    )
+    for tissue in args.tissues:
+        subset = [r for r in rows if r['tissue'] == tissue]
+        (out / f'{tissue}.fasta').write_text(
+            ''.join(f'>{tissue}_{r["index"]:04d}\n{r["sequence"]}\n' for r in subset), encoding='ascii')
 
-    # ========== 6. 保存 ==========
-    safe_name = args.cancer.lower().replace(' ', '_').replace(',', '_')
-    out_file = ckpt_dir / f"generated_{safe_name}_peptides.txt"
-    with open(out_file, 'w') as f:
-        for seq in sequences:
-            f.write(seq + '\n')
-    print(f"✅ 序列已保存至 {out_file}")
-    
-    # 统计长度分布
-    from collections import Counter
-    len_counts = Counter(lengths)
-    print("\n📊 生成长度分布统计:")
-    for l in sorted(len_counts.keys()):
-        print(f"   Length {l}: {len_counts[l]} sequences")
+    (out / 'all_generated.fasta').write_text(
+        ''.join(f'>{r["tissue"]}_{r["index"]:04d}\n{r["sequence"]}\n' for r in rows), encoding='ascii')
+
+    summary = {
+        'completed': True,
+        'total': len(rows),
+        'unique_sequences': len({r['sequence'] for r in rows}),
+        'per_tissue': {t: sum(1 for r in rows if r['tissue'] == t) for t in args.tissues},
+        'backbone_sha256': config['backbone_sha256'],
+        'checkpoint_sha256': config['checkpoint_sha256'],
+        'checkpoint_epoch': epoch,
+    }
+    (out / 'generation_done.json').write_text(json.dumps(summary, indent=2, ensure_ascii=False), encoding='utf-8')
+    print(f'DONE: {len(rows)} sequences saved to {out}')
+    return 0
+
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

@@ -1,0 +1,59 @@
+{
+  "train_pool": 1047,
+  "n_fit": 964,
+  "n_real_development": 26,
+  "n_test": 73,
+  "excluded_augmented_validation_family_records": 83,
+  "seed": 2025,
+  "scope": "Exploratory centroid-curated task. Curation preceded all splits; validation/test are not untouched from feature selection. Real development mothers; no descendant of held validation family enters fitting.",
+  "counts": [
+    {
+      "tissue": "blood",
+      "fit_augmented": 270,
+      "development_real": 9,
+      "test_real": 23
+    },
+    {
+      "tissue": "brain",
+      "fit_augmented": 120,
+      "development_real": 4,
+      "test_real": 10
+    },
+    {
+      "tissue": "breast",
+      "fit_augmented": 79,
+      "development_real": 0,
+      "test_real": 5
+    },
+    {
+      "tissue": "cervix",
+      "fit_augmented": 54,
+      "development_real": 2,
+      "test_real": 4
+    },
+    {
+      "tissue": "liver",
+      "fit_augmented": 107,
+      "development_real": 5,
+      "test_real": 13
+    },
+    {
+      "tissue": "lung",
+      "fit_augmented": 29,
+      "development_real": 1,
+      "test_real": 3
+    },
+    {
+      "tissue": "prostate",
+      "fit_augmented": 199,
+      "development_real": 1,
+      "test_real": 6
+    },
+    {
+      "tissue": "skin",
+      "fit_augmented": 106,
+      "development_real": 4,
+      "test_real": 9
+    }
+  ]
+}

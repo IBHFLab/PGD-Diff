@@ -1,0 +1,5 @@
+model,reference,agreement,macro_f1
+MLP_only,Test,0.45,0.41211483130041315
+MLP_only,Training,0.55,0.524104130349609
+Prefix_MLP,Test,0.4625,0.4065459800187232
+Prefix_MLP,Training,0.55625,0.5247896441874847

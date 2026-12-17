@@ -1,0 +1,66 @@
+[
+  {
+    "tissue": "blood",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "LVKFKHWKKFKKIKRKLQKK",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "brain",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "IVKSLAVKLFKINLAFGAFL",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "breast",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "LWLLLAKLLLLLGLALLALL",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "cervix",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "LWKKLLKKLKKLLLAKLIKL",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "liver",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "GVFYLRVMLSKGCIAPGRPL",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "lung",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "LVKFLDVKLKKLILAKLRKL",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "prostate",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "AFKKLAFKLKKLALAKAAKL",
+    "batch": "epoch30_20each"
+  },
+  {
+    "tissue": "skin",
+    "index": 7,
+    "seed": 1049,
+    "length": 20,
+    "sequence": "AWKKLAMKLKKAAHAKAAKL",
+    "batch": "epoch30_20each"
+  }
+]

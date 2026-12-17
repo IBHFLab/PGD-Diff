@@ -1,0 +1,41 @@
+EXPDTA    SOLID-STATE NMR
+REMARK AMP source IDs AP01473,DRAMP01262; RCSB 6F3V; label_asym A; auth_asym A; model 1
+REMARK EXPERIMENT SOLID-STATE NMR; source coordinates unchanged; backbone-only export
+ATOM      1  N   ARG A   1       1.329   0.000   0.000  1.00  0.00           N
+ATOM      2  CA  ARG A   1       2.093  -0.000  -1.242  1.00  0.00           C
+ATOM      3  C   ARG A   1       1.294  -0.644  -2.371  1.00  0.00           C
+ATOM      4  O   ARG A   1       1.587  -1.753  -2.818  1.00  0.00           O
+ATOM      5  N   PRO A   2       0.261   0.068  -2.845  1.00  0.00           N
+ATOM      6  CA  PRO A   2      -0.601  -0.414  -3.929  1.00  0.00           C
+ATOM      7  C   PRO A   2       0.119  -0.446  -5.272  1.00  0.00           C
+ATOM      8  O   PRO A   2       1.208   0.104  -5.433  1.00  0.00           O
+ATOM      9  N   PRO A   3      -0.501  -1.106  -6.262  1.00  0.00           N
+ATOM     10  CA  PRO A   3       0.063  -1.225  -7.609  1.00  0.00           C
+ATOM     11  C   PRO A   3       0.058   0.103  -8.359  1.00  0.00           C
+ATOM     12  O   PRO A   3       0.927   0.361  -9.190  1.00  0.00           O
+ATOM     13  N   GLY A   4      -0.929   0.943  -8.060  1.00  0.00           N
+ATOM     14  CA  GLY A   4      -1.028   2.234  -8.714  1.00  0.00           C
+ATOM     15  C   GLY A   4       0.141   3.142  -8.386  1.00  0.00           C
+ATOM     16  O   GLY A   4       0.428   4.086  -9.121  1.00  0.00           O
+ATOM     17  N   PHE A   5       0.816   2.857  -7.277  1.00  0.00           N
+ATOM     18  CA  PHE A   5       1.958   3.657  -6.851  1.00  0.00           C
+ATOM     19  C   PHE A   5       3.265   3.047  -7.349  1.00  0.00           C
+ATOM     20  O   PHE A   5       4.239   3.757  -7.598  1.00  0.00           O
+ATOM     21  N   SER A   6       3.278   1.725  -7.490  1.00  0.00           N
+ATOM     22  CA  SER A   6       4.466   1.018  -7.953  1.00  0.00           C
+ATOM     23  C   SER A   6       4.933   1.564  -9.299  1.00  0.00           C
+ATOM     24  O   SER A   6       4.180   2.203 -10.034  1.00  0.00           O
+ATOM     25  N   PRO A   7       6.208   1.308  -9.630  1.00  0.00           N
+ATOM     26  CA  PRO A   7       6.805   1.764 -10.889  1.00  0.00           C
+ATOM     27  C   PRO A   7       6.239   1.029 -12.099  1.00  0.00           C
+ATOM     28  O   PRO A   7       6.330   1.511 -13.229  1.00  0.00           O
+ATOM     29  N   PHE A   8       5.655  -0.140 -11.856  1.00  0.00           N
+ATOM     30  CA  PHE A   8       5.075  -0.942 -12.927  1.00  0.00           C
+ATOM     31  C   PHE A   8       3.729  -0.371 -13.366  1.00  0.00           C
+ATOM     32  O   PHE A   8       3.282  -0.601 -14.490  1.00  0.00           O
+ATOM     33  N   ARG A   9       3.089   0.374 -12.470  1.00  0.00           N
+ATOM     34  CA  ARG A   9       1.794   0.976 -12.764  1.00  0.00           C
+ATOM     35  C   ARG A   9       1.648   2.321 -12.058  1.00  0.00           C
+ATOM     36  O   ARG A   9       0.655   3.025 -12.242  1.00  0.00           O
+TER
+END

@@ -1,0 +1,122 @@
+{
+  "identity_threshold": 0.9,
+  "original_clean_counts": {
+    "1": 2452,
+    "0": 4337
+  },
+  "CDHIT_representatives": {
+    "1": 2071,
+    "0": 4213
+  },
+  "split_counts": {
+    "train": {
+      "1": 1657,
+      "0": 3371
+    },
+    "validation": {
+      "1": 207,
+      "0": 421
+    },
+    "test": {
+      "1": 207,
+      "0": 421
+    }
+  },
+  "groups": 6131,
+  "largest_group": 12,
+  "joint_CDHIT_mixed_label_clusters": 54,
+  "NW_pairs_aligned": 2108,
+  "NW_above_threshold_edges": 202,
+  "commands": [
+    [
+      "D:\\Issue\\2024_2025\\big article\\design\\\u6295\u7a3f\\Briefings in Bioinformatics\\\u8fd4\u4fee\\AI\\CDHIT_toolsAI\\cd-hitAI.exe",
+      "-i",
+      "ACP_inputAI.fasta",
+      "-o",
+      "ACP_representativesAI.fasta",
+      "-c",
+      "0.9",
+      "-n",
+      "2",
+      "-l",
+      "4",
+      "-G",
+      "1",
+      "-aS",
+      "0.8",
+      "-aL",
+      "0.8",
+      "-g",
+      "1",
+      "-T",
+      "1",
+      "-M",
+      "4000",
+      "-d",
+      "0"
+    ],
+    [
+      "D:\\Issue\\2024_2025\\big article\\design\\\u6295\u7a3f\\Briefings in Bioinformatics\\\u8fd4\u4fee\\AI\\CDHIT_toolsAI\\cd-hitAI.exe",
+      "-i",
+      "nonACP_inputAI.fasta",
+      "-o",
+      "nonACP_representativesAI.fasta",
+      "-c",
+      "0.9",
+      "-n",
+      "2",
+      "-l",
+      "4",
+      "-G",
+      "1",
+      "-aS",
+      "0.8",
+      "-aL",
+      "0.8",
+      "-g",
+      "1",
+      "-T",
+      "1",
+      "-M",
+      "4000",
+      "-d",
+      "0"
+    ],
+    [
+      "D:\\Issue\\2024_2025\\big article\\design\\\u6295\u7a3f\\Briefings in Bioinformatics\\\u8fd4\u4fee\\AI\\CDHIT_toolsAI\\cd-hitAI.exe",
+      "-i",
+      "all_representativesAI.fasta",
+      "-o",
+      "joint_groupingAI.fasta",
+      "-c",
+      "0.9",
+      "-n",
+      "2",
+      "-l",
+      "4",
+      "-G",
+      "1",
+      "-aS",
+      "0.8",
+      "-aL",
+      "0.8",
+      "-g",
+      "1",
+      "-T",
+      "1",
+      "-M",
+      "4000",
+      "-d",
+      "0"
+    ]
+  ],
+  "protocol": "Classwise CD-HIT reduction; all representatives retained for grouping; joint CD-HIT clusters PLUS global NW audit edges grouped before approx80/10/10 split, seed42",
+  "audit_definition": "NW BLOSUM62 gapopen10 extend0.5; identical aligned residues / shorter full length; nongap aligned coverage>=80% of both sequences. Separate explicit audit, not identical CD-HIT alignment engine.",
+  "short_peptide_options": "word size2, discard length4 =>5..50 retained; global CD-HIT identity,80% coverage on both sequences; no label assigned to a cross-class cluster",
+  "caveats": [
+    "CD-HIT is greedy; different thresholds do not necessarily produce nested representative sets.",
+    "Global alignment audit adds conservative group constraints; percentages are not normalized edit similarity.",
+    "This is a revised split, not proof that earlier model checkpoints never saw its test sequences. No training started."
+  ],
+  "binary_sha256": "8ab3d08f4cc870eb7625478d2848190a05d3bfa0fb9dcc1b29ab6d6ce8c3b9d0"
+}

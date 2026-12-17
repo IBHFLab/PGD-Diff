@@ -1,0 +1,32 @@
+{
+  "general_unique": 4142,
+  "partitions": {
+    "fit": {
+      "n": 964,
+      "exact_general_overlap": 0,
+      "actual_pretraining_fit_overlap": 0
+    },
+    "dev": {
+      "n": 26,
+      "exact_general_overlap": 18,
+      "actual_pretraining_fit_overlap": 16
+    },
+    "test": {
+      "n": 73,
+      "exact_general_overlap": 51,
+      "actual_pretraining_fit_overlap": 39
+    }
+  },
+  "pairwise_exact": {
+    "fit_dev": 0,
+    "fit_test": 0,
+    "dev_test": 0
+  },
+  "generated": {
+    "n": 1600,
+    "unique": 1575,
+    "exact_all_reference": 0,
+    "exact_pretrain_or_fit": 0
+  },
+  "actual_pretraining_fit_n": 3314
+}

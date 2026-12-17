@@ -1,0 +1,29 @@
+EXPDTA    SOLUTION NMR
+REMARK AMP source IDs DRAMP03818; RCSB 2OTQ; label_asym A; auth_asym A; model 1
+REMARK EXPERIMENT SOLUTION NMR; source coordinates unchanged; backbone-only export
+ATOM      1  N   ARG A   1       0.500   1.464   2.077  1.00  0.00           N
+ATOM      2  CA  ARG A   1      -0.735   0.690   2.233  1.00  0.00           C
+ATOM      3  C   ARG A   1      -0.487  -0.705   2.838  1.00  0.00           C
+ATOM      4  O   ARG A   1       0.615  -1.000   3.297  1.00  0.00           O
+ATOM      5  N   ARG A   2      -1.562  -1.516   2.867  1.00  0.00           N
+ATOM      6  CA  ARG A   2      -1.751  -2.817   3.524  1.00  0.00           C
+ATOM      7  C   ARG A   2      -0.490  -3.662   3.771  1.00  0.00           C
+ATOM      8  O   ARG A   2      -0.278  -4.108   4.897  1.00  0.00           O
+ATOM      9  N   TRP A   3       0.320  -3.897   2.729  1.00  0.00           N
+ATOM     10  CA  TRP A   3       1.510  -4.750   2.750  1.00  0.00           C
+ATOM     11  C   TRP A   3       2.575  -4.245   1.756  1.00  0.00           C
+ATOM     12  O   TRP A   3       3.564  -4.936   1.509  1.00  0.00           O
+ATOM     13  N   PHE A   4       2.374  -3.042   1.201  1.00  0.00           N
+ATOM     14  CA  PHE A   4       3.186  -2.423   0.161  1.00  0.00           C
+ATOM     15  C   PHE A   4       3.287  -0.909   0.413  1.00  0.00           C
+ATOM     16  O   PHE A   4       3.011  -0.442   1.519  1.00  0.00           O
+ATOM     17  N   TRP A   5       3.711  -0.154  -0.610  1.00  0.00           N
+ATOM     18  CA  TRP A   5       3.825   1.301  -0.611  1.00  0.00           C
+ATOM     19  C   TRP A   5       2.586   1.986  -0.019  1.00  0.00           C
+ATOM     20  O   TRP A   5       1.486   1.822  -0.550  1.00  0.00           O
+ATOM     21  N   ARG A   6       2.805   2.776   1.051  1.00  0.00           N
+ATOM     22  CA  ARG A   6       1.826   3.549   1.829  1.00  0.00           C
+ATOM     23  C   ARG A   6       0.598   2.773   2.349  1.00  0.00           C
+ATOM     24  O   ARG A   6      -0.262   3.375   2.994  1.00  0.00           O
+TER
+END

@@ -1,0 +1,26 @@
+{
+  "seed": 2025,
+  "epochs": 200,
+  "batch_size": 16,
+  "patience": 20,
+  "learning_rate": 0.001,
+  "prefix_length": 10,
+  "condition_drop": 0.15,
+  "aux_weight": 0.1,
+  "esmc_mode": "full",
+  "checkpoint": "D:\\Issue\\2024_2025\\PGD-Diff_main\\weights\\generators\\PGD-Diff.ckpt",
+  "checkpoint_sha256": "6fc79aac2501200fe3448822415952f5c1fddec0a2da4ccd07e605b04a3437a0",
+  "input_sha256": "b8040d538488f67c6885edddc999274c66cb2fee139d233a389757e00048c3bc",
+  "n_input": 1013,
+  "n_fit": 911,
+  "n_development_validation": 102,
+  "test_policy": "192 original test sequences never read during training",
+  "validation_scope": "Family-held-out development subset of previously train-curated data, NOT untouched confirmatory validation.",
+  "changes": [
+    "Explicit QKV/output projection weight mapping; freeze existing backbone.",
+    "Sample categorical noisy residue tokens before native sequence feature extraction.",
+    "Residue CE replaces double-softmax KL; per-sequence loss averaging.",
+    "Selected centroid label supplies condition; full parent annotations supply auxiliary BCE (annotation absence not experimental inactivity).",
+    "Train prefix K/V, prefix normalisation/scales, global condition mapping, auxiliary classifier/AA embedding only."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "input_files": [
+    {
+      "path": "D:\\Issue\\2024_2025\\code\\data\\source\\fasta\\split_data\\old\\ACP_train.fasta",
+      "label": 1,
+      "records": 2318,
+      "sha256": "cce86b5f0dc32c511f947e0a13eae97afb5fbc23a2c829d9928d9161551e758e"
+    },
+    {
+      "path": "D:\\Issue\\2024_2025\\code\\data\\source\\fasta\\split_data\\old\\ACP_valid.fasta",
+      "label": 1,
+      "records": 289,
+      "sha256": "0a355aa8807e32ec06d76c5d31003eacba7fd8ed3c263bc25a2cc63000841703"
+    },
+    {
+      "path": "D:\\Issue\\2024_2025\\code\\data\\source\\fasta\\split_data\\old\\ACP_test.fasta",
+      "label": 1,
+      "records": 291,
+      "sha256": "8c81ce4745d90f4f49e174c547c9a79f0df965acafad34e6760175e849a40c8d"
+    },
+    {
+      "path": "D:\\Issue\\2024_2025\\data\\Merge\\Processed\\filtered_combined_neg.fasta",
+      "label": 0,
+      "records": 4684,
+      "sha256": "fc434f3c8ea477b1220624f469e41c273399aecf14001f7c951f6837f219a712"
+    }
+  ],
+  "stages": {
+    "1": {
+      "raw_records": 2898,
+      "unique_after_normalization": 2818,
+      "within_class_duplicate_records": 80,
+      "cross_class_conflicting_unique": 345,
+      "after_conflict_removal": 2473,
+      "nonstandard_unique_removed": 0,
+      "length_below5": 21,
+      "length_above50": 0,
+      "final_clean_unique": 2452
+    },
+    "0": {
+      "raw_records": 4684,
+      "unique_after_normalization": 4684,
+      "within_class_duplicate_records": 0,
+      "cross_class_conflicting_unique": 345,
+      "after_conflict_removal": 4339,
+      "nonstandard_unique_removed": 0,
+      "length_below5": 2,
+      "length_above50": 0,
+      "final_clean_unique": 4337
+    }
+  },
+  "conflicting_unique_sequences": 345,
+  "clean_total": 6789,
+  "split_counts": {
+    "train": {
+      "1": 1962,
+      "0": 3469
+    },
+    "validation": {
+      "1": 245,
+      "0": 434
+    },
+    "test": {
+      "1": 245,
+      "0": 434
+    }
+  },
+  "families": 5695,
+  "split_rule": "ONE split from the full cleaned pool, approx80/10/10 by normalized edit similarity>=0.8 connected components; seed42; not BLAST identity",
+  "source_recovery": "ACP old split backups total2898; negative pre-split filtered file4684. Root ACP.fasta2318 is already a train subset and is NOT the full input.",
+  "limitations": [
+    "These files reflect preserved local snapshots; notebook output counts alone do not prove historical byte identity.",
+    "Uppercase normalization follows original notebook convention; chemical stereochemistry/modifications not resolved.",
+    "Label conflicts removed from both classes, not resolved as negative truth.",
+    "Group split is provisional and does not erase earlier model exposure. New retraining not started."
+  ],
+  "original_files_overwritten": false
+}

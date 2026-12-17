@@ -1,0 +1,30 @@
+{
+  "original_checkpoint_sha256": "6fc79aac2501200fe3448822415952f5c1fddec0a2da4ccd07e605b04a3437a0",
+  "trainable_parameters": 11348,
+  "all_original_parameters_frozen": true,
+  "training_records": 964,
+  "training_real_parents": 309,
+  "validation_records": 26,
+  "test_records": 73,
+  "training_data_sha256": "e41e2870e59033c7f42aa4d29a7cfaf284d303eac382ba98ddb8f751af89e59b",
+  "validation_data_sha256": "af1173339077eeaaa636e7d4637f772553633e8ab558c71dcfa994188f6572a9",
+  "test_data_sha256": "59e0304cbb2fdc32519eb1f0e1aabfdb7bf9d8f9478b2d5b62c1cb8c710be917",
+  "ESMC": "zero train/sample",
+  "labels": [
+    "blood",
+    "brain",
+    "breast",
+    "cervix",
+    "liver",
+    "lung",
+    "prostate",
+    "skin"
+  ],
+  "condition_training": "50% single annotation;30% random nonempty subset;20% all annotations; normalize multihot by active count",
+  "architecture": "Frozen original generic; only terminal residual MLP; delta bounded±2; hard zero for empty label",
+  "sampler": "original posterior/day schedule; batching validated, inverse-CDF categorical draw with common random numbers",
+  "n_per_tissue": null,
+  "seed": 2025,
+  "device": "cuda",
+  "limitations": "Centroid fitting preceded split and used test features/labels for curation. Curated-distribution exploratory experiment; not untouched generalization. Internal validation uses real held-family mothers; their augmented descendants excluded. No tissue-selective biological interpretation."
+}

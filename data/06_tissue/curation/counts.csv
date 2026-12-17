@@ -1,0 +1,9 @@
+﻿tissue,raw_original_memberships,after_centroid,train_original,test_original,train_augmented_unique_before_exclusion,train_final_unique
+blood,237,115,92,23,341,300
+brain,112,50,40,10,158,132
+breast,517,28,23,5,84,79
+cervix,309,22,18,4,70,61
+liver,146,64,51,13,165,121
+lung,408,14,11,3,39,33
+prostate,277,68,62,6,229,202
+skin,304,45,36,9,142,119

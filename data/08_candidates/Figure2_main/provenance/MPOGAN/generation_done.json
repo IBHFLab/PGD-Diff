@@ -1,0 +1,10 @@
+{
+  "checkpoint": "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\original_flow_epoch200AI\\run01\\MPOGAN\\models\\gen_models\\MPOGAN\\200_gen.pth",
+  "checkpoint_sha256": "462876e4a41935ed22fca51bcfed82a4efc5af4b8b343ea736da6781823fda07",
+  "seed": 2025,
+  "n": 10000,
+  "unique": 9999,
+  "seconds": 1.7071412000000006,
+  "sampler": "Original MyUtils.generate_seqs + explicit gen.to(device); no_grad; max_seq_len50; original decoding; no activity/length filtering",
+  "fasta": "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\original_flow_epoch200AI\\run01\\MPOGAN\\export_10000AIV2_seed2025\\MPOGAN_10000AI.fasta"
+}

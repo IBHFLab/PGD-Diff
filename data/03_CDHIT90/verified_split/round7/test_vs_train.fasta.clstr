@@ -1,0 +1,1256 @@
+>Cluster 0
+0	50aa, >SEQ_1e57fd2b21095659c481... *
+>Cluster 1
+0	50aa, >SEQ_302460a218cb53481397... *
+>Cluster 2
+0	50aa, >SEQ_6b00a60615685f5de76c... *
+>Cluster 3
+0	50aa, >SEQ_71f19d4e0b7187be7752... *
+>Cluster 4
+0	50aa, >SEQ_0ad24c9f7588bcece9f2... *
+>Cluster 5
+0	49aa, >SEQ_83bf1bc5c262c0a7b1af... *
+>Cluster 6
+0	49aa, >SEQ_eaa3db328e55eb637070... *
+>Cluster 7
+0	49aa, >SEQ_127220ed43aa818186de... *
+>Cluster 8
+0	49aa, >SEQ_464877de6aa2b5f8f9f7... *
+>Cluster 9
+0	48aa, >SEQ_39ca0e5c552372986fb7... *
+>Cluster 10
+0	48aa, >SEQ_155e64781b1939125932... *
+>Cluster 11
+0	48aa, >SEQ_64d5423e70d41bb24d42... *
+>Cluster 12
+0	48aa, >SEQ_ecbd5efd8b842ce3069c... *
+>Cluster 13
+0	48aa, >SEQ_04fb4e506f96725547d7... *
+>Cluster 14
+0	47aa, >SEQ_de1dfe6e29894c0969fb... *
+>Cluster 15
+0	47aa, >SEQ_d76cc1864e794d9bdca2... *
+>Cluster 16
+0	47aa, >SEQ_65434ae34ecfcbc80a9d... *
+>Cluster 17
+0	47aa, >SEQ_fe9b92cc1c87bd633d08... *
+>Cluster 18
+0	47aa, >SEQ_989a08c57780ef5ccc5b... *
+>Cluster 19
+0	47aa, >SEQ_54824972b400f4e8435f... *
+>Cluster 20
+0	47aa, >SEQ_8c703dc8d8a900d5c924... *
+>Cluster 21
+0	47aa, >SEQ_6b43620359649841db4c... *
+>Cluster 22
+0	47aa, >SEQ_38b6d4717f9939c52342... *
+>Cluster 23
+0	46aa, >SEQ_0aaac34300e6e303e521... *
+>Cluster 24
+0	46aa, >SEQ_e53762f91bd4d83f29b6... *
+>Cluster 25
+0	46aa, >SEQ_17c4d8f658500608f2b6... *
+>Cluster 26
+0	46aa, >SEQ_f069ec09ee57567803c2... *
+>Cluster 27
+0	46aa, >SEQ_c3cebe0990eecb11df4b... *
+>Cluster 28
+0	46aa, >SEQ_66b50ed21c95f0ef1191... *
+>Cluster 29
+0	46aa, >SEQ_5724aeb550ff9a88cb35... *
+>Cluster 30
+0	45aa, >SEQ_a1f34fadadb7fb883bbc... *
+>Cluster 31
+0	45aa, >SEQ_a9335e4c16c8f68a9048... *
+>Cluster 32
+0	45aa, >SEQ_78d8e8f299b908cdbe83... *
+>Cluster 33
+0	45aa, >SEQ_b0cba158fc368752a25d... *
+>Cluster 34
+0	44aa, >SEQ_c3164af95baf2c3aaba8... *
+>Cluster 35
+0	44aa, >SEQ_56c6e8da57323ee10231... *
+>Cluster 36
+0	44aa, >SEQ_677057c2a45da6023e3f... *
+>Cluster 37
+0	44aa, >SEQ_2cafe2b5bd546806a967... *
+>Cluster 38
+0	44aa, >SEQ_f5934b9c87696d127176... *
+>Cluster 39
+0	43aa, >SEQ_5285d16f13cad0e32560... *
+>Cluster 40
+0	43aa, >SEQ_fb7b054d63d761be3a6f... *
+>Cluster 41
+0	43aa, >SEQ_be92bb9c5a9f957aba3d... *
+>Cluster 42
+0	43aa, >SEQ_68107f856c1c37f766e3... *
+>Cluster 43
+0	42aa, >SEQ_4f211d85def26e332032... *
+>Cluster 44
+0	42aa, >SEQ_6eb1b6a5d89764130c5a... *
+>Cluster 45
+0	42aa, >SEQ_1fc9e5bea76ad553e2bc... *
+>Cluster 46
+0	42aa, >SEQ_4644d3a3fbb5c28f97f5... *
+>Cluster 47
+0	42aa, >SEQ_491554fd03e75ab5d778... *
+>Cluster 48
+0	42aa, >SEQ_a2361bdb4710c96021fe... *
+>Cluster 49
+0	42aa, >SEQ_513a318701d99e9126c2... *
+>Cluster 50
+0	42aa, >SEQ_05483f916ee7d2e80991... *
+>Cluster 51
+0	41aa, >SEQ_a0cd33f35178cc038a56... *
+>Cluster 52
+0	41aa, >SEQ_9d55e7eaa3abcb76913e... *
+>Cluster 53
+0	41aa, >SEQ_84e2bb20caf41b357c1a... *
+>Cluster 54
+0	41aa, >SEQ_970cc213e0968f045e70... *
+>Cluster 55
+0	41aa, >SEQ_85b7971c0097503b03ee... *
+>Cluster 56
+0	41aa, >SEQ_b88b6d1f47f1247fdbef... *
+>Cluster 57
+0	41aa, >SEQ_bf25221ca3ccfb1e64a8... *
+>Cluster 58
+0	41aa, >SEQ_776ced995cc95d0f0471... *
+>Cluster 59
+0	40aa, >SEQ_9a5545d47c599c3355cf... *
+>Cluster 60
+0	40aa, >SEQ_146350af0d672ad7f2b1... *
+>Cluster 61
+0	40aa, >SEQ_c5eb8615fb143c70d491... *
+>Cluster 62
+0	40aa, >SEQ_363f80ebc7f494605f5a... *
+>Cluster 63
+0	40aa, >SEQ_188e3bca2cd506718711... *
+>Cluster 64
+0	39aa, >SEQ_598efeeb4e18ca176802... *
+>Cluster 65
+0	39aa, >SEQ_1c49963ab2ead7d81dca... *
+>Cluster 66
+0	39aa, >SEQ_5f223fdf5ed3712c6361... *
+>Cluster 67
+0	39aa, >SEQ_bca4324f01bfbb7ed1ab... *
+>Cluster 68
+0	39aa, >SEQ_65f22147c032bef6d041... *
+>Cluster 69
+0	39aa, >SEQ_7df7c3fe6878bf74a826... *
+>Cluster 70
+0	38aa, >SEQ_2fb08774699bd24aa9cf... *
+>Cluster 71
+0	38aa, >SEQ_76c807677400556c88f6... *
+>Cluster 72
+0	38aa, >SEQ_9dad651ccb4ed4d9d554... *
+>Cluster 73
+0	38aa, >SEQ_7d186328faba1d586bc2... *
+>Cluster 74
+0	38aa, >SEQ_ca8cc7b264e7bf9a546f... *
+>Cluster 75
+0	38aa, >SEQ_6995a9ca5d00b6c29fed... *
+>Cluster 76
+0	37aa, >SEQ_81508198f5088685554a... *
+>Cluster 77
+0	37aa, >SEQ_1681d4cf4b5beea439a1... *
+>Cluster 78
+0	37aa, >SEQ_ac791583e2d605dd2871... *
+>Cluster 79
+0	37aa, >SEQ_040474add39ef8701a1d... *
+>Cluster 80
+0	37aa, >SEQ_fd942c95df6e78436e01... *
+>Cluster 81
+0	37aa, >SEQ_4cc3f7e999c74b5a1df4... *
+>Cluster 82
+0	37aa, >SEQ_d1c5b15a274f0b38d926... *
+>Cluster 83
+0	37aa, >SEQ_9cb2512455f8c1c8af87... *
+>Cluster 84
+0	37aa, >SEQ_a47ef197152c5bd4974f... *
+>Cluster 85
+0	37aa, >SEQ_ac13d45938710a1afc40... *
+>Cluster 86
+0	37aa, >SEQ_bbeaf3bc10e909c2aa77... *
+>Cluster 87
+0	37aa, >SEQ_3f0ab8c74f33be93a919... *
+>Cluster 88
+0	37aa, >SEQ_6454ef1bcaf2785c5413... *
+>Cluster 89
+0	37aa, >SEQ_0c712cad60d518591197... *
+>Cluster 90
+0	37aa, >SEQ_838dd9738aea758b8e48... *
+>Cluster 91
+0	37aa, >SEQ_f4176eec54d57d3bc0f7... *
+>Cluster 92
+0	36aa, >SEQ_29998b434b9e0aeda46b... *
+>Cluster 93
+0	36aa, >SEQ_6d9e6f4b5fbc2eecc366... *
+>Cluster 94
+0	36aa, >SEQ_679e99c4a16360423ac1... *
+>Cluster 95
+0	36aa, >SEQ_3b9a1b7930292f69fc1c... *
+>Cluster 96
+0	36aa, >SEQ_cb088de49fe4180d2718... *
+>Cluster 97
+0	36aa, >SEQ_d98208857bca0b5636cc... *
+>Cluster 98
+0	36aa, >SEQ_61bdcb7a07a5e0700dd7... *
+>Cluster 99
+0	35aa, >SEQ_45a1d427491de62f174f... *
+>Cluster 100
+0	35aa, >SEQ_31d8a3a1c9753ed9e5cc... *
+>Cluster 101
+0	35aa, >SEQ_23f980f941cc547267e3... *
+>Cluster 102
+0	35aa, >SEQ_71b1b0625bd988f5a684... *
+>Cluster 103
+0	35aa, >SEQ_ce0ee7458740427109cc... *
+>Cluster 104
+0	35aa, >SEQ_5a900d15598e8787a723... *
+>Cluster 105
+0	35aa, >SEQ_98a3ed29b60a2a57805c... *
+>Cluster 106
+0	35aa, >SEQ_a7d2e8bd4a5d4c7cad7c... *
+>Cluster 107
+0	35aa, >SEQ_6dce5c937cf1a30583a0... *
+>Cluster 108
+0	35aa, >SEQ_c9a500d51281f029d6df... *
+>Cluster 109
+0	34aa, >SEQ_9c5ffd88b1d87b557d55... *
+>Cluster 110
+0	34aa, >SEQ_23e069c2d9432a2544e3... *
+>Cluster 111
+0	34aa, >SEQ_0201d6c886a04683fb88... *
+>Cluster 112
+0	34aa, >SEQ_bfd17a981885c2295eea... *
+>Cluster 113
+0	34aa, >SEQ_a962b771110bf1fbc78d... *
+>Cluster 114
+0	34aa, >SEQ_0cc6ed2a5e311319393f... *
+>Cluster 115
+0	34aa, >SEQ_b952289034faa98f53e8... *
+>Cluster 116
+0	34aa, >SEQ_b6b2b360dcc53da090b3... *
+>Cluster 117
+0	34aa, >SEQ_e0afa0e97fdc8fc4bd83... *
+>Cluster 118
+0	34aa, >SEQ_004c220667832287c112... *
+>Cluster 119
+0	33aa, >SEQ_ebb1ad007cd8705f8986... *
+>Cluster 120
+0	33aa, >SEQ_61b423578d20b7233897... *
+>Cluster 121
+0	33aa, >SEQ_449b5be243f1f7c57f22... *
+>Cluster 122
+0	33aa, >SEQ_8173fe65ce24b1bb9093... *
+>Cluster 123
+0	33aa, >SEQ_ebf8370eedaf9c337b86... *
+>Cluster 124
+0	33aa, >SEQ_68bedee714aefaf10714... *
+>Cluster 125
+0	33aa, >SEQ_100af5bf5fe8f722e541... *
+>Cluster 126
+0	32aa, >SEQ_86e07fcd4079aa77a6e2... *
+>Cluster 127
+0	32aa, >SEQ_450485d387c4e38c4ff6... *
+>Cluster 128
+0	32aa, >SEQ_9ba2072a34d302ec0a87... *
+>Cluster 129
+0	32aa, >SEQ_a77c631f511d8bb1d09f... *
+>Cluster 130
+0	32aa, >SEQ_49b5b633517cea5ebf4c... *
+>Cluster 131
+0	32aa, >SEQ_9279641f7a00f2512239... *
+>Cluster 132
+0	32aa, >SEQ_bdabf29806918dffb6fe... *
+>Cluster 133
+0	32aa, >SEQ_da7a7febf026169bb962... *
+>Cluster 134
+0	32aa, >SEQ_370a69d0cb5dc7ffe340... *
+>Cluster 135
+0	32aa, >SEQ_b955f3b5b665cacdaf6a... *
+>Cluster 136
+0	31aa, >SEQ_041d97a7a95abd27a12c... *
+>Cluster 137
+0	31aa, >SEQ_72725f4dd043eb033828... *
+>Cluster 138
+0	31aa, >SEQ_2f814683a878a9d52ab2... *
+>Cluster 139
+0	31aa, >SEQ_dcae842d4dc0592ab293... *
+>Cluster 140
+0	31aa, >SEQ_06ac70d8d5560c110be1... *
+>Cluster 141
+0	31aa, >SEQ_6acaf996af8299e93fbf... *
+>Cluster 142
+0	31aa, >SEQ_8e01969d71221664344b... *
+>Cluster 143
+0	31aa, >SEQ_3d90a890a0187e9b8221... *
+>Cluster 144
+0	31aa, >SEQ_ef2a083903405f98dd70... *
+>Cluster 145
+0	31aa, >SEQ_42f6260cf846ff9eef74... *
+>Cluster 146
+0	31aa, >SEQ_46aa4b373f52de3e6288... *
+>Cluster 147
+0	30aa, >SEQ_ed0e323d525dc50beb43... *
+>Cluster 148
+0	30aa, >SEQ_1cfa6da8ec9359ab0896... *
+>Cluster 149
+0	30aa, >SEQ_911d41cb1d9826945525... *
+>Cluster 150
+0	30aa, >SEQ_afb6467df3733df94716... *
+>Cluster 151
+0	30aa, >SEQ_71954ca75acb709ad902... *
+>Cluster 152
+0	30aa, >SEQ_d8d6dcaabc7d7264ac64... *
+>Cluster 153
+0	30aa, >SEQ_b29abbe8734177b839fc... *
+>Cluster 154
+0	30aa, >SEQ_64ff85f9439e7a272102... *
+>Cluster 155
+0	30aa, >SEQ_f75592960dbaecf8b494... *
+>Cluster 156
+0	30aa, >SEQ_04148cf2977a1888eae6... *
+>Cluster 157
+0	30aa, >SEQ_70c0a285ff98f9e35894... *
+>Cluster 158
+0	30aa, >SEQ_0ba2c811668f83b4fae6... *
+>Cluster 159
+0	30aa, >SEQ_3818b89f12b7452b0583... *
+>Cluster 160
+0	30aa, >SEQ_3918074df8169cc595a9... *
+>Cluster 161
+0	30aa, >SEQ_5e4bcd2db3ef62295b4a... *
+>Cluster 162
+0	30aa, >SEQ_f615562ed68ed952d64a... *
+>Cluster 163
+0	29aa, >SEQ_e583f94d4377fe57f64f... *
+>Cluster 164
+0	29aa, >SEQ_fc41151a8e215266afd2... *
+>Cluster 165
+0	29aa, >SEQ_d9bf09fb6cd1623fb4d8... *
+>Cluster 166
+0	29aa, >SEQ_d2411052c1b2ab8a5a74... *
+>Cluster 167
+0	29aa, >SEQ_6ec0cd2f82f3c9289aa6... *
+>Cluster 168
+0	29aa, >SEQ_c3211d4890d0441109ed... *
+>Cluster 169
+0	29aa, >SEQ_ebb162fe9a9ab48138cb... *
+>Cluster 170
+0	29aa, >SEQ_2a1c387c0e615819fae0... *
+>Cluster 171
+0	29aa, >SEQ_e4c48e9650001764a9e8... *
+>Cluster 172
+0	29aa, >SEQ_54a431c1c28a92c95d81... *
+>Cluster 173
+0	29aa, >SEQ_a77d47938bfd692e4e6e... *
+>Cluster 174
+0	29aa, >SEQ_a02541f75977996faa8e... *
+>Cluster 175
+0	28aa, >SEQ_97e22dbf4176004a89cd... *
+>Cluster 176
+0	28aa, >SEQ_b448ae71329df681af22... *
+>Cluster 177
+0	28aa, >SEQ_5ca1c58c6bd4f18bf3e9... *
+>Cluster 178
+0	28aa, >SEQ_77046aa7c6d7f3edb63d... *
+>Cluster 179
+0	28aa, >SEQ_2ae5f6c68d4f79534488... *
+>Cluster 180
+0	28aa, >SEQ_4baf9de4f700f598af8e... *
+>Cluster 181
+0	28aa, >SEQ_019ac828ca9515f424ed... *
+>Cluster 182
+0	28aa, >SEQ_b292d52abdfbd5ddfacf... *
+>Cluster 183
+0	28aa, >SEQ_fdccbdebc87a5ea40b75... *
+>Cluster 184
+0	28aa, >SEQ_1d6f52b5801ec9473091... *
+>Cluster 185
+0	28aa, >SEQ_3724488669dfc7bc2756... *
+>Cluster 186
+0	28aa, >SEQ_3fdd1d4f528b3b73f279... *
+>Cluster 187
+0	28aa, >SEQ_51f11e1cdf4eb9198cfa... *
+>Cluster 188
+0	28aa, >SEQ_5b05dc8c76cec0ddac29... *
+>Cluster 189
+0	28aa, >SEQ_f5e924d0b2b31be5110c... *
+>Cluster 190
+0	28aa, >SEQ_47cff76ac6095b30d3a5... *
+>Cluster 191
+0	28aa, >SEQ_63745697f25f8a836cdc... *
+>Cluster 192
+0	28aa, >SEQ_0db2f3ccc0c09e68e3dd... *
+>Cluster 193
+0	27aa, >SEQ_2019ae5c386718d2a52f... *
+>Cluster 194
+0	27aa, >SEQ_394326c0fc2c3b3a0c82... *
+>Cluster 195
+0	27aa, >SEQ_f5cc5c694b262411c06c... *
+>Cluster 196
+0	27aa, >SEQ_aadf522c03ab77e85b3b... *
+>Cluster 197
+0	27aa, >SEQ_d4a8f57e70f6f4072443... *
+>Cluster 198
+0	27aa, >SEQ_06b535dcc0a5593d3793... *
+>Cluster 199
+0	27aa, >SEQ_da169429cfc06624e331... *
+>Cluster 200
+0	27aa, >SEQ_df696c0a725d00a7b7c2... *
+>Cluster 201
+0	27aa, >SEQ_7a764d73562f24e1c889... *
+>Cluster 202
+0	27aa, >SEQ_0192c74764c66afe2c71... *
+>Cluster 203
+0	27aa, >SEQ_1f0e483ca1cd8358ce35... *
+>Cluster 204
+0	27aa, >SEQ_b74d436842202930b938... *
+>Cluster 205
+0	27aa, >SEQ_c1ba475300d4088b7765... *
+>Cluster 206
+0	27aa, >SEQ_43884f54c314c431f38f... *
+>Cluster 207
+0	26aa, >SEQ_441af361a1842d086be9... *
+>Cluster 208
+0	26aa, >SEQ_71ba1d3b216fd46a0b00... *
+>Cluster 209
+0	26aa, >SEQ_308d7f10527db7277f4d... *
+>Cluster 210
+0	26aa, >SEQ_b93393a75ec75c76e795... *
+>Cluster 211
+0	26aa, >SEQ_5efbe3d7216a16b22451... *
+>Cluster 212
+0	26aa, >SEQ_8496dbec8d5337f4bf5e... *
+>Cluster 213
+0	25aa, >SEQ_69632e5cc270324432ba... *
+>Cluster 214
+0	25aa, >SEQ_be3ff5472b37c274cb19... *
+>Cluster 215
+0	25aa, >SEQ_36791567a9fc9dc0e810... *
+>Cluster 216
+0	25aa, >SEQ_a747d00410ee0f4237f6... *
+>Cluster 217
+0	25aa, >SEQ_62d6cc692fecd753d72e... *
+>Cluster 218
+0	25aa, >SEQ_c2ff599a1ea348b1f06e... *
+>Cluster 219
+0	25aa, >SEQ_fc1214ea9ac904debb75... *
+>Cluster 220
+0	25aa, >SEQ_90033df153d278bea7f8... *
+>Cluster 221
+0	25aa, >SEQ_dce0cfd760960dba6903... *
+>Cluster 222
+0	25aa, >SEQ_521dc5874618e3a966ab... *
+>Cluster 223
+0	25aa, >SEQ_0a4f095ca129f2c86f4a... *
+>Cluster 224
+0	25aa, >SEQ_da0733de925239d68775... *
+>Cluster 225
+0	25aa, >SEQ_667ba6277f9c3128cee8... *
+>Cluster 226
+0	25aa, >SEQ_7cbbe472845d8b493aa8... *
+>Cluster 227
+0	24aa, >SEQ_993a8fcc741cf0fdf9c6... *
+>Cluster 228
+0	24aa, >SEQ_4917a74ed67a41b4cf81... *
+>Cluster 229
+0	24aa, >SEQ_eaff5b150cccb79b4976... *
+>Cluster 230
+0	24aa, >SEQ_b0b88c807e61ea784d4d... *
+>Cluster 231
+0	24aa, >SEQ_23245386b08c002c0132... *
+>Cluster 232
+0	24aa, >SEQ_f0ac020058f0cb0d006b... *
+>Cluster 233
+0	24aa, >SEQ_30f113d3fc7658639333... *
+>Cluster 234
+0	24aa, >SEQ_ac1ca5cff90076ca280d... *
+>Cluster 235
+0	24aa, >SEQ_276331ccafb5099d1637... *
+>Cluster 236
+0	24aa, >SEQ_1a5f9a3f1dcac4b7614a... *
+>Cluster 237
+0	24aa, >SEQ_7f3a9756891b49b941b2... *
+>Cluster 238
+0	24aa, >SEQ_c69be5f5659d20d50326... *
+>Cluster 239
+0	24aa, >SEQ_92316358184c021ffc28... *
+>Cluster 240
+0	24aa, >SEQ_4914f66fb1f42a5c8136... *
+>Cluster 241
+0	24aa, >SEQ_29725ea7db0d619cdeeb... *
+>Cluster 242
+0	24aa, >SEQ_33077f00a33dae571d8f... *
+>Cluster 243
+0	24aa, >SEQ_c494f3d314dbe2f1f2fb... *
+>Cluster 244
+0	24aa, >SEQ_7bc9f94dae8bc1334d72... *
+>Cluster 245
+0	24aa, >SEQ_4a03a5fbb217d8f13567... *
+>Cluster 246
+0	24aa, >SEQ_c5b52947c66bfd75c43a... *
+>Cluster 247
+0	24aa, >SEQ_699c4fb86f0c5eda54c9... *
+>Cluster 248
+0	23aa, >SEQ_06e851e497666079704f... *
+>Cluster 249
+0	23aa, >SEQ_1813346032f65b1d68e7... *
+>Cluster 250
+0	23aa, >SEQ_b2bffc2798bd690f74eb... *
+>Cluster 251
+0	23aa, >SEQ_7d09dcc5c612ac42c333... *
+>Cluster 252
+0	23aa, >SEQ_b5f1e78f137de8cd723c... *
+>Cluster 253
+0	23aa, >SEQ_1aa13d78d7d0a12efb0f... *
+>Cluster 254
+0	23aa, >SEQ_fb4928f001e32452357e... *
+>Cluster 255
+0	23aa, >SEQ_d42a686be8c6fca2d978... *
+>Cluster 256
+0	23aa, >SEQ_c5547ade73b3be7a90f8... *
+>Cluster 257
+0	23aa, >SEQ_e8a29a88afeedb3ba8d8... *
+>Cluster 258
+0	23aa, >SEQ_f26597c811421ea8a67a... *
+>Cluster 259
+0	22aa, >SEQ_a1e688c17662b7da4884... *
+>Cluster 260
+0	22aa, >SEQ_fe2b6c4460c1cc4021dd... *
+>Cluster 261
+0	22aa, >SEQ_264b8e7ce18333465e1b... *
+>Cluster 262
+0	22aa, >SEQ_9e972b1693703d56faa6... *
+>Cluster 263
+0	22aa, >SEQ_5201669b79c93e4b8ba1... *
+>Cluster 264
+0	22aa, >SEQ_070d88e84131e25a834e... *
+>Cluster 265
+0	22aa, >SEQ_53ded0c19fe785aee6a7... *
+>Cluster 266
+0	22aa, >SEQ_40dfbe9543183f6081f6... *
+>Cluster 267
+0	22aa, >SEQ_17654affa71b6ede1646... *
+>Cluster 268
+0	22aa, >SEQ_e8db87cae5d0fe4007fa... *
+>Cluster 269
+0	22aa, >SEQ_6688fc20beb3080b7d7e... *
+>Cluster 270
+0	22aa, >SEQ_cc47b719eebf17cc6804... *
+>Cluster 271
+0	22aa, >SEQ_3c0dbecf72e982fa847e... *
+>Cluster 272
+0	22aa, >SEQ_77fc1235a44f38fbcd27... *
+>Cluster 273
+0	21aa, >SEQ_447eb38db4afd9a77e8a... *
+>Cluster 274
+0	21aa, >SEQ_7a6e7a52f79c1b720d35... *
+>Cluster 275
+0	21aa, >SEQ_9090710d8db7b5de0725... *
+>Cluster 276
+0	21aa, >SEQ_a941dee8ac2da7fda8a9... *
+>Cluster 277
+0	21aa, >SEQ_b6caa1581eac8732cdb8... *
+>Cluster 278
+0	21aa, >SEQ_9418dfac7da70115dad4... *
+>Cluster 279
+0	21aa, >SEQ_fbe8df012f66c6e33acc... *
+>Cluster 280
+0	21aa, >SEQ_57624c54835f0939222b... *
+>Cluster 281
+0	21aa, >SEQ_6b618b1898f63b5fd9a2... *
+>Cluster 282
+0	21aa, >SEQ_b2b51b0886dc88fdf298... *
+>Cluster 283
+0	21aa, >SEQ_3d35e007c553162938fc... *
+>Cluster 284
+0	21aa, >SEQ_748425942c1460f17036... *
+>Cluster 285
+0	21aa, >SEQ_4ef48309a37bff2f87f0... *
+>Cluster 286
+0	21aa, >SEQ_697bcd0c6f0664a0ddd4... *
+>Cluster 287
+0	21aa, >SEQ_c1b13c9e32e13d30edfc... *
+>Cluster 288
+0	21aa, >SEQ_ba82ac0b8c6b42080e1b... *
+>Cluster 289
+0	20aa, >SEQ_ab84ca753930d8a36526... *
+>Cluster 290
+0	20aa, >SEQ_0955bf3c8651ae501196... *
+>Cluster 291
+0	20aa, >SEQ_c599d43e151ecaf048ec... *
+>Cluster 292
+0	20aa, >SEQ_fb1bc0c80728e5c19d1f... *
+>Cluster 293
+0	20aa, >SEQ_4224eff9024a4d500cf7... *
+>Cluster 294
+0	20aa, >SEQ_d81d822a01997073cc6b... *
+>Cluster 295
+0	20aa, >SEQ_ae0fefcb7e4dd1cdc219... *
+>Cluster 296
+0	20aa, >SEQ_98c6269ed3a8fb328acf... *
+>Cluster 297
+0	20aa, >SEQ_fb19eace48c8938bb5b0... *
+>Cluster 298
+0	20aa, >SEQ_76ea8f076784a1e296d9... *
+>Cluster 299
+0	20aa, >SEQ_fa2beeb0277c200b6873... *
+>Cluster 300
+0	20aa, >SEQ_f383443424f4306e80ae... *
+>Cluster 301
+0	20aa, >SEQ_bbae918de661ca7c65a3... *
+>Cluster 302
+0	20aa, >SEQ_b4a8a933e5c90c7ce113... *
+>Cluster 303
+0	20aa, >SEQ_f870f96e4d84fc2a251f... *
+>Cluster 304
+0	20aa, >SEQ_eb3271b776d21f71bea8... *
+>Cluster 305
+0	20aa, >SEQ_5bc4b5fdbc229a9a4717... *
+>Cluster 306
+0	20aa, >SEQ_74e6d4961a8471ea1a94... *
+>Cluster 307
+0	20aa, >SEQ_1ea235cf884b2cfc90d1... *
+>Cluster 308
+0	20aa, >SEQ_e2f6f31fcbfff8a4e712... *
+>Cluster 309
+0	20aa, >SEQ_823495833fa38a02cbaf... *
+>Cluster 310
+0	20aa, >SEQ_1bdb28c3166c8ebb4d00... *
+>Cluster 311
+0	20aa, >SEQ_7622c838f9b8631a7283... *
+>Cluster 312
+0	20aa, >SEQ_f8ec72150baded93fa6b... *
+>Cluster 313
+0	20aa, >SEQ_7abd2f725650c692fd22... *
+>Cluster 314
+0	20aa, >SEQ_c7ea38e64bfdd4564235... *
+>Cluster 315
+0	20aa, >SEQ_880567153d023ca643e6... *
+>Cluster 316
+0	20aa, >SEQ_87ebe420d73354b43343... *
+>Cluster 317
+0	20aa, >SEQ_2b96472d732947755ed9... *
+>Cluster 318
+0	20aa, >SEQ_0c60e64a05a8389cc581... *
+>Cluster 319
+0	20aa, >SEQ_637fedeed54759d780bf... *
+>Cluster 320
+0	20aa, >SEQ_8a328e299f261e0d0a87... *
+>Cluster 321
+0	19aa, >SEQ_02b0b1943215c94e2b1c... *
+>Cluster 322
+0	19aa, >SEQ_6e527188a9acb3c8154c... *
+>Cluster 323
+0	19aa, >SEQ_91226ba4752d03194abe... *
+>Cluster 324
+0	19aa, >SEQ_1b225118b33558aded15... *
+>Cluster 325
+0	19aa, >SEQ_5e79875fd529b655bc17... *
+>Cluster 326
+0	19aa, >SEQ_309a870c2fd091758f8a... *
+>Cluster 327
+0	19aa, >SEQ_ff3fb8b91f689d9cbe6d... *
+>Cluster 328
+0	19aa, >SEQ_d1ecd19acea45b4ed529... *
+>Cluster 329
+0	19aa, >SEQ_7b80ec25efe0e2d2659f... *
+>Cluster 330
+0	19aa, >SEQ_32ba0ba76ced958382b2... *
+>Cluster 331
+0	19aa, >SEQ_b63554f43675f40e2748... *
+>Cluster 332
+0	19aa, >SEQ_d89bc5185082d1a342ad... *
+>Cluster 333
+0	19aa, >SEQ_d1379ee734e2a5a04d66... *
+>Cluster 334
+0	19aa, >SEQ_764e6217e84733a7065f... *
+>Cluster 335
+0	19aa, >SEQ_b5fadff571ba9707f45a... *
+>Cluster 336
+0	19aa, >SEQ_9ca1bc92ae6c5c87c7ea... *
+>Cluster 337
+0	19aa, >SEQ_e64c22bcdf106fbf0a24... *
+>Cluster 338
+0	19aa, >SEQ_ffeff098c1b8b535edc5... *
+>Cluster 339
+0	18aa, >SEQ_e4192fbbed8dfc270d46... *
+>Cluster 340
+0	18aa, >SEQ_d2d3f9d728d05ab6ea97... *
+>Cluster 341
+0	18aa, >SEQ_39557ec2057f02964fd9... *
+>Cluster 342
+0	18aa, >SEQ_e6d8dbe0b9395c982a9f... *
+>Cluster 343
+0	18aa, >SEQ_a5a64d504b25d3f5d0b2... *
+>Cluster 344
+0	18aa, >SEQ_116b5fb1834fbc7a264b... *
+>Cluster 345
+0	18aa, >SEQ_fef96550fb0ce9e00816... *
+>Cluster 346
+0	18aa, >SEQ_a9d1f11c98ad9cba5c27... *
+>Cluster 347
+0	18aa, >SEQ_dd7d60638a7202b42498... *
+>Cluster 348
+0	18aa, >SEQ_dda78573c76e7b5c7d3e... *
+>Cluster 349
+0	18aa, >SEQ_53bd6b954d68e6135c5b... *
+>Cluster 350
+0	18aa, >SEQ_b8c980cf128711efeb9c... *
+>Cluster 351
+0	18aa, >SEQ_22cd612d468aed17fd4c... *
+>Cluster 352
+0	18aa, >SEQ_e84f14523ff99f690c13... *
+>Cluster 353
+0	18aa, >SEQ_776f002404cdd1e9be82... *
+>Cluster 354
+0	18aa, >SEQ_bdf72c0e6d26a84c053f... *
+>Cluster 355
+0	18aa, >SEQ_eadb29469479ccdb34a8... *
+>Cluster 356
+0	18aa, >SEQ_b47e397887c4fc9561f0... *
+>Cluster 357
+0	18aa, >SEQ_97daf65d881579f91e50... *
+>Cluster 358
+0	18aa, >SEQ_bde5c3398568648e232a... *
+>Cluster 359
+0	18aa, >SEQ_5e0af60dc602f4a8265a... *
+>Cluster 360
+0	18aa, >SEQ_eb1d1e0169a1ce1d303a... *
+>Cluster 361
+0	18aa, >SEQ_9ccbc7f67a61be903fb7... *
+>Cluster 362
+0	18aa, >SEQ_34d538e1a7a7a47ee9f6... *
+>Cluster 363
+0	18aa, >SEQ_f9d84cd2df04ae2d4633... *
+>Cluster 364
+0	18aa, >SEQ_ed46a100f694adafa1d6... *
+>Cluster 365
+0	18aa, >SEQ_38c6f8e1bcbb0ecb1c2d... *
+>Cluster 366
+0	18aa, >SEQ_22847f543fe4f2372632... *
+>Cluster 367
+0	18aa, >SEQ_2c727d50bcf63e85455c... *
+>Cluster 368
+0	18aa, >SEQ_816f80ea978147fbb676... *
+>Cluster 369
+0	18aa, >SEQ_ba3a382b26b366fd8ddf... *
+>Cluster 370
+0	18aa, >SEQ_68f2052c768e92d24384... *
+>Cluster 371
+0	18aa, >SEQ_4283091209038ecb24cf... *
+>Cluster 372
+0	17aa, >SEQ_11e057d8931c67bce0c1... *
+>Cluster 373
+0	17aa, >SEQ_44b03751ce043d36e221... *
+>Cluster 374
+0	17aa, >SEQ_c3bf8106a7e4d668e15b... *
+>Cluster 375
+0	17aa, >SEQ_1bc8321e3a2e14e22296... *
+>Cluster 376
+0	17aa, >SEQ_1caf901003abd3627793... *
+>Cluster 377
+0	17aa, >SEQ_8b77e2d380a55df80d86... *
+>Cluster 378
+0	17aa, >SEQ_05e59f5609bf3b90d92e... *
+>Cluster 379
+0	17aa, >SEQ_b8b256885525a0ba872b... *
+>Cluster 380
+0	17aa, >SEQ_fd9bdf729db39fdfc0c4... *
+>Cluster 381
+0	17aa, >SEQ_867da83503981b1061c5... *
+>Cluster 382
+0	17aa, >SEQ_274abc6c959db56a59dc... *
+>Cluster 383
+0	17aa, >SEQ_6161e2cf2328b7e94b02... *
+>Cluster 384
+0	17aa, >SEQ_6a6735750ba8d1d271d5... *
+>Cluster 385
+0	17aa, >SEQ_4fafea141ff2a1f4099b... *
+>Cluster 386
+0	17aa, >SEQ_55453af5dae3a4153946... *
+>Cluster 387
+0	17aa, >SEQ_97ce01ff62dc0cfa6d5c... *
+>Cluster 388
+0	17aa, >SEQ_f61a0ab7fa5339059d85... *
+>Cluster 389
+0	16aa, >SEQ_1f8910913e8e099996f2... *
+>Cluster 390
+0	16aa, >SEQ_b353db62c05fcc3d24cd... *
+>Cluster 391
+0	16aa, >SEQ_05d7712d838c02f696ca... *
+>Cluster 392
+0	16aa, >SEQ_7346c5ed55df0fa3655a... *
+>Cluster 393
+0	16aa, >SEQ_0e2d842de1ce6380d281... *
+>Cluster 394
+0	16aa, >SEQ_db514612190bc11d832e... *
+>Cluster 395
+0	16aa, >SEQ_dc86d94ab83badd203bf... *
+>Cluster 396
+0	16aa, >SEQ_eca5b4c27e14e498486f... *
+>Cluster 397
+0	16aa, >SEQ_e57c5f395b34c826f098... *
+>Cluster 398
+0	16aa, >SEQ_8ddcfb0b78879979ea1e... *
+>Cluster 399
+0	16aa, >SEQ_521b9a77c7c0d5d6bfcf... *
+>Cluster 400
+0	16aa, >SEQ_77445c2a60225b0f84b7... *
+>Cluster 401
+0	16aa, >SEQ_3e280d892397f0863a75... *
+>Cluster 402
+0	16aa, >SEQ_74b5c3afe8a995e00185... *
+>Cluster 403
+0	16aa, >SEQ_bd42952d474513f7cd33... *
+>Cluster 404
+0	16aa, >SEQ_233dd11d1ce9ba8d8d0e... *
+>Cluster 405
+0	16aa, >SEQ_118ef7af08abef9a9fb3... *
+>Cluster 406
+0	16aa, >SEQ_7169e87a3e3bb1c7a0a2... *
+>Cluster 407
+0	16aa, >SEQ_68a1dbc8a529fb556b97... *
+>Cluster 408
+0	16aa, >SEQ_ab46b8ceba2b880e01b1... *
+>Cluster 409
+0	16aa, >SEQ_a198d27ca083572ab12d... *
+>Cluster 410
+0	15aa, >SEQ_0094b5d4fb403605ac9b... *
+>Cluster 411
+0	15aa, >SEQ_6c6cb3db2f9579053667... *
+>Cluster 412
+0	15aa, >SEQ_94081d70cc74a03486bd... *
+>Cluster 413
+0	15aa, >SEQ_bb8975e7ca1814870fcf... *
+>Cluster 414
+0	15aa, >SEQ_d901c0383b542a53e3bd... *
+>Cluster 415
+0	15aa, >SEQ_491415ef42fb026e1095... *
+>Cluster 416
+0	15aa, >SEQ_3faade981394e2beb506... *
+>Cluster 417
+0	15aa, >SEQ_e05694c58f47a5b6228f... *
+>Cluster 418
+0	15aa, >SEQ_2578f17c0b620083001d... *
+>Cluster 419
+0	15aa, >SEQ_ff363d804d947f2035a8... *
+>Cluster 420
+0	15aa, >SEQ_748c7be9207d38584d55... *
+>Cluster 421
+0	15aa, >SEQ_d502743b1bbb1da9f7e4... *
+>Cluster 422
+0	15aa, >SEQ_725a10f91896d985c544... *
+>Cluster 423
+0	15aa, >SEQ_a3b9ea87238b2875fd66... *
+>Cluster 424
+0	15aa, >SEQ_ee567ccf1380a0ef9f81... *
+>Cluster 425
+0	15aa, >SEQ_1bb3177b6d0de96ed66a... *
+>Cluster 426
+0	15aa, >SEQ_a5d8d50c815fc9daeb0c... *
+>Cluster 427
+0	15aa, >SEQ_0a85547f505729c2ffac... *
+>Cluster 428
+0	15aa, >SEQ_ffd8ebcbcf206640d819... *
+>Cluster 429
+0	15aa, >SEQ_5c762a71fe25b308a2f7... *
+>Cluster 430
+0	15aa, >SEQ_24c79d680b41dd5787dc... *
+>Cluster 431
+0	15aa, >SEQ_f4e0c2a327bf267a7c64... *
+>Cluster 432
+0	15aa, >SEQ_d01c37c29e19918d000d... *
+>Cluster 433
+0	15aa, >SEQ_7ed5584927f4505cfb1d... *
+>Cluster 434
+0	15aa, >SEQ_302dd83bdeb769cc2eaa... *
+>Cluster 435
+0	15aa, >SEQ_af73a624986b998bd3a3... *
+>Cluster 436
+0	15aa, >SEQ_d5d7bd78ac7737fc4131... *
+>Cluster 437
+0	15aa, >SEQ_c39266fab9a91cc19291... *
+>Cluster 438
+0	15aa, >SEQ_a447cd29cfd52158838c... *
+>Cluster 439
+0	15aa, >SEQ_a3f34f59eabd3358982a... *
+>Cluster 440
+0	15aa, >SEQ_6d81470bd0b2de81a06f... *
+>Cluster 441
+0	15aa, >SEQ_e95c003c754f57cf0121... *
+>Cluster 442
+0	15aa, >SEQ_1964f6590551f87aaf9f... *
+>Cluster 443
+0	15aa, >SEQ_c4c361403f80bbac7431... *
+>Cluster 444
+0	15aa, >SEQ_2c5bf192bb9b3b14420b... *
+>Cluster 445
+0	15aa, >SEQ_603b3ff8a0604c9634d2... *
+>Cluster 446
+0	15aa, >SEQ_2b8c0056bd93edcc1e5e... *
+>Cluster 447
+0	15aa, >SEQ_c907bc2fb221ca7c1719... *
+>Cluster 448
+0	15aa, >SEQ_05a99738b7e6ab4cdb13... *
+>Cluster 449
+0	15aa, >SEQ_32aad532ec548b6abe44... *
+>Cluster 450
+0	15aa, >SEQ_224e1dfcb0d3276f6a9c... *
+>Cluster 451
+0	15aa, >SEQ_4218c5352fc45b28d219... *
+>Cluster 452
+0	15aa, >SEQ_ccd6c1931dc789dce2d0... *
+>Cluster 453
+0	15aa, >SEQ_13c2c30bb08bbf2cf9a5... *
+>Cluster 454
+0	15aa, >SEQ_c4a980fdc2bb8748d403... *
+>Cluster 455
+0	15aa, >SEQ_6e607cd334f90f8ce587... *
+>Cluster 456
+0	15aa, >SEQ_365f1fd3b4700b7f8b98... *
+>Cluster 457
+0	15aa, >SEQ_eb0d99a74679db5c84bc... *
+>Cluster 458
+0	15aa, >SEQ_c3edc8130d2b19d3c95b... *
+>Cluster 459
+0	15aa, >SEQ_991d5146c4f5c8448bba... *
+>Cluster 460
+0	15aa, >SEQ_74f637eb9354408e2660... *
+>Cluster 461
+0	15aa, >SEQ_102e7d3b49face0455c1... *
+>Cluster 462
+0	15aa, >SEQ_e5483c3e02e5a4353ece... *
+>Cluster 463
+0	15aa, >SEQ_274e6f0ac14918ed8c49... *
+>Cluster 464
+0	15aa, >SEQ_0e66a9b1e997f6941c29... *
+>Cluster 465
+0	15aa, >SEQ_1589e271bb450b0da203... *
+>Cluster 466
+0	15aa, >SEQ_eeed377b486ced429303... *
+>Cluster 467
+0	15aa, >SEQ_0311d4f67840526d4d44... *
+>Cluster 468
+0	15aa, >SEQ_4f81c9e2965de6516945... *
+>Cluster 469
+0	14aa, >SEQ_8b76f5a6140a9209f83b... *
+>Cluster 470
+0	14aa, >SEQ_b937e5f2e1b7182d073d... *
+>Cluster 471
+0	14aa, >SEQ_c9177451123d70b44c69... *
+>Cluster 472
+0	14aa, >SEQ_338c264314bb037b10b3... *
+>Cluster 473
+0	14aa, >SEQ_d0d31b2b55fdd5936131... *
+>Cluster 474
+0	14aa, >SEQ_cc6548870680cd7bd32a... *
+>Cluster 475
+0	14aa, >SEQ_35ff6b893314f1c4bb36... *
+>Cluster 476
+0	14aa, >SEQ_89b53b2fc36cd67f78e8... *
+>Cluster 477
+0	14aa, >SEQ_8130cb5ac8d0f72831f6... *
+>Cluster 478
+0	14aa, >SEQ_86e3cb8b227652436b2f... *
+>Cluster 479
+0	14aa, >SEQ_dd50a56985094fe13e67... *
+>Cluster 480
+0	14aa, >SEQ_d32f9d960e7b73bea13f... *
+>Cluster 481
+0	14aa, >SEQ_d11b92dcac2c19437fcd... *
+>Cluster 482
+0	14aa, >SEQ_3b142f03802d87eb9d63... *
+>Cluster 483
+0	14aa, >SEQ_a365e0ea09aa5ce2d0bf... *
+>Cluster 484
+0	14aa, >SEQ_68c972ebde5d468f1a58... *
+>Cluster 485
+0	14aa, >SEQ_a2b09114c035c51bce80... *
+>Cluster 486
+0	14aa, >SEQ_d7e06016170259138685... *
+>Cluster 487
+0	14aa, >SEQ_769e650709ab2625fa19... *
+>Cluster 488
+0	14aa, >SEQ_3f95cacc1f471c667c4c... *
+>Cluster 489
+0	13aa, >SEQ_92bb65961e4f375b170a... *
+>Cluster 490
+0	13aa, >SEQ_8bee1e69e032370bcd33... *
+>Cluster 491
+0	13aa, >SEQ_41351519ae7e32e49a4f... *
+>Cluster 492
+0	13aa, >SEQ_58991f24cc3a6a2c5249... *
+>Cluster 493
+0	13aa, >SEQ_6fe4d74680161242e3e5... *
+>Cluster 494
+0	13aa, >SEQ_1b2de53906b84b5598a1... *
+>Cluster 495
+0	13aa, >SEQ_06a6c63f3ab008dce6ce... *
+>Cluster 496
+0	13aa, >SEQ_7c44cca0670ba3075fe1... *
+>Cluster 497
+0	13aa, >SEQ_cc49c6965fd42c8cc69e... *
+>Cluster 498
+0	13aa, >SEQ_202059668ad4b37885f7... *
+>Cluster 499
+0	13aa, >SEQ_fc6711750962eb191ecf... *
+>Cluster 500
+0	13aa, >SEQ_775baffd9f9afc80de4c... *
+>Cluster 501
+0	13aa, >SEQ_f50fb8a426cf0505baff... *
+>Cluster 502
+0	13aa, >SEQ_ff7092936fc534b3ab02... *
+>Cluster 503
+0	13aa, >SEQ_703ddc5453dd7675b54c... *
+>Cluster 504
+0	13aa, >SEQ_7bf0830c4eada09f8b7e... *
+>Cluster 505
+0	13aa, >SEQ_a73c6b9a5f308b2da212... *
+>Cluster 506
+0	13aa, >SEQ_015a06fd4c0d9cf2da69... *
+>Cluster 507
+0	13aa, >SEQ_370d61f168b7a26ac4b4... *
+>Cluster 508
+0	13aa, >SEQ_f1257d336456140c43d0... *
+>Cluster 509
+0	13aa, >SEQ_40a8d0a23202e28062ca... *
+>Cluster 510
+0	13aa, >SEQ_920ee5780bae0667480f... *
+>Cluster 511
+0	13aa, >SEQ_009774ea37c00d4a9be9... *
+>Cluster 512
+0	13aa, >SEQ_6084aaab7435c6a1937d... *
+>Cluster 513
+0	13aa, >SEQ_7a0f8c4a2718d90adbf1... *
+>Cluster 514
+0	12aa, >SEQ_843b08771556c6ccc2a9... *
+>Cluster 515
+0	12aa, >SEQ_b73154c310942d23f215... *
+>Cluster 516
+0	12aa, >SEQ_dc8d98cd88034f005521... *
+>Cluster 517
+0	12aa, >SEQ_c8e6d0b7a3147d191ca2... *
+>Cluster 518
+0	12aa, >SEQ_c9e07134e24630929dba... *
+>Cluster 519
+0	12aa, >SEQ_6b7455b0ebb59efcf4b7... *
+>Cluster 520
+0	12aa, >SEQ_05ca0e9ed8c5fd0d5f2e... *
+>Cluster 521
+0	12aa, >SEQ_f57e2c8ca7a788a840bf... *
+>Cluster 522
+0	12aa, >SEQ_dfab414042163903639e... *
+>Cluster 523
+0	12aa, >SEQ_691c675f5fcd38ccfc0b... *
+>Cluster 524
+0	12aa, >SEQ_756a38f881ad51eef22c... *
+>Cluster 525
+0	12aa, >SEQ_c84dab3679c154dc1a82... *
+>Cluster 526
+0	12aa, >SEQ_a77c706bd55a557a3627... *
+>Cluster 527
+0	12aa, >SEQ_676407a687d34df20f88... *
+>Cluster 528
+0	12aa, >SEQ_ab6cf9041d1bcee1c81c... *
+>Cluster 529
+0	12aa, >SEQ_504887d9e46777739b1c... *
+>Cluster 530
+0	12aa, >SEQ_51ae1d8c64a1e49d04d4... *
+>Cluster 531
+0	12aa, >SEQ_414e9eeffff118c47220... *
+>Cluster 532
+0	12aa, >SEQ_a6332a1f52f22ec62ac3... *
+>Cluster 533
+0	12aa, >SEQ_cdaf7c4ad15aa74b33cd... *
+>Cluster 534
+0	12aa, >SEQ_2c4fd69ab31933534a06... *
+>Cluster 535
+0	12aa, >SEQ_10f2d371fa983aca476e... *
+>Cluster 536
+0	12aa, >SEQ_c6fed7d504a235cd9b16... *
+>Cluster 537
+0	12aa, >SEQ_977ed494a59f5746c075... *
+>Cluster 538
+0	12aa, >SEQ_cf88dfc059618103d51e... *
+>Cluster 539
+0	12aa, >SEQ_6cecae8433530a036f65... *
+>Cluster 540
+0	12aa, >SEQ_99f66e5432e08b054e5d... *
+>Cluster 541
+0	12aa, >SEQ_eed95ff197e635901977... *
+>Cluster 542
+0	12aa, >SEQ_39dcb9bc930eb2d7a837... *
+>Cluster 543
+0	12aa, >SEQ_3c86f28e0977cec571f4... *
+>Cluster 544
+0	12aa, >SEQ_ae4b519d9f3f54353955... *
+>Cluster 545
+0	12aa, >SEQ_878561d69666a8d6a6e3... *
+>Cluster 546
+0	12aa, >SEQ_571e504dbc9016f0d1fd... *
+>Cluster 547
+0	12aa, >SEQ_80e858f3b4e5b4d991f9... *
+>Cluster 548
+0	12aa, >SEQ_760e80462429b5f19762... *
+>Cluster 549
+0	11aa, >SEQ_552c893c9f28c2371975... *
+>Cluster 550
+0	11aa, >SEQ_0c92abcc9a7e2022b2af... *
+>Cluster 551
+0	11aa, >SEQ_6bf934bee368f8b9d65f... *
+>Cluster 552
+0	11aa, >SEQ_3020b9303b2852774db7... *
+>Cluster 553
+0	11aa, >SEQ_96ad1765b46aeeb946a6... *
+>Cluster 554
+0	11aa, >SEQ_86aec23516942df65fa0... *
+>Cluster 555
+0	11aa, >SEQ_fe777225c251ff15a47b... *
+>Cluster 556
+0	11aa, >SEQ_1eff87b90a9520a72b4a... *
+>Cluster 557
+0	11aa, >SEQ_93bdc7facefb2dafbefd... *
+>Cluster 558
+0	11aa, >SEQ_e45f22afcad48ff9a02c... *
+>Cluster 559
+0	11aa, >SEQ_fd44e33610a86b07b1db... *
+>Cluster 560
+0	11aa, >SEQ_3d82f6f637cd74c99f5f... *
+>Cluster 561
+0	11aa, >SEQ_8db61ac582ea4543a9e4... *
+>Cluster 562
+0	10aa, >SEQ_c99f6e66088402fc2a57... *
+>Cluster 563
+0	10aa, >SEQ_ae8ea14ea42ffc44d9df... *
+>Cluster 564
+0	10aa, >SEQ_b1544cac26e48ac266bd... *
+>Cluster 565
+0	10aa, >SEQ_9132750d4ce86583a1ef... *
+>Cluster 566
+0	10aa, >SEQ_34fd8afbf18da4c6d3db... *
+>Cluster 567
+0	10aa, >SEQ_ccf90dba088d014d8662... *
+>Cluster 568
+0	10aa, >SEQ_329b619cb803c8b6acd6... *
+>Cluster 569
+0	10aa, >SEQ_a224b495dda6ea5f0b9e... *
+>Cluster 570
+0	10aa, >SEQ_85550e5e8d31e8e4cc69... *
+>Cluster 571
+0	10aa, >SEQ_a6c04d5d28a7a744c0cd... *
+>Cluster 572
+0	9aa, >SEQ_b5a6d1a9e675be5c794b... *
+>Cluster 573
+0	9aa, >SEQ_5b0b46c91ebed5ace7f0... *
+>Cluster 574
+0	9aa, >SEQ_1016964b87c772c37b1c... *
+>Cluster 575
+0	9aa, >SEQ_5d502f6687d086915013... *
+>Cluster 576
+0	9aa, >SEQ_d66a7fceca0688f2502f... *
+>Cluster 577
+0	9aa, >SEQ_6691efde1187c18fb946... *
+>Cluster 578
+0	9aa, >SEQ_61dd86e6394a2282419f... *
+>Cluster 579
+0	9aa, >SEQ_401aa7fa5709b3d30e28... *
+>Cluster 580
+0	9aa, >SEQ_f2e06109e5f2b4cbc270... *
+>Cluster 581
+0	9aa, >SEQ_d0d31f54c82422709a2f... *
+>Cluster 582
+0	9aa, >SEQ_39709629e594a40bc7ea... *
+>Cluster 583
+0	9aa, >SEQ_43290905cab184dc598c... *
+>Cluster 584
+0	9aa, >SEQ_307f7a04de76d4d318ae... *
+>Cluster 585
+0	9aa, >SEQ_e7705d206d1be317b63f... *
+>Cluster 586
+0	8aa, >SEQ_9b4e5d844a54911c20f7... *
+>Cluster 587
+0	8aa, >SEQ_1e9ec4ac72dee6cbb590... *
+>Cluster 588
+0	8aa, >SEQ_4f4b4c9e1ca058ca4589... *
+>Cluster 589
+0	8aa, >SEQ_8a4cc425dbea83f53408... *
+>Cluster 590
+0	8aa, >SEQ_a211365ecdca85960feb... *
+>Cluster 591
+0	8aa, >SEQ_360a4cc8d3549eab3e04... *
+>Cluster 592
+0	8aa, >SEQ_5f2b576bc6fe2d6e6ef5... *
+>Cluster 593
+0	8aa, >SEQ_e0eada5b0164e95695b5... *
+>Cluster 594
+0	8aa, >SEQ_3b8d708da38ec961a534... *
+>Cluster 595
+0	7aa, >SEQ_83e624df72f61277eb1f... *
+>Cluster 596
+0	7aa, >SEQ_d3cb93fdebecbafe91ec... *
+>Cluster 597
+0	7aa, >SEQ_2137e00af30decd3c4e7... *
+>Cluster 598
+0	7aa, >SEQ_f196478753a03de0ab5c... *
+>Cluster 599
+0	7aa, >SEQ_3c71da9026fd57c6de7e... *
+>Cluster 600
+0	7aa, >SEQ_b14ca0a2035276cf3734... *
+>Cluster 601
+0	7aa, >SEQ_a0cb1f9feac2ad1ce08b... *
+>Cluster 602
+0	7aa, >SEQ_0c34e05b6b068c29448d... *
+>Cluster 603
+0	7aa, >SEQ_f795d2f8406c5384d426... *
+>Cluster 604
+0	7aa, >SEQ_2c22f2069a2bb113ef03... *
+>Cluster 605
+0	7aa, >SEQ_da8a7323744edbd5cd5d... *
+>Cluster 606
+0	7aa, >SEQ_d874930c256b3d177768... *
+>Cluster 607
+0	7aa, >SEQ_6ea4802b2a324eff8a27... *
+>Cluster 608
+0	7aa, >SEQ_072a9dd428dc52864090... *
+>Cluster 609
+0	7aa, >SEQ_5e4909d42da2f1b966d6... *
+>Cluster 610
+0	7aa, >SEQ_2873bca4648949ae3d5f... *
+>Cluster 611
+0	6aa, >SEQ_90a70b1314b987aae0a0... *
+>Cluster 612
+0	6aa, >SEQ_a8111f1c3b74b8840e9e... *
+>Cluster 613
+0	6aa, >SEQ_ac04c53b4f60fc667362... *
+>Cluster 614
+0	6aa, >SEQ_e30d9c629c2454fbb9bd... *
+>Cluster 615
+0	6aa, >SEQ_62df4b6f234f823be00b... *
+>Cluster 616
+0	6aa, >SEQ_bc5631cd47802baac89d... *
+>Cluster 617
+0	6aa, >SEQ_cf94894f52e19d3e2073... *
+>Cluster 618
+0	6aa, >SEQ_c1917ac1361c3ec05c3a... *
+>Cluster 619
+0	5aa, >SEQ_412d1b4908fffc1c41a7... *
+>Cluster 620
+0	5aa, >SEQ_1e2e651ad017fb3901ea... *
+>Cluster 621
+0	5aa, >SEQ_882c166e5dda9b2160e3... *
+>Cluster 622
+0	5aa, >SEQ_9d3910e53dfdecbde081... *
+>Cluster 623
+0	5aa, >SEQ_2062a5a93a2d081d39bd... *
+>Cluster 624
+0	5aa, >SEQ_6313c61c00745a4b5bbe... *
+>Cluster 625
+0	5aa, >SEQ_6a0def465c668448b3d4... *
+>Cluster 626
+0	5aa, >SEQ_9d59e9a4343de4a73ad9... *
+>Cluster 627
+0	5aa, >SEQ_4dc169f9349d7ed0425a... *

@@ -1,0 +1,6 @@
+{
+  "checkpoint": "weights/Prefix_MLP_epoch030.pt",
+  "checkpoint_sha256": "c0d39c3967451e23ae3f88ca64f632f3a3e32fad105098682ed236b329fd1286",
+  "max_vectorization_logit_error": 1.430511474609375E-06,
+  "sample_seed": 1042
+}

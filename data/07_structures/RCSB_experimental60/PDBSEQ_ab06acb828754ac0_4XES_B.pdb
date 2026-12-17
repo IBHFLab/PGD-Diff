@@ -1,0 +1,64 @@
+HEADER    EXTRACTED EXPERIMENTAL PEPTIDE                  4XES
+EXPDTA    X-RAY DIFFRACTION
+REMARK 900 SOURCE RCSB 4XES LABEL_ASYM_ID B; FIRST MODEL; CHAIN RENAMED A
+REMARK 900 ORIGINAL MMCIF RETAINED; CHEMISTRY AND ENVIRONMENT REQUIRE REVIEW
+ATOM      1  N   ARG A   1       0.957  26.985 -22.948  1.00 59.09           N
+ATOM      2  CA  ARG A   1       0.037  26.012 -22.282  1.00 57.52           C
+ATOM      3  C   ARG A   1       0.292  24.593 -22.772  1.00 57.35           C
+ATOM      4  O   ARG A   1      -0.261  24.173 -23.786  1.00 58.87           O
+ATOM      5  CB  ARG A   1      -1.423  26.382 -22.534  1.00 56.37           C
+ATOM      6  CG  ARG A   1      -2.399  25.666 -21.627  1.00 58.16           C
+ATOM      7  CD  ARG A   1      -3.641  25.257 -22.393  1.00 61.15           C
+ATOM      8  NE  ARG A   1      -4.720  24.882 -21.489  1.00 62.97           N
+ATOM      9  CZ  ARG A   1      -5.899  24.413 -21.879  1.00 65.83           C
+ATOM     10 NH1  ARG A   1      -6.818  24.097 -20.972  1.00 68.10           N
+ATOM     11 NH2  ARG A   1      -6.164  24.253 -23.171  1.00 68.88           N
+ATOM     12  N   ARG A   2       1.133  23.873 -22.033  1.00 55.99           N
+ATOM     13  CA  ARG A   2       1.442  22.468 -22.296  1.00 53.67           C
+ATOM     14  C   ARG A   2       0.978  21.610 -21.116  1.00 50.63           C
+ATOM     15  O   ARG A   2       0.749  22.135 -20.035  1.00 48.47           O
+ATOM     16  CB  ARG A   2       2.954  22.303 -22.490  1.00 54.87           C
+ATOM     17  CG  ARG A   2       3.770  22.395 -21.204  1.00 54.79           C
+ATOM     18  CD  ARG A   2       5.249  22.429 -21.509  1.00 56.38           C
+ATOM     19  NE  ARG A   2       5.656  21.241 -22.254  1.00 61.20           N
+ATOM     20  CZ  ARG A   2       6.889  21.019 -22.699  1.00 62.35           C
+ATOM     21 NH1  ARG A   2       7.158  19.907 -23.369  1.00 64.98           N
+ATOM     22 NH2  ARG A   2       7.857  21.896 -22.474  1.00 63.88           N
+ATOM     23  N   PRO A   3       0.869  20.282 -21.300  1.00 50.84           N
+ATOM     24  CA  PRO A   3       0.410  19.472 -20.173  1.00 48.73           C
+ATOM     25  C   PRO A   3       1.400  19.409 -19.024  1.00 48.22           C
+ATOM     26  O   PRO A   3       2.626  19.441 -19.229  1.00 47.65           O
+ATOM     27  CB  PRO A   3       0.208  18.082 -20.789  1.00 51.31           C
+ATOM     28  CG  PRO A   3       0.072  18.325 -22.251  1.00 52.34           C
+ATOM     29  CD  PRO A   3       1.010  19.471 -22.518  1.00 51.91           C
+ATOM     30  N   TYR A   4       0.854  19.339 -17.815  1.00 49.80           N
+ATOM     31  CA  TYR A   4       1.675  19.209 -16.604  1.00 52.35           C
+ATOM     32  C   TYR A   4       1.704  17.743 -16.073  1.00 52.90           C
+ATOM     33  O   TYR A   4       2.683  17.326 -15.444  1.00 51.91           O
+ATOM     34  CB  TYR A   4       1.230  20.213 -15.532  1.00 47.72           C
+ATOM     35  CG  TYR A   4      -0.256  20.244 -15.255  1.00 47.28           C
+ATOM     36 CD1  TYR A   4      -1.110  21.022 -16.023  1.00 48.46           C
+ATOM     37 CD2  TYR A   4      -0.807  19.512 -14.207  1.00 47.80           C
+ATOM     38 CE1  TYR A   4      -2.475  21.062 -15.771  1.00 47.20           C
+ATOM     39 CE2  TYR A   4      -2.170  19.544 -13.945  1.00 46.37           C
+ATOM     40  CZ  TYR A   4      -2.999  20.321 -14.731  1.00 48.03           C
+ATOM     41  OH  TYR A   4      -4.354  20.368 -14.478  1.00 49.47           O
+ATOM     42  N   ILE A   5       0.652  16.977 -16.371  1.00 52.82           N
+ATOM     43  CA  ILE A   5       0.538  15.564 -15.983  1.00 52.67           C
+ATOM     44  C   ILE A   5       1.400  14.637 -16.843  1.00 54.25           C
+ATOM     45  O   ILE A   5       1.104  14.427 -18.015  1.00 50.94           O
+ATOM     46  CB  ILE A   5      -0.926  15.099 -16.077  1.00 50.71           C
+ATOM     47 CG1  ILE A   5      -1.750  15.802 -15.002  1.00 50.48           C
+ATOM     48 CG2  ILE A   5      -1.042  13.590 -15.909  1.00 53.37           C
+ATOM     49 CD1  ILE A   5      -3.248  15.694 -15.211  1.00 52.45           C
+ATOM     50  N   LEU A   6       2.455  14.087 -16.237  1.00 60.34           N
+ATOM     51  CA  LEU A   6       3.324  13.084 -16.869  1.00 66.85           C
+ATOM     52  C   LEU A   6       2.842  11.668 -16.507  1.00 73.97           C
+ATOM     53  O   LEU A   6       2.610  10.811 -17.376  1.00 73.56           O
+ATOM     54  CB  LEU A   6       4.778  13.271 -16.416  1.00 67.49           C
+ATOM     55  CG  LEU A   6       5.815  12.187 -16.764  1.00 67.90           C
+ATOM     56 CD1  LEU A   6       6.215  12.265 -18.229  1.00 67.20           C
+ATOM     57 CD2  LEU A   6       7.053  12.301 -15.880  1.00 67.61           C
+ATOM     58 OXT  LEU A   6       2.668  11.347 -15.323  1.00 77.22           O
+TER
+END

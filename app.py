@@ -1,773 +1,600 @@
-import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.express as px
-import os
-import sys
+"""Streamlit web app for PGD-Diff peptide generation.
+
+Reuses the verified generation entry points in this repository:
+- generate_general_peptides.py + weights/generators/PGD-Diff.ckpt  (broad-spectrum)
+- generate_conditional_peptides.py + weights/conditional/Prefix_MLP.pt (tissue-conditioned)
+
+Run with:
+    streamlit run app.py
+"""
+
+import contextlib
 import json
-import torch
+import os
 import random
+import sys
 from pathlib import Path
 
-# ================= 1. 添加项目根目录到 Python 路径 =================
-PROJECT_ROOT = Path(__file__).parent.resolve()
+PROJECT_ROOT = Path(__file__).resolve().parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
+os.environ.update(
+    USE_TF="0",
+    HF_HUB_OFFLINE="1",
+    TRANSFORMERS_OFFLINE="1",
+    PYTHONDONTWRITEBYTECODE="1",
+)
+os.chdir(PROJECT_ROOT)
 
-# ================= 2. 导入现有生成脚本的函数 =================
-# 通用模型：直接复用 generate_general_peptides.py 中的 load_model 和 CONFIG
-from generate_general_peptides import load_model as load_general_model_raw, CONFIG
+import numpy as np
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+import torch
 
-# 条件模型：直接复用 generate_conditional_peptides.py 中的逻辑
-from models.prefix_tuned.PGD_Diff_condition import PGD_Diff as PGD_Diff_Condition
+# Import order matters: the general module chdirs to PROJECT_ROOT, the
+# conditional module then chdirs to its runtime snapshot. All app paths below
+# are absolute, so cwd changes do not affect file access.
+from generate_general_peptides import CONFIG, load_model as load_general_model_raw
+import generate_conditional_peptides as cond_gen
 
-# ================= 3. Global Page Configuration =================
+# Both modules chdir during import (root, then the runtime snapshot). Restore the
+# project root so Streamlit's own relative paths and reruns stay consistent.
+os.chdir(PROJECT_ROOT)
+
+GENERAL_CHECKPOINT = PROJECT_ROOT / CONFIG["checkpoint_path"]
+CONDITIONAL_BACKBONE = PROJECT_ROOT / "weights/generators/PGD-Diff.ckpt"
+CONDITIONAL_CHECKPOINT = PROJECT_ROOT / "weights/conditional/Prefix_MLP.pt"
+TISSUES = cond_gen.TISSUES
+TISSUE_LABELS = {t: t.capitalize() for t in TISSUES}
+
+# ================= Page configuration & styling =================
 st.set_page_config(
     page_title="PGD-Diff: Targeted Anticancer Peptide Generation",
     page_icon="🧬",
-    layout="wide"
+    layout="wide",
 )
 
-# ================= 4. Custom CSS Styling =================
+
 def add_custom_css():
-    custom_css = """
-    <style>
-    .stButton > button {
-        background: linear-gradient(135deg, #00CED1 0%, #4A90E2 100%);
-        color: white;
-        border: none;
-        padding: 10px 24px;
-        border-radius: 8px;
-        font-weight: 600;
-        transition: all 0.3s ease;
-    }
-    .stButton > button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(0, 206, 209, 0.4);
-    }
-    .stTextInput input, .stTextArea textarea, .stSelectbox select {
-        border-radius: 8px;
-        border: 1px solid #444;
-        background-color: #262730;
-        color: #E0E0E0;
-    }
-    [data-testid="stDataFrame"] {
-        background-color: #1E1E1E;
-        border-radius: 12px;
-        padding: 10px;
-        border: 1px solid #333;
-    }
-    [data-testid="stSidebar"] {
-        background-color: #181818;
-    }
-    [data-testid="stSidebar"] * {
-        color: #FFFFFF !important;
-    }
-    [data-testid="stSidebar"] h1 {
-        font-size: 28px !important;
-        margin-bottom: 20px !important;
-    }
-    [data-testid="stSidebar"] [role="radiogroup"] label div {
-        font-size: 18px !important;
-        line-height: 2.5 !important;
-        padding-left: 5px !important;
-    }
-    [data-testid="stSidebar"] label p {
-        font-size: 16px !important;
-        margin-bottom: 8px !important;
-    }
-    </style>
-    """
-    st.markdown(custom_css, unsafe_allow_html=True)
+    st.markdown(
+        """
+        <style>
+        .stButton > button {
+            background: linear-gradient(135deg, #00CED1 0%, #4A90E2 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .stButton > button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 206, 209, 0.4);
+        }
+        [data-testid="stDataFrame"] {
+            border-radius: 12px;
+            padding: 10px;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
 
 add_custom_css()
 
-# ================= 5. 加载癌症映射 =================
-@st.cache_data
-def load_cancer_mapping():
-    """加载癌症类型到索引的映射"""
-    map_path = PROJECT_ROOT / "models" / "prefix_tuned" / "cancer_to_idx.json"
-    if map_path.exists():
-        with open(map_path, 'r') as f:
-            return json.load(f)
-    map_path2 = PROJECT_ROOT / "cancer_to_idx.json"
-    if map_path2.exists():
-        with open(map_path2, 'r') as f:
-            return json.load(f)
-
-    st.warning("⚠️ 未找到 cancer_to_idx.json，使用默认 9 类映射")
-    return {
-        "Blood": 0, "Brain": 1, "Breast": 2, "Cervix": 3,
-        "Liver": 4, "Lung": 5, "Prostate": 6, "Skin": 7,
-    }
-
-# ================= 6. 模型加载 =================
-@st.cache_resource
+# ================= Model loading (cached across reruns) =================
+@st.cache_resource(show_spinner="Loading broad-spectrum PGD-Diff model...")
 def load_general_model():
-    """
-    加载通用生成模型
-    直接复用 generate_general_peptides.py 中的 load_model 函数
-    """
+    if not GENERAL_CHECKPOINT.is_file():
+        return None, f"Checkpoint not found: {GENERAL_CHECKPOINT}"
     try:
-        ckpt_path = PROJECT_ROOT / CONFIG["checkpoint_path"]
-        
-        if not ckpt_path.exists():
-            st.error(f"通用模型 checkpoint 未找到: {ckpt_path}")
-            return None
-        
-        # 直接调用已验证的 load_model 函数
-        model = load_general_model_raw(str(ckpt_path), CONFIG["model_config"])
-        
-        if model is not None:
-            print("✅ 通用模型加载成功！")
-            return model
-        else:
-            st.error("通用模型加载失败（load_model 返回 None）")
-            return None
-            
-    except Exception as e:
-        st.error(f"加载通用模型失败: {e}")
-        return None
+        model = load_general_model_raw(str(GENERAL_CHECKPOINT), CONFIG["model_config"])
+        if model is None:
+            return None, "load_model returned None"
+        return model, None
+    except Exception as exc:  # pragma: no cover - surfaced in UI
+        return None, str(exc)
 
-@st.cache_resource
+
+@st.cache_resource(show_spinner="Loading tissue-conditioned Prefix+MLP model...")
 def load_conditional_model():
-    """
-    加载条件生成模型（Prefix-Tuned）
-    从 checkpoint 的 hyper_parameters 读取构造参数，避免手写参数对不上
-    """
+    if not CONDITIONAL_BACKBONE.is_file():
+        return None, f"Backbone not found: {CONDITIONAL_BACKBONE}"
+    if not CONDITIONAL_CHECKPOINT.is_file():
+        return None, f"Prefix_MLP checkpoint not found: {CONDITIONAL_CHECKPOINT}"
     try:
-        import inspect
-        from models.prefix_tuned.PGD_Diff_condition import PGD_Diff
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        model, head, epoch, _ = cond_gen.load_models(
+            CONDITIONAL_BACKBONE, CONDITIONAL_CHECKPOINT, device
+        )
+        return (model, head, epoch), None
+    except Exception as exc:  # pragma: no cover - surfaced in UI
+        return None, str(exc)
 
-        ckpt_path = PROJECT_ROOT / "models" / "prefix_tuned" / "last.ckpt"
-        if not ckpt_path.exists():
-            st.error(f"条件模型 checkpoint 未找到: {ckpt_path}")
-            return None
 
-        device = 'cuda' if torch.cuda.is_available() else 'cpu'
+# ================= Generation helpers =================
+def seed_everything(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
 
-        # 1. 加载 checkpoint，读取保存的超参数
-        checkpoint = torch.load(str(ckpt_path), map_location=device)
-        hparams = checkpoint.get('hyper_parameters', {})
-        print(f"[DEBUG] checkpoint hyper_parameters keys: {list(hparams.keys())}")
 
-        # 2. 只保留 PGD_Diff.__init__ 认识的参数
-        valid_params = set(inspect.signature(PGD_Diff.__init__).parameters.keys())
-        valid_params.discard('self')
-        init_kwargs = {k: v for k, v in hparams.items() if k in valid_params}
-        print(f"[DEBUG] 使用 init_kwargs: {init_kwargs}")
-
-        # 3. 用正确的参数实例化
-        model = PGD_Diff(**init_kwargs)
-
-        # 4. 过滤形状不匹配的键后加载权重
-        state_dict = checkpoint['state_dict']
-        model_state_dict = model.state_dict()
-        filtered, skipped = {}, []
-
-        for key, value in state_dict.items():
-            if key in model_state_dict and value.shape == model_state_dict[key].shape:
-                filtered[key] = value
-            else:
-                skipped.append(key)
-
-        if skipped:
-            print(f"⚠️ 跳过 {len(skipped)} 个键，例如: {skipped[:5]}")
-
-        model.load_state_dict(filtered, strict=False)
-        model.eval()
-        model.to(device)
-
-        print(f"✅ 条件模型加载成功！num_cancer_types={model.num_cancer_types}, "
-              f"condition_mode={model.condition_mode}, prefix_len={model.prefix_len}")
-        return model
-
-    except Exception as e:
-        st.error(f"加载条件模型失败: {e}")
-        import traceback
-        traceback.print_exc()
-        return None
-
-# ================= 7. 生成函数 =================
-def generate_general_peptides(model, length, num_sequences):
-    """通用生成：调用 denoise_seq_sample"""
-    if model is None:
-        return None
-    try:
-        length_list = [length] * num_sequences
+def generate_general_sequences(model, length, num_sequences, seed):
+    seed_everything(seed)
+    with open(os.devnull, "w", encoding="utf-8") as sink, contextlib.redirect_stdout(sink):
         sequences, _, _ = model.denoise_seq_sample(
             n_seq=num_sequences,
-            seq_length=length_list,
-            fasta_out_statue=False
+            seq_length=[int(length)] * int(num_sequences),
+            fasta_out_statue=False,
         )
-        return sequences
-    except Exception as e:
-        st.error(f"通用生成失败: {e}")
-        return None
-
-def generate_conditional_peptides(model, cancer_type, length, num_sequences, cancer_map):
-    """条件生成：cancer_idx → multi-hot 张量 → denoise_seq_sample_with_prefix"""
-    if model is None:
-        return None
-    try:
-        cancer_idx = cancer_map.get(cancer_type, 0)
-        length_list = [length] * num_sequences
-
-        # 用 model 自己的 num_cancer_types 构建 multi-hot，避免维度不匹配
-        device = next(model.parameters()).device
-        cancer_multi_hot = torch.zeros(1, model.num_cancer_types, device=device)
-        if cancer_idx < model.num_cancer_types:
-            cancer_multi_hot[0, cancer_idx] = 1.0
-        else:
-            st.warning(
-                f"癌症类型 {cancer_type}(idx={cancer_idx}) 超出模型类别数 "
-                f"{model.num_cancer_types}，将按无条件方式生成。"
-            )
-
-        sequences, _, _ = model.denoise_seq_sample_with_prefix(
-            cancer_multi_hot=cancer_multi_hot,   # ← 关键：参数名是 cancer_multi_hot，不是 cancer_idx
-            n_seq=num_sequences,
-            seq_length=length_list,
-            fasta_out_statue=False
-        )
-        return sequences
-    except Exception as e:
-        st.error(f"条件生成失败: {e}")
-        import traceback
-        traceback.print_exc()
-        return None
+    return [str(seq) for seq in sequences]
 
 
-# ================= 理化性质计算工具 =================
+def generate_conditional_sequences(model, head, tissue, length, num_sequences, seed):
+    device = next(model.parameters()).device
+    prior = torch.tensor(cond_gen.aa_count_freq, dtype=torch.float32, device=device)
+    logits = cond_gen.make_logits(model, head, device)
+    tissue_ids = [cond_gen.TISSUE_TO_IDX[tissue]] * int(num_sequences)
+    return cond_gen.sample_batch(
+        logits, model, tissue_ids, int(length), int(seed), device, prior
+    )
+
+
+def sequences_to_fasta(sequences, prefix="PGD_Diff"):
+    lines = []
+    for i, seq in enumerate(sequences, 1):
+        lines.append(f">{prefix}_{i:04d}\n{seq}\n")
+    return "".join(lines)
+
+
+# ================= Physicochemical property utilities =================
+AA_MASSES = {
+    "A": 71.0788, "R": 156.1875, "N": 114.1038, "D": 115.0886,
+    "C": 103.1388, "E": 129.1155, "Q": 128.1307, "G": 57.0519,
+    "H": 137.1411, "I": 113.1594, "L": 113.1594, "K": 128.1741,
+    "M": 131.1926, "F": 147.1766, "P": 97.1167, "S": 87.0782,
+    "T": 101.1051, "W": 186.2132, "Y": 163.1760, "V": 99.1326,
+}
+KYTE_DOOLITTLE = {
+    "A": 1.8, "R": -4.5, "N": -3.5, "D": -3.5, "C": 2.5,
+    "E": -3.5, "Q": -3.5, "G": -0.4, "H": -3.2, "I": 4.5,
+    "L": 3.8, "K": -3.9, "M": 1.9, "F": 2.8, "P": -1.6,
+    "S": -0.8, "T": -0.7, "W": -0.9, "Y": -1.3, "V": 4.2,
+}
+CHARGE_SITES = {
+    "D": (3.9, -1), "E": (4.3, -1), "H": (6.0, 1),
+    "C": (8.3, -1), "K": (10.5, 1), "R": (12.5, 1),
+}
+
+
 def calculate_peptide_properties(sequence):
-    """
-    计算肽段的理化性质
-    返回字典：长度、分子量、净电荷(pH7)、平均疏水性、等电点
-    """
-    # 氨基酸分子量 (平均残基质量，单位 Da)
-    aa_masses = {
-        'A': 71.0788, 'R': 156.1875, 'N': 114.1038, 'D': 115.0886,
-        'C': 103.1388, 'E': 129.1155, 'Q': 128.1307, 'G': 57.0519,
-        'H': 137.1411, 'I': 113.1594, 'L': 113.1594, 'K': 128.1741,
-        'M': 131.1926, 'F': 147.1766, 'P': 97.1167, 'S': 87.0782,
-        'T': 101.1051, 'W': 186.2132, 'Y': 163.1760, 'V': 99.1326
-    }
-    
-    # Kyte-Doolittle 疏水性标度
-    kyte_doolittle = {
-        'A': 1.8, 'R': -4.5, 'N': -3.5, 'D': -3.5, 'C': 2.5,
-        'E': -3.5, 'Q': -3.5, 'G': -0.4, 'H': -3.2, 'I': 4.5,
-        'L': 3.8, 'K': -3.9, 'M': 1.9, 'F': 2.8, 'P': -1.6,
-        'S': -0.8, 'T': -0.7, 'W': -0.9, 'Y': -1.3, 'V': 4.2
-    }
-    
-    # 带电氨基酸 pKa (用于 pH 7.0 电荷计算)
-    # 侧链 pKa: D=3.9, E=4.3, H=6.0, C=8.3, K=10.5, R=12.5, Y=10.1
-    # N-terminus pKa=9.6, C-terminus pKa=2.3
+    """Return length, molecular weight, net charge (pH 7), mean hydrophobicity, pI."""
     seq = sequence.upper().strip()
-    
-    # 过滤非标准氨基酸
-    valid_aa = set(aa_masses.keys())
-    if not all(aa in valid_aa for aa in seq):
-        invalid = [aa for aa in seq if aa not in valid_aa]
-        return {"error": f"包含非标准氨基酸: {', '.join(set(invalid))}"}
-    
+    if not seq:
+        return {"error": "empty sequence"}
+    invalid = [aa for aa in seq if aa not in AA_MASSES]
+    if invalid:
+        return {"error": f"包含非标准氨基酸: {', '.join(sorted(set(invalid)))}"}
+
     length = len(seq)
-    
-    # 1. 分子量 (加水分子 H2O = 18.015)
-    mass = sum(aa_masses[aa] for aa in seq) + 18.015
-    
-    # 2. 净电荷 (pH 7.0)
-    # 使用 Henderson-Hasselbalch 方程: 带电荷比例 = 1 / (1 + 10^(pH - pKa))
-    pH = 7.0
-    # 侧链带电基团
-    charge_dict = {
-        'D': (3.9, -1),  # 酸性，带负电
-        'E': (4.3, -1),
-        'H': (6.0, 1),   # 碱性，带正电
-        'C': (8.3, -1),
-        'K': (10.5, 1),
-        'R': (12.5, 1),
-        'Y': (10.1, 0),  # 酪氨酸在 pH7 基本不带电，忽略
-    }
-    net_charge = 0.0
-    # N-terminus (正电)
-    if length > 0:
-        net_charge += 1 / (1 + 10**(pH - 9.6))
-    # C-terminus (负电)
-    if length > 0:
-        net_charge -= 1 / (1 + 10**(9.6 - pH))
-    # 侧链
+    mass = sum(AA_MASSES[aa] for aa in seq) + 18.015
+
+    ph = 7.0
+    net_charge = 1 / (1 + 10 ** (ph - 9.6)) - 1 / (1 + 10 ** (9.6 - ph))
     for aa in seq:
-        if aa in charge_dict:
-            pKa, val = charge_dict[aa]
-            if val == 1:
-                net_charge += 1 / (1 + 10**(pH - pKa))
-            elif val == -1:
-                net_charge -= 1 / (1 + 10**(pKa - pH))
-    
-    # 3. 平均疏水性 (Kyte-Doolittle)
-    hydrophobicity = sum(kyte_doolittle.get(aa, 0) for aa in seq) / length
-    
-    # 4. 等电点 pI (粗略估计)
-    pI = 7.0
+        if aa in CHARGE_SITES:
+            pka, sign = CHARGE_SITES[aa]
+            if sign == 1:
+                net_charge += 1 / (1 + 10 ** (ph - pka))
+            else:
+                net_charge -= 1 / (1 + 10 ** (pka - ph))
+
+    hydrophobicity = sum(KYTE_DOOLITTLE[aa] for aa in seq) / length
     if net_charge > 0.1:
-        pI = 7.0 + min(net_charge * 1.5, 4.0)
+        pi = 7.0 + min(net_charge * 1.5, 4.0)
     elif net_charge < -0.1:
-        pI = 7.0 - min(abs(net_charge) * 1.5, 4.0)
-    pI = max(3.0, min(11.0, pI))
-    
+        pi = 7.0 - min(abs(net_charge) * 1.5, 4.0)
+    else:
+        pi = 7.0
+    pi = max(3.0, min(11.0, pi))
+
     return {
         "length": length,
         "molecular_weight": mass,
         "net_charge": net_charge,
         "hydrophobicity": hydrophobicity,
-        "isoelectric_point": pI
+        "isoelectric_point": pi,
     }
 
 
-# ================= 8. 加载模型 =================
-cancer_map = load_cancer_mapping()
-general_model = load_general_model()
-conditional_model = load_conditional_model()
+def render_property_dashboard(sequences_with_labels, key_prefix):
+    """Shared table + radar + amino-acid composition view for generated sequences."""
+    results = []
+    errors = []
+    for label, seq in sequences_with_labels:
+        props = calculate_peptide_properties(seq)
+        if "error" in props:
+            errors.append((label, seq, props["error"]))
+        else:
+            props["setup"] = label
+            props["sequence"] = seq.upper().strip()
+            results.append(props)
 
-# 显示加载状态
-if general_model is not None:
-    st.sidebar.success("✅ 通用模型已加载")
-else:
-    st.sidebar.warning("⚠️ 通用模型未加载")
+    if errors:
+        st.warning(f"⚠️ {len(errors)} 条序列包含非标准氨基酸，已跳过。")
+        with st.expander("查看被跳过的序列"):
+            for label, seq, err in errors:
+                st.write(f"❌ {label}: {seq} → {err}")
+    if not results:
+        return
 
-if conditional_model is not None:
-    st.sidebar.success("✅ 条件模型已加载")
-else:
-    st.sidebar.warning("⚠️ 条件模型未加载")
+    st.subheader("📊 Property Summary")
+    df_props = pd.DataFrame([
+        {
+            "Label": r["setup"],
+            "Sequence": r["sequence"],
+            "Length": r["length"],
+            "Mol. Weight (Da)": round(r["molecular_weight"], 2),
+            "Net Charge (pH 7)": round(r["net_charge"], 3),
+            "Avg Hydrophobicity": round(r["hydrophobicity"], 3),
+            "pI": round(r["isoelectric_point"], 2),
+        }
+        for r in results
+    ])
+    st.dataframe(df_props, use_container_width=True, hide_index=True)
 
-# ================= 9. Sidebar Navigation =================
-st.sidebar.title("🧬 PGD-Diff")
-page = st.sidebar.radio(
-    "Select Module:",
-    ["🎯 Broad-Spectrum Generation", "🎯 Cancer-Targeted Generation", 
-     "📊 Physicochemical Visualization", "📖 About Model", 
-     "📥 Dataset Download", "📞 Contact Us"]
-)
+    # Radar chart of normalized properties (first 20 sequences for readability)
+    radar_results = results[:20]
+    radar_rows = []
+    for i, r in enumerate(radar_results):
+        name = f"Peptide {i + 1}"
+        radar_rows.extend([
+            {"Peptide": name, "Property": "Mol. Weight", "Value": r["molecular_weight"] / 5000},
+            {"Peptide": name, "Property": "Net Charge", "Value": (r["net_charge"] + 5) / 10},
+            {"Peptide": name, "Property": "Hydrophobicity", "Value": (r["hydrophobicity"] + 5) / 10},
+            {"Peptide": name, "Property": "pI", "Value": r["isoelectric_point"] / 14},
+        ])
+    df_radar = pd.DataFrame(radar_rows)
+    st.subheader("📈 Normalized Property Radar Chart")
+    fig_radar = px.line_polar(
+        df_radar,
+        r="Value",
+        theta="Property",
+        line_close=True,
+        color="Peptide",
+        color_discrete_sequence=px.colors.qualitative.Set2,
+    )
+    fig_radar.update_traces(fill="toself", opacity=0.15)
+    st.plotly_chart(fig_radar, use_container_width=True)
 
-# ================= 10. Page Content Routing =================
+    # Overall amino acid composition
+    st.subheader("🧬 Overall Amino Acid Composition")
+    all_seq = "".join(r["sequence"] for r in results)
+    counts = pd.Series(list(all_seq)).value_counts()
+    df_aa = pd.DataFrame({
+        "Amino Acid": counts.index,
+        "Count": counts.values,
+        "Percentage": (counts.values / len(all_seq) * 100).round(1),
+    })
+    col_a, col_b = st.columns([2, 3])
+    with col_a:
+        st.dataframe(df_aa, use_container_width=True, hide_index=True)
+    with col_b:
+        fig_pie = px.pie(
+            df_aa, values="Count", names="Amino Acid",
+            color_discrete_sequence=px.colors.qualitative.Set3,
+        )
+        fig_pie.update_traces(textposition="inside", textinfo="percent+label")
+        st.plotly_chart(fig_pie, use_container_width=True)
 
-# --- 10.1 Broad-Spectrum Generation ---
+    with st.expander("📖 About these properties"):
+        st.markdown(
+            """
+            - **Molecular Weight**: residue masses + H₂O
+            - **Net Charge**: Henderson–Hasselbalch estimate at pH 7.0
+            - **Avg Hydrophobicity**: Kyte–Doolittle scale average
+            - **Isoelectric Point (pI)**: rough approximation from net charge at pH 7
+            - **Radar Chart**: min–max normalized values for visual comparison
+            """
+        )
+
+
+# ================= Load models & sidebar status =================
+general_model, general_error = load_general_model()
+conditional_bundle, conditional_error = load_conditional_model()
+
+with st.sidebar:
+    st.title("🧬 PGD-Diff")
+    if general_model is not None:
+        st.success("✅ General model loaded")
+    else:
+        st.warning("⚠️ General model not loaded")
+    if conditional_bundle is not None:
+        st.success(f"✅ Conditional model loaded (epoch {conditional_bundle[2]})")
+    else:
+        st.warning("⚠️ Conditional model not loaded")
+    page = st.radio(
+        "Select Module:",
+        [
+            "🎯 Broad-Spectrum Generation",
+            "🎯 Tissue-Targeted Generation",
+            "📊 Physicochemical Visualization",
+            "📖 About Model",
+            "📥 Dataset Download",
+            "📞 Contact Us",
+        ],
+    )
+
+# ================= Page 1: Broad-spectrum generation =================
 if page == "🎯 Broad-Spectrum Generation":
     st.title("🎯 Broad-Spectrum Anticancer Peptide Generation")
-    st.write("Input parameters to generate peptide sequences with broad-spectrum anticancer activity.")
-    
-    col1, col2 = st.columns(2)
+    st.write(
+        "Generate peptides with the frozen general PGD-Diff generator "
+        "(`weights/generators/PGD-Diff.ckpt`)."
+    )
+    col1, col2, col3 = st.columns(3)
     with col1:
-        length = st.slider("Peptide Length", min_value=5, max_value=50, value=15)
-        num = st.slider("Number of Sequences", min_value=1, max_value=20, value=5)
-        
-    if st.button("🚀 Generate Sequences"):
-        with st.spinner("Generating sequences..."):
-            if general_model is None:
-                st.error("❌ 通用模型未加载，无法生成序列。请检查模型文件或重启应用。")
-                st.stop()
-            
-            seqs = generate_general_peptides(general_model, length, num)
-            if seqs is None:
-                st.error("❌ 生成失败，请检查模型或稍后重试。")
-                st.stop()
-            
-            st.success(f"Successfully generated {num} sequences!")
-            st.dataframe(pd.DataFrame({"Sequence ID": range(1, num+1), "Amino Acid Sequence": seqs}))
-
-# --- 10.2 Cancer-Targeted Generation ---
-elif page == "🎯 Cancer-Targeted Generation":
-    st.title("🎯 Cancer-Tissue Targeted Generation")
-    st.write("Targeted generation of highly specific ACPs for specific cancer tissue microenvironments.")
-    
-    col1, col2 = st.columns(2)
-    with col1:
-        cancer_options = list(cancer_map.keys())
-        cancer_type = st.selectbox("Select Cancer Tissue Type", cancer_options)
+        length = st.slider("Peptide Length", min_value=5, max_value=50, value=15, key="gen_len")
     with col2:
-        length = st.slider("Peptide Length", min_value=5, max_value=50, value=18)
-        
-    num = st.slider("Number of Sequences", min_value=1, max_value=20, value=5)
-    
-    if st.button("🚀 Generate Targeted Sequences"):
-        with st.spinner(f"Generating sequences for {cancer_type}..."):
-            if conditional_model is None:
-                st.error("❌ 条件模型未加载，无法生成序列。请检查模型文件或重启应用。")
-                st.stop()
-            
-            seqs = generate_conditional_peptides(
-                conditional_model, cancer_type, length, num, cancer_map
-            )
-            if seqs is None:
-                st.error("❌ 生成失败，请检查模型或稍后重试。")
-                st.stop()
-            
-            st.success(f"Successfully generated {num} sequences targeting {cancer_type}!")
-            st.dataframe(pd.DataFrame({"Sequence ID": range(1, num+1), "Amino Acid Sequence": seqs}))
+        num = st.slider("Number of Sequences", min_value=1, max_value=20, value=5, key="gen_num")
+    with col3:
+        seed = st.number_input("Random Seed", min_value=0, max_value=10**9, value=2026, key="gen_seed")
 
-# --- 10.3 Physicochemical Visualization ---
+    if st.button("🚀 Generate Sequences"):
+        if general_model is None:
+            st.error(f"通用模型未加载: {general_error}")
+        else:
+            with st.spinner(f"Generating {num} sequences of length {length}..."):
+                try:
+                    sequences = generate_general_sequences(general_model, length, num, int(seed))
+                except Exception as exc:
+                    st.error(f"生成失败: {exc}")
+                    sequences = None
+            if sequences:
+                st.session_state["general_output"] = {
+                    "sequences": sequences, "length": int(length), "seed": int(seed)
+                }
+    result = st.session_state.get("general_output")
+    if result:
+        sequences = result["sequences"]
+        st.success(f"Successfully generated {len(sequences)} sequences (seed {result['seed']}).")
+        df_out = pd.DataFrame({
+            "Sequence ID": [f"PGD_Diff_{i:04d}" for i in range(1, len(sequences) + 1)],
+            "Length": [len(s) for s in sequences],
+            "Amino Acid Sequence": sequences,
+        })
+        st.dataframe(df_out, use_container_width=True, hide_index=True)
+        st.download_button(
+            "📥 Download FASTA",
+            data=sequences_to_fasta(sequences, "PGD_Diff"),
+            file_name=f"PGD_Diff_len{result['length']}_n{len(sequences)}.fasta",
+            mime="text/plain",
+        )
+        if st.checkbox("Show physicochemical properties", key="show_props_general"):
+            render_property_dashboard(
+                [(f"PGD_Diff_{i + 1}", s) for i, s in enumerate(sequences)],
+                "general",
+            )
+
+# ================= Page 2: Tissue-targeted generation =================
+elif page == "🎯 Tissue-Targeted Generation":
+    st.title("🎯 Tissue-Targeted Anticancer Peptide Generation")
+    st.write(
+        "Tissue-conditioned generation with the frozen PGD-Diff backbone plus trained "
+        "per-layer K/V prefixes and terminal residual MLP (`weights/conditional/Prefix_MLP.pt`)."
+    )
+    col1, col2, col3, col4 = st.columns(4)
+    with col1:
+        tissue = st.selectbox(
+            "Target Tissue",
+            TISSUES,
+            format_func=lambda t: TISSUE_LABELS[t],
+            key="cond_tissue",
+        )
+    with col2:
+        length = st.slider("Peptide Length", min_value=5, max_value=50, value=20, key="cond_len")
+    with col3:
+        num = st.slider("Number of Sequences", min_value=1, max_value=20, value=5, key="cond_num")
+    with col4:
+        seed = st.number_input("Random Seed", min_value=0, max_value=10**9, value=42, key="cond_seed")
+
+    if st.button("🚀 Generate Targeted Sequences"):
+        if conditional_bundle is None:
+            st.error(f"条件模型未加载: {conditional_error}")
+        else:
+            model_c, head_c, epoch_c = conditional_bundle
+            with st.spinner(f"Generating {num} {TISSUE_LABELS[tissue]} sequences of length {length}..."):
+                try:
+                    sequences = generate_conditional_sequences(
+                        model_c, head_c, tissue, length, num, int(seed)
+                    )
+                except Exception as exc:
+                    st.error(f"生成失败: {exc}")
+                    sequences = None
+            if sequences:
+                st.session_state["conditional_output"] = {
+                    "sequences": sequences, "tissue": tissue, "length": int(length),
+                    "seed": int(seed), "epoch": epoch_c,
+                }
+    result = st.session_state.get("conditional_output")
+    if result:
+        sequences = result["sequences"]
+        tissue, epoch_c = result["tissue"], result["epoch"]
+        st.success(
+            f"Successfully generated {len(sequences)} sequences for "
+            f"{TISSUE_LABELS[tissue]} (Prefix+MLP epoch {epoch_c}, seed {result['seed']})."
+        )
+        df_out = pd.DataFrame({
+            "Sequence ID": [f"{tissue}_{i:04d}" for i in range(1, len(sequences) + 1)],
+            "Tissue": TISSUE_LABELS[tissue],
+            "Length": [len(s) for s in sequences],
+            "Amino Acid Sequence": sequences,
+        })
+        st.dataframe(df_out, use_container_width=True, hide_index=True)
+        st.download_button(
+            "📥 Download FASTA",
+            data=sequences_to_fasta(sequences, tissue),
+            file_name=f"conditional_{tissue}_len{result['length']}_n{len(sequences)}.fasta",
+            mime="text/plain",
+        )
+        if st.checkbox("Show physicochemical properties", key="show_props_cond"):
+            render_property_dashboard(
+                [(f"{tissue}_{i + 1}", s) for i, s in enumerate(sequences)],
+                "conditional",
+            )
+
+# ================= Page 3: Physicochemical visualization =================
 elif page == "📊 Physicochemical Visualization":
     st.title("📊 Physicochemical Property Visualization")
-    st.write("Enter one or more peptide sequences (one per line). The tool will calculate and compare their properties.")
-    
+    st.write("Enter one or more peptide sequences (one per line).")
     user_seq = st.text_area(
-        "Enter Amino Acid Sequences (one per line, e.g., ACDEFGHIKLMNPQRSTVWY)",
+        "Amino Acid Sequences (one per line, e.g., ACDEFGHIKLMNPQRSTVWY)",
         "ACDEFGHIKLMNPQRSTVWY\nKALGGGGIKVK",
-        height=200
+        height=200,
     )
-    
     if st.button("🔬 Analyze Sequences", type="primary"):
-        # 解析输入：按行分割，去除空行
         lines = [line.strip() for line in user_seq.splitlines() if line.strip()]
         if not lines:
             st.warning("Please enter at least one peptide sequence.")
         else:
-            # 对每条序列进行计算
-            results = []
-            error_seqs = []
-            for seq in lines:
-                result = calculate_peptide_properties(seq)
-                if "error" in result:
-                    error_seqs.append((seq, result["error"]))
-                else:
-                    # 保存原始序列和计算结果
-                    result["sequence"] = seq
-                    results.append(result)
-            
-            if not results:
-                st.error("No valid sequences to analyze. Please check your input.")
-                if error_seqs:
-                    with st.expander("Show errors"):
-                        for seq, err in error_seqs:
-                            st.write(f"❌ {seq} → {err}")
-                st.stop()
-            
-            # 如果有错误，显示警告
-            if error_seqs:
-                st.warning(f"⚠️ {len(error_seqs)} sequence(s) contained non-standard amino acids and were skipped.")
-                with st.expander("Show skipped sequences"):
-                    for seq, err in error_seqs:
-                        st.write(f"❌ {seq} → {err}")
-            
-            # 构建 DataFrame（每条肽一行）
-            df_prop = pd.DataFrame([
-                {
-                    "Sequence": r["sequence"][:30] + "..." if len(r["sequence"]) > 30 else r["sequence"],
-                    "Length": r["length"],
-                    "Mol. Weight (Da)": round(r["molecular_weight"], 2),
-                    "Net Charge (pH 7)": round(r["net_charge"], 3),
-                    "Avg Hydrophobicity": round(r["hydrophobicity"], 3),
-                    "pI": round(r["isoelectric_point"], 2)
-                }
-                for r in results
-            ])
-            
-            # 1. 显示表格
-            st.subheader("📊 Property Summary")
-            st.dataframe(df_prop, use_container_width=True, hide_index=True)
-            
-            # 2. 雷达图（多条肽，每条一条轨迹）
-            if len(results) > 1:
-                st.subheader("📈 Multi-Peptide Radar Chart")
-                # 准备雷达图数据：归一化值
-                radar_rows = []
-                for i, r in enumerate(results):
-                    radar_rows.append({
-                        "Peptide": f"Peptide {i+1}",
-                        "Property": "Mol. Weight",
-                        "Value": r["molecular_weight"] / 5000
-                    })
-                    radar_rows.append({
-                        "Peptide": f"Peptide {i+1}",
-                        "Property": "Net Charge",
-                        "Value": (r["net_charge"] + 5) / 10
-                    })
-                    radar_rows.append({
-                        "Peptide": f"Peptide {i+1}",
-                        "Property": "Hydrophobicity",
-                        "Value": (r["hydrophobicity"] + 5) / 10
-                    })
-                    radar_rows.append({
-                        "Peptide": f"Peptide {i+1}",
-                        "Property": "pI",
-                        "Value": r["isoelectric_point"] / 14
-                    })
-                df_radar = pd.DataFrame(radar_rows)
-                
-                fig_radar = px.line_polar(
-                    df_radar,
-                    r="Value",
-                    theta="Property",
-                    line_close=True,
-                    color="Peptide",
-                    title="Normalized Property Comparison",
-                    color_discrete_sequence=px.colors.qualitative.Set2
-                )
-                fig_radar.update_traces(fill="toself", opacity=0.2)
-                st.plotly_chart(fig_radar, use_container_width=True)
-            else:
-                # 只有一条肽时，显示单条雷达图（与原一致）
-                st.subheader("📈 Property Radar Chart")
-                r = results[0]
-                radar_data = {
-                    "Property": ["Mol. Weight", "Net Charge", "Hydrophobicity", "pI"],
-                    "Value": [
-                        r["molecular_weight"] / 5000,
-                        (r["net_charge"] + 5) / 10,
-                        (r["hydrophobicity"] + 5) / 10,
-                        r["isoelectric_point"] / 14
-                    ]
-                }
-                df_radar_single = pd.DataFrame(radar_data)
-                fig_radar_single = px.line_polar(
-                    df_radar_single,
-                    r="Value",
-                    theta="Property",
-                    line_close=True,
-                    title="Normalized Property Radar Chart",
-                    color_discrete_sequence=["#4A90E2"]
-                )
-                fig_radar_single.update_traces(fill="toself", opacity=0.3)
-                st.plotly_chart(fig_radar_single, use_container_width=True)
-            
-            # 3. 全局氨基酸组成（所有肽汇总）
-            st.subheader("🧬 Overall Amino Acid Composition")
-            all_seq = "".join(r["sequence"].upper() for r in results)
-            aa_counts = pd.Series(list(all_seq)).value_counts()
-            df_aa = pd.DataFrame({
-                "Amino Acid": aa_counts.index,
-                "Count": aa_counts.values,
-                "Percentage": (aa_counts.values / len(all_seq) * 100).round(1)
-            })
-            st.dataframe(df_aa, use_container_width=True, hide_index=True)
-            
-            fig_pie = px.pie(
-                df_aa,
-                values="Count",
-                names="Amino Acid",
-                title="Overall Amino Acid Composition",
-                color_discrete_sequence=px.colors.qualitative.Set3
+            render_property_dashboard(
+                [(f"Input {i + 1}", seq) for i, seq in enumerate(lines)],
+                "manual",
             )
-            fig_pie.update_traces(textposition="inside", textinfo="percent+label")
-            st.plotly_chart(fig_pie, use_container_width=True)
-            
-            # 4. 说明
-            with st.expander("📖 About These Properties"):
-                st.markdown("""
-                - **Molecular Weight**: Calculated from amino acid residue masses + H₂O
-                - **Net Charge**: Estimated at pH 7.0 using side-chain pKa values
-                - **Avg Hydrophobicity**: Kyte-Doolittle scale averaged over sequence
-                - **Isoelectric Point (pI)**: Approximate pH where net charge is zero
-                - **Radar Chart**: Normalized values for visual comparison (scaled to 0-1 range)
-                - For multi-peptide input, each peptide appears as a separate curve in the radar chart.
-                """)
 
-# --- 10.4 About Model ---
+# ================= Page 4: About model =================
 elif page == "📖 About Model":
-    st.title("📖 About PGD-Diff Model")
-    st.markdown("""
-    ### Model Overview
-    We propose **Prefix-Guided Dual-path Diffusion (PGD-Diff)**, a multimodal diffusion framework that integrates a dual-path encoder with conditional prefix tuning.
-    
-    **1. Dual-Path Sequence and Structure Encoders:**
-    For the sequence modality, we employ Transformer blocks with parallel global self-attention and local convolutions to simultaneously capture long-range residue dependencies and local motif information. For the structure modality, we design a hybrid encoder combining equivariant Graph Neural Networks (EGNN) with global Transformers.
-    
-    **2. Prefix-Guided Conditional Generation:**
-    Building upon a pre-trained multimodal diffusion model, we introduce cancer type as conditional information. A lightweight prefix-tuning module injects type embeddings into the sequence denoising process, enabling cancer-type-specific ACP generation.
-    """)
-    
-    st.subheader("Model Architecture")
-    image_path = PROJECT_ROOT / "images" / "Figure 1.tif"
-    try:
-        if image_path.exists():
-            st.image(str(image_path), caption="Architecture of the PGD-Diff Framework", width=800)
-        else:
-            st.warning(f"Image not found at: {image_path}")
-    except Exception as e:
-        st.error(f"Failed to load the image. Error: {e}")
+    st.title("📖 About PGD-Diff")
+    st.markdown(
+        """
+        ### Model Overview
+        **Prefix-Guided Dual-path Diffusion (PGD-Diff)** is a multimodal diffusion framework
+        that combines a dual-path encoder with conditional prefix tuning.
 
-# --- 10.5 Dataset Download ---
+        **1. Dual-Path Sequence and Structure Encoders**
+        - Sequence modality: Transformer blocks with parallel global self-attention and local
+          convolutions to capture long-range residue dependencies and local motif information.
+        - Structure modality: a hybrid encoder combining equivariant Graph Neural Networks
+          (EGNN) with global Transformers.
+
+        **2. Generation Modes in This App**
+        - **Broad-spectrum generation**: uses the frozen general generator
+          `weights/generators/PGD-Diff.ckpt` (200 diffusion timesteps).
+        - **Tissue-targeted generation**: keeps the general backbone frozen and injects
+          tissue-specific per-layer K/V prefixes plus a terminal residual MLP
+          (`weights/conditional/Prefix_MLP.pt`). Available tissues: Blood, Brain, Breast,
+          Cervix, Liver, Lung, Prostate, Skin.
+        """
+    )
+    image_path = PROJECT_ROOT / "images" / "Figure 1.tif"
+    if image_path.exists():
+        st.image(str(image_path), caption="Architecture of the PGD-Diff Framework", width=800)
+    else:
+        st.info("Architecture figure not bundled in this checkout (expected at images/Figure 1.tif).")
+
+# ================= Page 5: Dataset download =================
 elif page == "📥 Dataset Download":
     st.title("📥 Dataset Download")
-    st.write("Access high-quality datasets used for model training and validation, as well as generated peptide sequences from our model.")
-    
+    st.write("Download training sets, checkpoint manifests and curated candidate peptides.")
     st.markdown("---")
-    
-    # ========== 训练数据集 ==========
     st.subheader("📊 Training Datasets")
-    st.write("Balanced datasets of anticancer peptides (ACPs) and non-ACPs used for model training.")
-    
     col1, col2 = st.columns(2)
-    
-    with col1:
-        acp_path = PROJECT_ROOT / "data" / "source" / "fasta" / "ACP.fasta"
-        if acp_path.exists():
-            with open(acp_path, 'r') as f:
-                acp_data = f.read()
-            st.download_button(
-                label="📥 Download ACP Training Set (FASTA)",
-                data=acp_data,
-                file_name="ACP.fasta",
-                mime="text/plain",
-                key="acp_train"
-            )
-        else:
-            st.warning("ACP.fasta not found")
-    
-    with col2:
-        nonacp_path = PROJECT_ROOT / "data" / "source" / "fasta" / "nonACP.fasta"
-        if nonacp_path.exists():
-            with open(nonacp_path, 'r') as f:
-                nonacp_data = f.read()
-            st.download_button(
-                label="📥 Download non-ACP Training Set (FASTA)",
-                data=nonacp_data,
-                file_name="nonACP.fasta",
-                mime="text/plain",
-                key="nonacp_train"
-            )
-        else:
-            st.warning("nonACP.fasta not found")
-    
-    st.markdown("---")
-    
-    # ========== 通用生成数据集 ==========
-    st.subheader("🧬 General Generation Dataset")
-    st.write("10,000 peptides generated by the broad-spectrum generation model.")
-    
-    general_path = PROJECT_ROOT / "data" / "output" / "fasta" / "PGD_Diff_10000.fasta"
-    if general_path.exists():
-        with open(general_path, 'r') as f:
-            general_data = f.read()
-        st.download_button(
-            label="📥 Download General Generated Dataset (FASTA)",
-            data=general_data,
-            file_name="PGD_Diff_10000.fasta",
-            mime="text/plain",
-            key="general_gen"
-        )
-        seq_count = general_data.count('>')
-        st.caption(f"📊 Contains {seq_count} sequences")
-    else:
-        st.warning("PGD_Diff_10000.fasta not found")
-    
-    st.markdown("---")
-    
-    # ========== 条件生成数据集（按癌症类型） ==========
-    st.subheader("🎯 Cancer-Targeted Generation Datasets")
-    st.write("Peptides generated for nine specific cancer types using the conditional generation model.")
-    
-    cancer_files = [
-        ("Blood", "generated_blood_peptides.txt"),
-        ("Brain", "generated_brain_peptides.txt"),
-        ("Breast", "generated_breast_peptides.txt"),
-        ("Cervix", "generated_cervix_peptides.txt"),
-        ("Liver", "generated_liver_peptides.txt"),
-        ("Lung", "generated_lung_peptides.txt"),
-        ("Prostate", "generated_prostate_peptides.txt"),
-        ("Skin", "generated_skin_peptides.txt")
-    ]
-    
-    cols = st.columns(3)
-    
-    for idx, (cancer_name, file_name) in enumerate(cancer_files):
-        col_idx = idx % 3
-        with cols[col_idx]:
-            file_path = PROJECT_ROOT / "data" / "output" / "fasta" / file_name
-            if file_path.exists():
-                with open(file_path, 'r') as f:
-                    file_data = f.read()
-                seq_count = len([line for line in file_data.split('\n') if line.strip()])
-                st.download_button(
-                    label=f"📥 {cancer_name} Cancer",
-                    data=file_data,
-                    file_name=file_name,
-                    mime="text/plain",
-                    key=f"cond_{cancer_name.lower()}"
-                )
-                st.caption(f"📊 {seq_count} sequences")
+    for col, fname, label, key in [
+        (col1, "ACP.fasta", "📥 Download ACP Training Set (FASTA)", "dl_acp"),
+        (col2, "nonACP.fasta", "📥 Download non-ACP Training Set (FASTA)", "dl_nonacp"),
+    ]:
+        fpath = PROJECT_ROOT / "data" / "source" / "fasta" / fname
+        with col:
+            if fpath.exists():
+                st.download_button(label, data=fpath.read_text(encoding="utf-8"),
+                                   file_name=fname, mime="text/plain", key=key)
             else:
-                st.caption(f"⚠️ {cancer_name} data not found")
-    
-    st.markdown("---")
-    
-    # ========== 全部数据集下载（打包） ==========
-    st.subheader("📦 Download All Datasets")
-    st.write("Download all generated datasets as a single ZIP archive (if available).")
-    
-    zip_path = PROJECT_ROOT / "data" / "output" / "fasta" / "all_generated_datasets.zip"
-    if zip_path.exists():
-        with open(zip_path, 'rb') as f:
-            zip_data = f.read()
-        st.download_button(
-            label="📦 Download All Datasets (ZIP)",
-            data=zip_data,
-            file_name="all_generated_datasets.zip",
-            mime="application/zip",
-            key="all_zip"
-        )
-    else:
-        st.info("💡 Tip: You can download individual datasets from the sections above.")
-        st.caption("To create a ZIP package manually, compress all files in the `data/output/fasta/` directory.")
+                st.caption(f"⚠️ {fname} not found")
 
-# --- 10.6 Contact Us ---
+    st.markdown("---")
+    st.subheader("🎯 Tissue-Conditioned Candidate Sets")
+    st.write("Curated candidates generated by the Prefix + MLP model (one FASTA per tissue).")
+    candidate_dir = PROJECT_ROOT / "data" / "08_candidates" / "Prefix_MLP"
+    if candidate_dir.is_dir():
+        cols = st.columns(3)
+        files = sorted(candidate_dir.glob("*.fasta"))
+        for idx, fpath in enumerate(files):
+            with cols[idx % 3]:
+                data = fpath.read_text(encoding="utf-8")
+                count = data.count(">")
+                st.download_button(
+                    f"📥 {fpath.stem.capitalize()}",
+                    data=data,
+                    file_name=fpath.name,
+                    mime="text/plain",
+                    key=f"dl_cond_{fpath.stem}",
+                )
+                st.caption(f"{count} sequences")
+    else:
+        st.caption(f"⚠️ {candidate_dir} not found")
+
+    st.markdown("---")
+    st.subheader("📦 Reproducibility Manifest")
+    manifest = PROJECT_ROOT / "weights" / "reproducibility" / "manifest.csv"
+    if manifest.exists():
+        st.download_button(
+            "📥 Download checkpoint manifest (CSV)",
+            data=manifest.read_bytes(),
+            file_name="manifest.csv",
+            mime="text/csv",
+            key="dl_manifest",
+        )
+        st.dataframe(pd.read_csv(manifest), use_container_width=True)
+    else:
+        st.caption("⚠️ weights/reproducibility/manifest.csv not found")
+
+# ================= Page 6: Contact =================
 elif page == "📞 Contact Us":
     st.title("📞 Contact Us")
-    
-    st.markdown("""
-    **Contact the PGD-Diff team** to share suggestions for improving the platform, or to contribute newly reported anticancer peptide sequences for future database curation.
-    """)
-    
+    st.markdown(
+        "**Contact the PGD-Diff team** to share suggestions for improving the platform, "
+        "or to contribute newly reported anticancer peptide sequences for future curation."
+    )
     st.markdown("---")
-    
     col1, col2 = st.columns(2)
-    
     with col1:
         st.subheader("👨‍🏫 Principal Investigator")
-        
-        liang_pic = PROJECT_ROOT / "images" / "liangPic.png"
-        if liang_pic.exists():
-            st.image(str(liang_pic), width=150)
-        else:
-            st.warning("Photo not found")
-        
-        st.markdown("""
-        **Professor Guizhao Liang**  
-        College of Bioengineering, Chongqing University  
-        
-        **E-mail:** gzliang@cqu.edu.cn  
-        **Tel:** (86)23-65102507  
-        
-        **Address:**  
-        Room 519, College of Bioengineering, Chongqing University  
-        No.174 Shazhengjie, Shapingba, Chongqing, 400044, China
-        """)
-    
+        st.markdown(
+            """
+            **Professor Guizhao Liang**  
+            College of Bioengineering, Chongqing University  
+
+            **E-mail:** gzliang@cqu.edu.cn  
+            **Tel:** (86)23-65102507  
+
+            **Address:**  
+            Room 519, College of Bioengineering, Chongqing University  
+            No.174 Shazhengjie, Shapingba, Chongqing, 400044, China
+            """
+        )
     with col2:
         st.subheader("👨‍💻 Developer")
-        
-        xiao_pic = PROJECT_ROOT / "images" / "xiaoPic.jpg"
-        if xiao_pic.exists():
-            st.image(str(xiao_pic), width=150)
-        else:
-            st.warning("Photo not found")
-        
-        st.markdown("""
-        **Xiao Liang**  
-        Ph.D. Candidate, PGD-Diff Development  
-        
-        **E-mail:**  
-        20241901014@stu.cqu.edu.cn  
-        1187517465@qq.com  
-        
-        **Address:**  
-        Room 509, College of Bioengineering, Chongqing University  
-        No.174 Shazhengjie, Shapingba, Chongqing, 400044, China
-        """)
-    
+        st.markdown(
+            """
+            **Xiao Liang**  
+            Ph.D. Candidate, PGD-Diff Development  
+
+            **E-mail:**  
+            20241901014@stu.cqu.edu.cn  
+            1187517465@qq.com  
+
+            **Address:**  
+            Room 509, College of Bioengineering, Chongqing University  
+            No.174 Shazhengjie, Shapingba, Chongqing, 400044, China
+            """
+        )
     st.markdown("---")
-    st.markdown("""
-    *We welcome collaboration and feedback from the research community. If you have any questions or suggestions, please feel free to contact us.*
-    """)
+    st.markdown(
+        "*We welcome collaboration and feedback from the research community. "
+        "If you have any questions or suggestions, please feel free to contact us.*"
+    )

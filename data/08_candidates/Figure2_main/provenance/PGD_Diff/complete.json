@@ -1,0 +1,17 @@
+{
+  "completed": true,
+  "n": 10000,
+  "unique_zero": 9982,
+  "duplicate_fraction_zero": 0.0018000000000000238,
+  "mean_seconds_zero": 4.132739211885011,
+  "seconds_this_session": 41358.70386458699,
+  "new_sequences_this_session": 10000,
+  "zero_ESMC_calls_this_session": 1990002,
+  "checkpoint_sha256": "6fc79aac2501200fe3448822415952f5c1fddec0a2da4ccd07e605b04a3437a0",
+  "weights_unchanged": true,
+  "limits": [
+    "Sampling ablation under weights trained with ESMC; not a retrained ESMC-free model.",
+    "Full-reference timings are historical, not simultaneous matched-load benchmarks.",
+    "A small paired sample is exploratory; do not select sampler using test outcomes."
+  ]
+}

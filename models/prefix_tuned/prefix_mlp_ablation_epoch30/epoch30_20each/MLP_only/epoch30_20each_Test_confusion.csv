@@ -1,0 +1,9 @@
+,blood,brain,breast,cervix,liver,lung,prostate,skin
+blood,0,0,0,18,1,1,0,0
+brain,0,4,0,8,2,1,5,0
+breast,0,0,11,7,0,0,2,0
+cervix,0,0,0,19,1,0,0,0
+liver,0,1,0,1,18,0,0,0
+lung,0,1,0,13,2,2,2,0
+prostate,0,0,3,6,1,0,7,3
+skin,0,0,0,4,1,0,4,11

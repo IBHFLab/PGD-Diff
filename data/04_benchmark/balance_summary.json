@@ -1,0 +1,43 @@
+{
+  "method": "Random negative undersampling independently within existing splits; all ACPs retained; no reassignment between splits",
+  "seed_by_split": {
+    "train": 42,
+    "validation": 43,
+    "test": 44
+  },
+  "counts": {
+    "train": {
+      "ACP": 1657,
+      "nonACP": 1657,
+      "total": 3314,
+      "original_nonACP": 3371,
+      "unselected_nonACP": 1714
+    },
+    "validation": {
+      "ACP": 207,
+      "nonACP": 207,
+      "total": 414,
+      "original_nonACP": 421,
+      "unselected_nonACP": 214
+    },
+    "test": {
+      "ACP": 207,
+      "nonACP": 207,
+      "total": 414,
+      "original_nonACP": 421,
+      "unselected_nonACP": 214
+    }
+  },
+  "total_ACP": 2071,
+  "total_nonACP": 2071,
+  "source_manifest": "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\CDHIT_70_90_rebuildAI\\identity90AI\\verified_splitAIV2\\split_manifestAIV2.csv",
+  "source_sha256": "1858f1fa6d3b585d73336b975e697dc54f8f41d386f7daf1664985c55abf6656",
+  "similarity_control": "Subset of verified 90% identity / both-sequence 80% coverage split; inherits cross-split exclusion because sequences are removed only",
+  "caveats": [
+    "Negative sample diversity is reduced by undersampling.",
+    "This balances labels, not peptide lengths or other biological properties.",
+    "Unselected negatives are saved in the audit manifest; do not reintroduce them into a different split.",
+    "Full FASTAs are for inventory, not a new random split.",
+    "Previous trained checkpoints have not been retrained on this dataset."
+  ]
+}

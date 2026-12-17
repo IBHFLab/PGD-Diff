@@ -1,0 +1,40 @@
+================================================================
+Program: CD-HIT, V4.8.1, Nov 26 2026, 10:45:20
+Command:
+         D:\Issue\2024_2025\big article\design\Í¶¸å\Briefings in Bioinformatics\·µÐÞ\AI\CDHIT_toolsAI\cd-hitAI.exe
+         -i all_representativesAI.fasta -o
+         joint_groupingAI.fasta -c 0.9 -n 2 -l 4 -G 1 -aS 0.8
+         -aL 0.8 -g 1 -T 1 -M 4000 -d 0
+
+Started: Thu Nov 26 10:49:56 2026
+================================================================
+                            Output                              
+----------------------------------------------------------------
+Option -T is ignored: multi-threading with OpenMP is NOT enabled!
+Your word length is 2, using 5 may be faster!
+total seq: 6284
+longest and shortest : 50 and 5
+Total letters: 139062
+Sequences have been sorted
+
+Approximated minimal memory consumption:
+Sequence        : 1M
+Buffer          : 1 X 10M = 10M
+Table           : 1 X 0M = 0M
+Miscellaneous   : 0M
+Total           : 11M
+
+Table limit with the given memory limit:
+Max number of representatives: 4000000
+Max number of word counting entries: 498528050
+
+comparing sequences from          0  to       6284
+......
+     6284  finished       6225  clusters
+
+Approximated maximum memory consumption: 12M
+writing new database
+writing clustering information
+program completed !
+
+Total CPU time 0.12

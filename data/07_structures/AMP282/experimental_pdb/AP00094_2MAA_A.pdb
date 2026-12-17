@@ -1,0 +1,57 @@
+EXPDTA    SOLUTION NMR
+REMARK AMP source IDs AP00094,DRAMP01730; RCSB 2MAA; label_asym A; auth_asym A; model 1
+REMARK EXPERIMENT SOLUTION NMR; source coordinates unchanged; backbone-only export
+ATOM      1  N   PHE A   1       1.329   0.000   0.000  1.00  0.00           N
+ATOM      2  CA  PHE A   1       2.093   0.000  -1.242  1.00  0.00           C
+ATOM      3  C   PHE A   1       1.226  -0.447  -2.415  1.00  0.00           C
+ATOM      4  O   PHE A   1       0.080  -0.860  -2.232  1.00  0.00           O
+ATOM      5  N   LEU A   2       1.780  -0.361  -3.619  1.00  0.00           N
+ATOM      6  CA  LEU A   2       1.057  -0.756  -4.823  1.00  0.00           C
+ATOM      7  C   LEU A   2       1.643  -2.034  -5.415  1.00  0.00           C
+ATOM      8  O   LEU A   2       2.780  -2.065  -5.888  1.00  0.00           O
+ATOM      9  N   PRO A   3       0.850  -3.115  -5.392  1.00  0.00           N
+ATOM     10  CA  PRO A   3       1.267  -4.416  -5.925  1.00  0.00           C
+ATOM     11  C   PRO A   3       1.380  -4.410  -7.445  1.00  0.00           C
+ATOM     12  O   PRO A   3       1.713  -5.425  -8.057  1.00  0.00           O
+ATOM     13  N   LEU A   4       1.100  -3.261  -8.050  1.00  0.00           N
+ATOM     14  CA  LEU A   4       1.171  -3.122  -9.501  1.00  0.00           C
+ATOM     15  C   LEU A   4       2.540  -2.608  -9.933  1.00  0.00           C
+ATOM     16  O   LEU A   4       2.976  -2.847 -11.059  1.00  0.00           O
+ATOM     17  N   ILE A   5       3.213  -1.903  -9.030  1.00  0.00           N
+ATOM     18  CA  ILE A   5       4.535  -1.358  -9.317  1.00  0.00           C
+ATOM     19  C   ILE A   5       5.573  -2.469  -9.436  1.00  0.00           C
+ATOM     20  O   ILE A   5       6.480  -2.399 -10.264  1.00  0.00           O
+ATOM     21  N   GLY A   6       5.432  -3.495  -8.602  1.00  0.00           N
+ATOM     22  CA  GLY A   6       6.364  -4.607  -8.630  1.00  0.00           C
+ATOM     23  C   GLY A   6       6.039  -5.608  -9.721  1.00  0.00           C
+ATOM     24  O   GLY A   6       6.853  -6.476 -10.038  1.00  0.00           O
+ATOM     25  N   ARG A   7       4.847  -5.489 -10.295  1.00  0.00           N
+ATOM     26  CA  ARG A   7       4.415  -6.393 -11.354  1.00  0.00           C
+ATOM     27  C   ARG A   7       4.585  -5.745 -12.725  1.00  0.00           C
+ATOM     28  O   ARG A   7       4.874  -6.422 -13.712  1.00  0.00           O
+ATOM     29  N   VAL A   8       4.405  -4.429 -12.778  1.00  0.00           N
+ATOM     30  CA  VAL A   8       4.539  -3.689 -14.027  1.00  0.00           C
+ATOM     31  C   VAL A   8       5.805  -4.095 -14.773  1.00  0.00           C
+ATOM     32  O   VAL A   8       5.851  -4.063 -16.004  1.00  0.00           O
+ATOM     33  N   LEU A   9       6.831  -4.477 -14.021  1.00  0.00           N
+ATOM     34  CA  LEU A   9       8.100  -4.891 -14.611  1.00  0.00           C
+ATOM     35  C   LEU A   9       7.884  -5.977 -15.660  1.00  0.00           C
+ATOM     36  O   LEU A   9       8.482  -5.943 -16.736  1.00  0.00           O
+ATOM     37  N   SER A  10       7.024  -6.938 -15.340  1.00  0.00           N
+ATOM     38  CA  SER A  10       6.730  -8.036 -16.254  1.00  0.00           C
+ATOM     39  C   SER A  10       5.381  -7.828 -16.937  1.00  0.00           C
+ATOM     40  O   SER A  10       5.171  -8.265 -18.068  1.00  0.00           O
+ATOM     41  N   GLY A  11       4.469  -7.156 -16.241  1.00  0.00           N
+ATOM     42  CA  GLY A  11       3.152  -6.901 -16.794  1.00  0.00           C
+ATOM     43  C   GLY A  11       3.196  -5.970 -17.990  1.00  0.00           C
+ATOM     44  O   GLY A  11       2.307  -6.001 -18.841  1.00  0.00           O
+ATOM     45  N   ILE A  12       4.232  -5.140 -18.054  1.00  0.00           N
+ATOM     46  CA  ILE A  12       4.387  -4.197 -19.154  1.00  0.00           C
+ATOM     47  C   ILE A  12       4.992  -4.875 -20.379  1.00  0.00           C
+ATOM     48  O   ILE A  12       4.736  -4.473 -21.514  1.00  0.00           O
+ATOM     49  N   LEU A  13       5.795  -5.906 -20.141  1.00  0.00           N
+ATOM     50  CA  LEU A  13       6.436  -6.643 -21.225  1.00  0.00           C
+ATOM     51  C   LEU A  13       7.161  -5.694 -22.174  1.00  0.00           C
+ATOM     52  O   LEU A  13       7.864  -4.782 -21.738  1.00  0.00           O
+TER
+END

@@ -1,0 +1,38 @@
+{
+  "reference_run": "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\original_flow_epoch200AI\\run01\\PGD_Diff",
+  "changed_training_setting": {
+    "epochs": [
+      200,
+      150
+    ]
+  },
+  "input_files_sha256": {
+    "data/positive.fasta": "a823a2deee9e43b39644c0cb9c2468ab8f41e9d4ddd00fac3d909b72ada5123a",
+    "data/train_ACPAI.fasta": "a823a2deee9e43b39644c0cb9c2468ab8f41e9d4ddd00fac3d909b72ada5123a",
+    "data/train_nonACPAI.fasta": "83166afa562f7b467eca10d4e6de638f742dee726ea0f518e2f2470b7b4ec160",
+    "data/validation_ACPAI.fasta": "dcfe04e8741b6f9c42426c2512c21dac39ea78344ed092aad6b8080d91a51b99",
+    "data/validation_nonACPAI.fasta": "3d7a00beb588c04b6441e13a32d1fbaa2c0d76c7ba71ffb02591ca04434f4dd2",
+    "data/AMP_classifier_data/test.csv": "1d5f20382715b0a9a8dcee88b5983803cd4d735fc111cfbfd81c05786d1aa2c9",
+    "data/AMP_classifier_data/train.csv": "5c54872dbf9fb0e23ed480ac07276fa4502086bc1eaeb467bdd02f4456c90463",
+    "data/AMP_classifier_data/val.csv": "1d5f20382715b0a9a8dcee88b5983803cd4d735fc111cfbfd81c05786d1aa2c9",
+    "data/source/aaindex.csv": "17246e276b45006eb6c65dbc8bc0166609542c638dc3a858e5f9a6eca2973ae8",
+    "data/source/ACP_structure.pickle": "e6b4f75de65f6589efc66e60ed0aff0a2e063662c5b173d31da74c807997515f",
+    "data/source/nonACP_structure.pickle": "c2f20cdc3ca7476edf1b537eb87c8639e0822dce379003d4b7edcb93dd1d5145",
+    "data/source/fasta/ACP.fasta": "b457965a9908e98506ffce8322fe26cf7fbb1f867716b9d2cb14cf2443536e6e",
+    "data/source/fasta/nonACP.fasta": "a61140effac4ac3f0876f08cd5e7dc6167cac9d10348a139648f5c52db41819c",
+    "data_processing/data/ACPs_genericAI.json": "9a1eac1a30c22807a2c3a9809f8213cc313dfa112e8a3234907686a98a26958a",
+    "data_processing/data/train.txt": "f739357050895ac91162c7c458338ece45f7dc88e484295e32be1a2067a1f4cf"
+  },
+  "all_inputs_byte_identical": true,
+  "AB45_coordinates_used": false,
+  "epochs": 150,
+  "early_stopping": false,
+  "initialization": "Fresh native model; no trained checkpoint inherited",
+  "training_function": "Unmodified original_flow_commonAIV3.diffusion",
+  "training_script_sha256": "6e8f40459c80cd81ec2059e69fca720f71c1d7e83ac2db83b5389d279b56f541",
+  "ESMC": "Same online provider as reference run; no new disk-cache adapter",
+  "checkpoint_policy": "Native training-loss best plus last; use epoch150 last for fixed-budget comparison",
+  "periodic_checkpoint_interval": 10,
+  "training_seed": 2025,
+  "helper_adaptation": "Only waive unrelated multiples-of20 argument restriction for PGD_Diff; diffusion function AST identical to original."
+}

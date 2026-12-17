@@ -1,0 +1,38 @@
+{
+  "cohort": "deepacpred",
+  "counts": {
+    "train": {
+      "0": 272,
+      "1": 726
+    },
+    "validation": {
+      "0": 66,
+      "1": 144
+    },
+    "test": {
+      "0": 55,
+      "1": 160
+    }
+  },
+  "balancing": "DeepACPred: inverse-frequency loss weights from each fit training subset only; no resampling. final90 unchanged.",
+  "initialization": "Random supervised heads. Frozen unsupervised ProtBERT only. No old supervised weights/selectors/scalers.",
+  "iACP": "Local predict.ipynb CLS1024 + handcrafted2195. Dynamic LightGBM importance >1/>2. Two-modality within-sample attention repair. Single fixed train/validation split replaces notebook best-of-ten-CV; no claim of exact official reproduction.",
+  "iACP_training": {
+    "epochs": 300,
+    "batch": 100,
+    "patience": 10,
+    "min_delta": 0.0001,
+    "learning_rate": 0.0001
+  },
+  "ACP_DL": "Local prepare_train_data.py length>=7 policy, original ACP_DL.py five-fold + final full-training procedure, epochs50 batch64.",
+  "CNBT": "Exact local CNBT-ACPred.py model definitions/compile; epochs25 batch32; mean of three probabilities.",
+  "independence": "No exact overlap with all4142 current generator records. Remaining prior CD-HIT90 coverage80 hits: 13. Historical test has been inspected; not a pristine external confirmation set.",
+  "sources": {
+    "D:\\jupyter_code\\iACP-DFSRA-main\\iACP-DFSRA-main\\predict.ipynb": "beead110af8d880660e2e78240ed22bf45ef56b72ad89ec7d4780e670825c4af",
+    "D:\\jupyter_code\\iACP-DFSRA-main\\iACP-DFSRA-main\\encoding\\protbert-bfd.py": "315bd72bb04ff118bd872201436680d69a69be525e022cf76d617475dba491fe",
+    "D:\\jupyter_code\\ACP-DL-master\\ACP-DL-master\\ACP_DL.py": "ecc33b71d008bd62c37fd81040412b0ec52502b578b4a70de3f9dbfe15f674fe",
+    "D:\\jupyter_code\\ACP-DL-master\\ACP-DL-master\\prepare_train_data.py": "5b8b0bc20526de68d8f522c72dd3755f8719cd2b2d4a80b74f5d2fca33cff4a6",
+    "D:\\jupyter_code\\CNBT-ACPred-main\\CNBT-ACPred-main\\CNBT-ACPred.py": "5ee3525cccf95b5fff2fca7ed0528987d110f95dca0ae76aecfcd9471638a6ad"
+  },
+  "data_audit": "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\DeepACPred_exact_dedupAI\\auditAI.json"
+}

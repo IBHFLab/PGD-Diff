@@ -1,0 +1,19 @@
+--- D:\Issue\2024_2025\PGD-Diff\models\PGD_Diff.py
++++ D:\Issue\2024_2025\PGD-Diff_main\Figure2C_dual_ablation\seed2025\both\scripts\PGD_Diff_dual.py
+@@ -41,6 +41,7 @@
+             loss_weight=0.9,
+             # 新增：是否使用双路径结构编码器
+             use_dual_path_structure: bool = True,
++            use_dual_path_sequence: bool = True,
+             # 双路径编码器专属参数
+             global_hidden_dim: int = 128,
+             global_n_head: int = 4,
+@@ -120,7 +121,7 @@
+             input_dim=proj_dim,
+             output_dim=seq_n_hidden,
+             n_block=seq_n_blocks,
+-            use_dual_path=True,
++            use_dual_path=use_dual_path_sequence,
+             local_kernel_size=3
+         )
+         self.seq_ffn = SeqFFN(seq_n_hidden, seq_n_class)

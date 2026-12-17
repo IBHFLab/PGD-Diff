@@ -1,0 +1,56 @@
+{
+  "100": {
+    "file": "weightsAI/epoch100.ckpt",
+    "epoch_zero_based": 99,
+    "source_sha256": "32c2dd76f7401188bc1426550dfee6740ec8ba8867d35ee3111e7c91e74683ea",
+    "sha256": "266fc99f6924ebe46fc249d1b7375c904b0d5ee93741d2562d8b4263efa96566",
+    "bytes": 28378868,
+    "optimizer_states_removed": true,
+    "state_dict_unchanged": true
+  },
+  "110": {
+    "file": "weightsAI/epoch110.ckpt",
+    "epoch_zero_based": 109,
+    "source_sha256": "945030e2744f86465350faf587136275ea46d5e214dc1173bd87b772c4fd54a3",
+    "sha256": "6d22373d9100c011e958a3185de42a88425e1a8222eddcc0aa41e2863a80ca95",
+    "bytes": 28378868,
+    "optimizer_states_removed": true,
+    "state_dict_unchanged": true
+  },
+  "120": {
+    "file": "weightsAI/epoch120.ckpt",
+    "epoch_zero_based": 119,
+    "source_sha256": "57359434dd0a603fcaca9c59bdbadd41dde74c993c10771a03b6fe5fdad0c0db",
+    "sha256": "87806193df8cd5cc60bed72c2b4b0250aa2cb2537b3e347d115142ce128b4530",
+    "bytes": 28378868,
+    "optimizer_states_removed": true,
+    "state_dict_unchanged": true
+  },
+  "130": {
+    "file": "weightsAI/epoch130.ckpt",
+    "epoch_zero_based": 129,
+    "source_sha256": "ca3297be56885b7f36529be7047577082a6663a7139c38f2c1d9f798f2c9fc14",
+    "sha256": "05c13738e16c4d7f12210b2bc6f0244320c45f2f3e0a4e40c0316addc19a58ca",
+    "bytes": 28378868,
+    "optimizer_states_removed": true,
+    "state_dict_unchanged": true
+  },
+  "140": {
+    "file": "weightsAI/epoch140.ckpt",
+    "epoch_zero_based": 139,
+    "source_sha256": "c85af6f6fd64d212aad816154314b10f857bccf148871cc9c66cb4b1cb40fe3a",
+    "sha256": "13079f29be4956bb7d55ecc43dc179884df2b62322a5b2a990e96badb032a727",
+    "bytes": 28378868,
+    "optimizer_states_removed": true,
+    "state_dict_unchanged": true
+  },
+  "150": {
+    "file": "weightsAI/epoch150.ckpt",
+    "epoch_zero_based": 149,
+    "source_sha256": "709519b47a595ffeedef2aedf390784c1a553837e2068c137ff48f044c37145a",
+    "sha256": "8c4f960d8e88177a933853cddcd602fc8b42292c32cd403a8ea5a4e4a362a17b",
+    "bytes": 28378868,
+    "optimizer_states_removed": true,
+    "state_dict_unchanged": true
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "torch": "2.3.0+cu121",
+  "cuda_available": true,
+  "both_class_prompt_gradients": [
+    0.001594872446730733,
+    0.0018407960887998343
+  ],
+  "no_residue_truncation": true,
+  "max_residue_50_forward_pass": true,
+  "full_model_training_started": false
+}

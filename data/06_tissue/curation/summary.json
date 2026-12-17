@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "raw_records": 2886,
+  "original_unique": 958,
+  "after_centroid": 406,
+  "train_original": 333,
+  "test_original": 73,
+  "train_augmented_final": 1047,
+  "cross_checks": [
+    {
+      "iteration": 0,
+      "direction": "forward",
+      "matches": 0
+    },
+    {
+      "iteration": 0,
+      "direction": "reverse",
+      "matches": 0
+    }
+  ],
+  "test_exact_general_overlap": 51,
+  "centroid_fit_scope": "All958 original mother sequences before split; unique sequence-label weighted; eight target tissues; own centroid strictly nearest, retain closest85% of passing label memberships",
+  "split": "Inherited similarity groups of958 mothers; grouped approximate80:20 by selected tissue; no ESM2-based split search",
+  "augmentation": "Train only;3 conservative variants plus original;replace_prob0.15;seed2025;no second centroid filter",
+  "limitations": [
+    "Curated test contributes to centroid fitting/selection; not untouched generalization evidence.",
+    "Postfilter single label does not invalidate other original annotations.",
+    "Mutated sequences have inherited labels, no new activity validation.",
+    "Previous test split replaced for this exploratory experiment only; historical results preserved."
+  ],
+  "source_sha256": "efba7bf3be769a3be8df86504496a7f3281841a7082d193d3d580a2b3a158b4d"
+}

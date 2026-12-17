@@ -1,0 +1,46 @@
+{
+  "method": "Sequential exact population moments of each BN input, computed from TRAIN only in inference mode; upstream BN statistics updated before measuring downstream layers.",
+  "train_samples": 998,
+  "batch_size": 25,
+  "changes": [
+    {
+      "layer": "batch_normalization",
+      "activation_observations": 555886,
+      "old_variance_median": 0.404739648103714,
+      "new_variance_median": 1.2491277496077653e-05
+    },
+    {
+      "layer": "batch_normalization_1",
+      "activation_observations": 555886,
+      "old_variance_median": 0.4064880609512329,
+      "new_variance_median": 0.0028351928133581988
+    },
+    {
+      "layer": "batch_normalization_2",
+      "activation_observations": 555886,
+      "old_variance_median": 0.4470478296279907,
+      "new_variance_median": 0.049393171101667716
+    }
+  ],
+  "source_checkpoint": "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\evaluator_original_script_retrainingAI\\deepacpred\\exact_dedup_run01AI\\iACP\\bestAI.keras",
+  "source_checkpoint_sha256": "b074f8b5b8a81ab5874e0220011fd0d7be61a4b908842c56d7edf65291dee121",
+  "calibrated_checkpoint_sha256": "e6826f2dff3516f957cda9431161f749977c03bf9e45d9cbf018d9c7d9bd581d",
+  "non_BN_statistic_weights_unchanged": true,
+  "save_reload_max_abs_error": 0.0,
+  "batch_invariance_error": 0.0,
+  "threshold": 0.5,
+  "training_manifest_sha256": "d0d7d2fc71159c28b905f04a3200b9d7aaa683b2583f824f1be279a7b52de23e",
+  "preprocessing_sha256": {
+    "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\evaluator_original_script_retrainingAI\\deepacpred\\exact_dedup_run01AI\\iACP\\selected_featuresAI.npz": "66e7175627fab5ac40e90a426ed95c8ba3b0fb5b40df8d08a52eaa3216d19ab3",
+    "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\evaluator_original_script_retrainingAI\\deepacpred\\exact_dedup_run01AI\\iACP\\a_scalerAI.pkl": "781de3197e923642aea3d3fc1c196abeb2c743b099d573fbc47430dc71a8c8f7"
+  },
+  "feature_sha256": {
+    "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\evaluator_original_script_retrainingAI\\deepacpred\\exact_dedup_run01AI\\protbert_CLS_featuresAI.npy": "7965df7c544d613e489ba43732a1cdc8162a0f36215302108770e054b6092177",
+    "D:\\Issue\\2024_2025\\big article\\design\\投稿\\Briefings in Bioinformatics\\返修\\AI\\evaluator_original_script_retrainingAI\\deepacpred\\exact_dedup_run01AI\\hand_featuresAI.npy": "f632782598f6771db72a1d21833e3c77e7993b47c1772f4275ab7636c6378c58"
+  },
+  "limits": [
+    "An explicit modification of the local evaluator, not the unchanged published implementation.",
+    "Motivated by previously inspected diagnostics; historical heldout metrics are diagnostic, not untouched external confirmation.",
+    "Calibration does not resolve remaining high-similarity overlap or establish biological activity."
+  ]
+}

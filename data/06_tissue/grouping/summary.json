@@ -1,0 +1,70 @@
+{
+  "completed": true,
+  "allow_general_overlap": true,
+  "raw_records": 2886,
+  "eligible_target8_mothers": 958,
+  "groups": 448,
+  "train_mothers": 766,
+  "test_mothers": 192,
+  "train_final_unique": 1184,
+  "test_exact_overlap_general": 131,
+  "scope": "Mother groups before augmentation; test general-exposure status explicitly audited; NOT automatically independent of pretraining.",
+  "limits": [
+    "80:20 approximate and constrained by indivisible groups and test exposure constraints.",
+    "No validation set or model training yet; test must not be used for selecting filter/architecture.",
+    "Only training cohort fitted centroids/scaler; original test labels preserved.",
+    "Training stage reuse of general sequences is reported, not eliminated."
+  ],
+  "cross_checks": [
+    {
+      "round": 0,
+      "direction": "forward",
+      "cumulative_new_edges": 10
+    },
+    {
+      "round": 0,
+      "direction": "reverse",
+      "cumulative_new_edges": 20
+    },
+    {
+      "round": 1,
+      "direction": "forward",
+      "cumulative_new_edges": 15
+    },
+    {
+      "round": 1,
+      "direction": "reverse",
+      "cumulative_new_edges": 36
+    },
+    {
+      "round": 2,
+      "direction": "forward",
+      "cumulative_new_edges": 30
+    },
+    {
+      "round": 2,
+      "direction": "reverse",
+      "cumulative_new_edges": 56
+    },
+    {
+      "round": 3,
+      "direction": "forward",
+      "cumulative_new_edges": 0
+    },
+    {
+      "round": 3,
+      "direction": "reverse",
+      "cumulative_new_edges": 1
+    },
+    {
+      "round": 4,
+      "direction": "forward",
+      "cumulative_new_edges": 0
+    },
+    {
+      "round": 4,
+      "direction": "reverse",
+      "cumulative_new_edges": 0
+    }
+  ]
+}

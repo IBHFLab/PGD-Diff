@@ -1,0 +1,20 @@
+[
+  {
+    "model": "MLP_only",
+    "batch": "epoch30_20each",
+    "n": 160,
+    "Training_correct": 88,
+    "Training_agreement": 0.55,
+    "Test_correct": 72,
+    "Test_agreement": 0.45
+  },
+  {
+    "model": "Prefix_MLP",
+    "batch": "epoch30_20each",
+    "n": 160,
+    "Training_correct": 89,
+    "Training_agreement": 0.55625,
+    "Test_correct": 74,
+    "Test_agreement": 0.4625
+  }
+]

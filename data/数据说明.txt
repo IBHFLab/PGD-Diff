@@ -1,0 +1,10 @@
+01_sources		筛选前的原始数据
+02_clean			合并、清洗、去重及冲突处理
+03_CDHIT90		CD-HIT 筛选和相似性分组
+04_benchmark	最终通用模型数据及训练、验证、测试划分
+05_evaluator		三个预测器重训练所用数据
+06_tissue		组织原始数据、质心筛选、母序列分组及增强数据
+07_structures	CancerPPD2、ESMFold、RCSB及相关结构验证数据
+08_candidates	各生成模型、消融实验及组织条件候选序列
+09_analysis		结果分析所需的中间数据
+scripts			数据处理脚本

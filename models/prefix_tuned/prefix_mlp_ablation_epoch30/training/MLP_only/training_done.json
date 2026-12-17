@@ -1,0 +1,6 @@
+{
+  "initial_val_NLL": 2.8732216358184814,
+  "best_val_NLL": 2.6870290279388427,
+  "best_epoch": 29,
+  "epochs_completed": 44
+}

@@ -1,0 +1,30 @@
+{
+  "model": "PGD_Diff",
+  "epochs": 200,
+  "batch_size_native": 32,
+  "seed": 2025,
+  "n": 1000,
+  "max_length": 50,
+  "split_seed": 42,
+  "train_ACP": 1657,
+  "train_nonACP": 1657,
+  "original_model_root": "D:\\Issue\\2024_2025\\PGD-Diff",
+  "original_neural_losses": true,
+  "initialization": "fresh; only author unsupervised pretrained backbone permitted",
+  "early_stopping": false,
+  "PGD_esmc_policy": "online",
+  "esmc_json": null,
+  "toxin": 0,
+  "CDHIT_threshold": 0.6,
+  "adaptations": [
+    "frozen seed42 train/validation data and isolated outputs",
+    "native batch32; paired diffusion batches contain32 positive+32negative; not equal FLOPs",
+    "generator neural stages200 epochs; original model learning rates and optimizers retained",
+    "max output length50 and WAE padded input52; explicit length-range adaptation",
+    "MPO activity and WAE lung classifiers retrained for generic ACP, validation field replaces old test field",
+    "Windows CD-HIT executable replacement; WAE legacy Biopython matrix import compatibility",
+    "MPO optional toxin off by default because assets absent; enabling requires original assets",
+    "PGD online ESMC is an explicitly declared input-provider adaptation; original get_loss/denoise_seq_sample remain",
+    "no batched-attention replacement, repaired losses, new posterior, feature normalization or coordinate augmentation"
+  ]
+}

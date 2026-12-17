@@ -1,0 +1,29 @@
+EXPDTA    SOLUTION NMR
+REMARK AMP source IDs DRAMP03820; RCSB 1SKI; label_asym A; auth_asym A; model 1
+REMARK EXPERIMENT SOLUTION NMR; source coordinates unchanged; backbone-only export
+ATOM      1  N   ARG A   1       1.041  -2.361   1.205  1.00  0.00           N
+ATOM      2  CA  ARG A   1       2.229  -2.457   2.055  1.00  0.00           C
+ATOM      3  C   ARG A   1       2.583  -1.128   2.743  1.00  0.00           C
+ATOM      4  O   ARG A   1       2.418  -1.016   3.958  1.00  0.00           O
+ATOM      5  N   ARG A   2       3.052  -0.136   1.968  1.00  0.00           N
+ATOM      6  CA  ARG A   2       3.534   1.165   2.457  1.00  0.00           C
+ATOM      7  C   ARG A   2       2.967   2.333   1.622  1.00  0.00           C
+ATOM      8  O   ARG A   2       3.597   3.382   1.480  1.00  0.00           O
+ATOM      9  N   TYR A   3       1.789   2.110   1.034  1.00  0.00           N
+ATOM     10  CA  TYR A   3       1.113   2.903   0.019  1.00  0.00           C
+ATOM     11  C   TYR A   3      -0.391   2.582   0.071  1.00  0.00           C
+ATOM     12  O   TYR A   3      -0.821   1.730   0.849  1.00  0.00           O
+ATOM     13  N   TYR A   4      -1.150   3.287  -0.783  1.00  0.00           N
+ATOM     14  CA  TYR A   4      -2.617   3.319  -0.920  1.00  0.00           C
+ATOM     15  C   TYR A   4      -3.399   2.469   0.109  1.00  0.00           C
+ATOM     16  O   TYR A   4      -3.708   2.962   1.193  1.00  0.00           O
+ATOM     17  N   ARG A   5      -3.682   1.198  -0.226  1.00  0.00           N
+ATOM     18  CA  ARG A   5      -4.361   0.202   0.608  1.00  0.00           C
+ATOM     19  C   ARG A   5      -3.602  -1.142   0.567  1.00  0.00           C
+ATOM     20  O   ARG A   5      -4.190  -2.213   0.414  1.00  0.00           O
+ATOM     21  N   PHE A   6      -2.270  -1.063   0.670  1.00  0.00           N
+ATOM     22  CA  PHE A   6      -1.313  -2.149   0.543  1.00  0.00           C
+ATOM     23  C   PHE A   6      -0.173  -1.920   1.558  1.00  0.00           C
+ATOM     24  O   PHE A   6      -0.410  -1.404   2.651  1.00  0.00           O
+TER
+END

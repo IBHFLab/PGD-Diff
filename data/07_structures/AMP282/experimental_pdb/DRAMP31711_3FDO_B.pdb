@@ -1,0 +1,53 @@
+EXPDTA    X-RAY DIFFRACTION
+REMARK AMP source IDs DRAMP31711,DRAMP31712,DRAMP35129,DRAMP35130; RCSB 3FDO; label_asym B; auth_asym B; model 1
+REMARK EXPERIMENT X-RAY DIFFRACTION; source coordinates unchanged; backbone-only export
+ATOM      1  N   LEU A   1     -23.572   9.829  -5.720  1.00  0.00           N
+ATOM      2  CA  LEU A   1     -24.438   9.697  -6.919  1.00  0.00           C
+ATOM      3  C   LEU A   1     -23.619   9.715  -8.181  1.00  0.00           C
+ATOM      4  O   LEU A   1     -24.121   9.373  -9.247  1.00  0.00           O
+ATOM      5  N   THR A   2     -22.377  10.168  -8.071  1.00  0.00           N
+ATOM      6  CA  THR A   2     -21.483  10.194  -9.210  1.00  0.00           C
+ATOM      7  C   THR A   2     -20.462   9.072  -9.067  1.00  0.00           C
+ATOM      8  O   THR A   2     -20.151   8.617  -7.949  1.00  0.00           O
+ATOM      9  N   PHE A   3     -19.920   8.631 -10.190  1.00  0.00           N
+ATOM     10  CA  PHE A   3     -18.887   7.612 -10.156  1.00  0.00           C
+ATOM     11  C   PHE A   3     -17.746   8.040  -9.236  1.00  0.00           C
+ATOM     12  O   PHE A   3     -17.275   7.252  -8.401  1.00  0.00           O
+ATOM     13  N   GLU A   4     -17.300   9.285  -9.386  1.00  0.00           N
+ATOM     14  CA  GLU A   4     -16.229   9.831  -8.540  1.00  0.00           C
+ATOM     15  C   GLU A   4     -16.537   9.703  -7.034  1.00  0.00           C
+ATOM     16  O   GLU A   4     -15.675   9.326  -6.223  1.00  0.00           O
+ATOM     17  N   HIS A   5     -17.775  10.004  -6.651  1.00  0.00           N
+ATOM     18  CA  HIS A   5     -18.178   9.890  -5.255  1.00  0.00           C
+ATOM     19  C   HIS A   5     -17.986   8.461  -4.727  1.00  0.00           C
+ATOM     20  O   HIS A   5     -17.467   8.244  -3.633  1.00  0.00           O
+ATOM     21  N   TYR A   6     -18.420   7.481  -5.496  1.00  0.00           N
+ATOM     22  CA  TYR A   6     -18.310   6.094  -5.057  1.00  0.00           C
+ATOM     23  C   TYR A   6     -16.856   5.611  -5.108  1.00  0.00           C
+ATOM     24  O   TYR A   6     -16.374   4.964  -4.179  1.00  0.00           O
+ATOM     25  N   TRP A   7     -16.156   5.936  -6.186  1.00  0.00           N
+ATOM     26  CA  TRP A   7     -14.779   5.472  -6.380  1.00  0.00           C
+ATOM     27  C   TRP A   7     -13.829   5.994  -5.303  1.00  0.00           C
+ATOM     28  O   TRP A   7     -12.944   5.260  -4.850  1.00  0.00           O
+ATOM     29  N   ALA A   8     -14.012   7.254  -4.888  1.00  0.00           N
+ATOM     30  CA  ALA A   8     -13.149   7.844  -3.861  1.00  0.00           C
+ATOM     31  C   ALA A   8     -13.188   7.058  -2.566  1.00  0.00           C
+ATOM     32  O   ALA A   8     -12.214   7.076  -1.817  1.00  0.00           O
+ATOM     33  N   GLN A   9     -14.301   6.379  -2.288  1.00  0.00           N
+ATOM     34  CA  GLN A   9     -14.452   5.642  -1.033  1.00  0.00           C
+ATOM     35  C   GLN A   9     -13.563   4.412  -0.948  1.00  0.00           C
+ATOM     36  O   GLN A   9     -13.424   3.810   0.130  1.00  0.00           O
+ATOM     37  N   LEU A  10     -12.943   4.039  -2.064  1.00  0.00           N
+ATOM     38  CA  LEU A  10     -12.110   2.849  -2.077  1.00  0.00           C
+ATOM     39  C   LEU A  10     -10.671   3.072  -1.602  1.00  0.00           C
+ATOM     40  O   LEU A  10      -9.956   2.108  -1.430  1.00  0.00           O
+ATOM     41  N   THR A  11     -10.260   4.321  -1.401  1.00  0.00           N
+ATOM     42  CA  THR A  11      -8.936   4.642  -0.887  1.00  0.00           C
+ATOM     43  C   THR A  11      -8.991   5.440   0.378  1.00  0.00           C
+ATOM     44  O   THR A  11      -9.777   6.417   0.433  1.00  0.00           O
+ATOM     45  N   SER A  12      -7.977   5.301   1.196  1.00  0.00           N
+ATOM     46  CA  SER A  12      -7.759   6.268   2.291  1.00  0.00           C
+ATOM     47  C   SER A  12      -6.916   7.418   1.722  1.00  0.00           C
+ATOM     48  O   SER A  12      -6.109   7.138   0.812  1.00  0.00           O
+TER
+END

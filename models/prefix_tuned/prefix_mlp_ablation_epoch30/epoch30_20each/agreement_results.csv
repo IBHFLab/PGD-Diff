@@ -1,0 +1,3 @@
+model,batch,n,Training_correct,Training_agreement,Test_correct,Test_agreement
+MLP_only,epoch30_20each,160,88,0.55,72,0.45
+Prefix_MLP,epoch30_20each,160,89,0.55625,74,0.4625

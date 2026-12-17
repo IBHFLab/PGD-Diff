@@ -1,0 +1,24 @@
+{
+  "loss": 2.151047945022583,
+  "prefix_gradients": {
+    "transformer.blocks.0.prefix_k": 4.84490314534014e-09,
+    "transformer.blocks.0.prefix_v": 1.6603390662339734e-08,
+    "transformer.blocks.1.prefix_k": 1.0014508333711092e-08,
+    "transformer.blocks.1.prefix_v": 3.657467573248141e-08,
+    "transformer.blocks.2.prefix_k": 2.7393873835990235e-08,
+    "transformer.blocks.2.prefix_v": 5.5462077597212556e-08,
+    "transformer.blocks.3.prefix_k": 8.147386409973478e-08,
+    "transformer.blocks.3.prefix_v": 1.4322461083793314e-07,
+    "transformer.blocks.4.prefix_k": 3.52947722603858e-07,
+    "transformer.blocks.4.prefix_v": 4.979441428076825e-07,
+    "transformer.blocks.5.prefix_k": 6.141946869320236e-06,
+    "transformer.blocks.5.prefix_v": 1.8909111076936824e-06,
+    "transformer.blocks.6.prefix_k": 5.4793781600892544e-05,
+    "transformer.blocks.6.prefix_v": 2.7711523671314353e-06,
+    "transformer.blocks.7.prefix_k": 1.8639017071109265e-05,
+    "transformer.blocks.7.prefix_v": 3.572331115719862e-05
+  },
+  "max_logits_difference_prefix_on_off": 0.07899914681911469,
+  "MLP_gradient_nonzero": true,
+  "frozen_backbone_gradient_absent": true
+}

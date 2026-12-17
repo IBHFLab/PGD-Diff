@@ -1,0 +1,12 @@
+{
+  "stage": "prompt",
+  "n": 10000,
+  "sample_seed": 2026,
+  "checkpoint_sha256": "a6b8dc775415440eafb8ea0f93882a014834f76ca7b20e386a10ef702d796f67",
+  "temperature": 1.0,
+  "top_k": 0,
+  "top_p": 1.0,
+  "max_residues": 50,
+  "filtering": "None. Duplicates, early special-token stops and sequences shorter than 5 are retained and flagged.",
+  "device": "cuda:0"
+}
