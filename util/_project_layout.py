@@ -33,7 +33,6 @@ SCRIPT_PATHS = {'Figure2C_evaluate_Figure2C_dual_ablation.py': 'script/Figure2C/
  'run_MPOGAN_original.py': 'models/baselines/MPOGAN/run_MPOGAN_original.py',
  'run_PGD_Diff.py': 'train/run_PGD_Diff.py',
  'run_PGD_Diff_original.py': 'train/run_PGD_Diff.py',
- 'run_PGD_Diff_seed2025_epoch150.py': 'ablation/checkpoint_sensitivity/run_PGD_Diff_seed2025_epoch150.py',
  'run_PGD_seed2027_best_sample.py': 'script/other_analysis/historical/run_PGD_seed2027_best_sample.py',
  'run_WAE_PSO_original.py': 'models/baselines/WAE_PSO/run_WAE_PSO_original.py',
  'run_no_contrastive_same_arch.py': 'ablation/run_no_contrastive_same_arch.py',
@@ -44,7 +43,6 @@ SCRIPT_PATHS = {'Figure2C_evaluate_Figure2C_dual_ablation.py': 'script/Figure2C/
  'run_single_modality_sampling_server1.py': 'ablation/run_single_modality_sampling_server1.py',
  'run_structure_AB45.py': 'ablation/run_structure_AB45.py',
  'run_structure_AB45_base.py': 'ablation/run_structure_AB45_base.py',
- 'sample_seed2025_periodic.py': 'ablation/checkpoint_sensitivity/sample_seed2025_periodic.py',
  'script/FigureS4_S5/FigureS4_S5_structure_evidence_common.py': 'ablation/FigureS4_S5_structure_evidence_common.py',
  'train_AMP_GPT.py': 'models/baselines/AMP_Designer/train_AMP_GPT.py',
  'train_prompt_contrast.py': 'models/baselines/AMP_Designer/train_prompt_contrast.py'}
@@ -64,7 +62,7 @@ def configure():
     # Root first, helpers next; snapshot callers may subsequently prepend native sources.
     folders = [ROOT, ROOT/'util/runtime', ROOT/'ablation',
                ROOT/'models/baselines/AMP_Designer', ROOT/'models/baselines/MMCD',
-               ROOT/'models/prefix_tuned', ROOT/'ablation/checkpoint_sensitivity', ROOT/'train', ROOT/'data/scripts']
+               ROOT/'models/prefix_tuned', ROOT/'train', ROOT/'data/scripts']
     for folder in reversed(folders):
         value = str(folder)
         if value not in sys.path: sys.path.insert(0, value)
