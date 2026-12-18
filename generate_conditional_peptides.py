@@ -195,11 +195,12 @@ def make_logits(model, head, device):
 
 
 def sample_batch(logits, model, tissue_ids, length, seed, device, prior):
-    """采样 batch 个共享长度的序列；返回每个样本的序列与采样 seed。"""
+    """采样 batch 个共享长度的序列；每个样本使用独立的初始噪声与逆 CDF 随机数流。"""
     batch_size = len(tissue_ids)
     g = torch.Generator().manual_seed(int(seed))
-    uniforms = torch.rand((model.num_timestep, int(length)), generator=g).to(device)
-    z = (prior.cumsum(-1)[None, :] < uniforms[0, :, None]).sum(-1).clamp(max=19).repeat(batch_size)
+    # 每个样本独立的 (num_timestep, length) 均匀随机数，避免同一 batch 内序列完全相同。
+    uniforms = torch.rand((batch_size, model.num_timestep, int(length)), generator=g).to(device)
+    z = (prior.cumsum(-1)[None, None, :] < uniforms[:, 0, :, None]).sum(-1).clamp(max=19)
     with torch.inference_mode():
         for t in range(model.num_timestep - 1, 0, -1):
             seqs = [index_to_fasta(v) for v in z.view(batch_size, int(length))]
@@ -209,7 +210,7 @@ def sample_batch(logits, model, tissue_ids, length, seed, device, prior):
                 torch.full((batch_size,), t, device=device, dtype=torch.long),
                 batch).double()
             post = post / post.sum(-1, keepdim=True)
-            z = (post.cumsum(-1) < uniforms[model.num_timestep - t].repeat(batch_size)[:, None]).sum(-1).clamp(max=19)
+            z = (post.cumsum(-1) < uniforms[:, model.num_timestep - t, :].reshape(-1, 1)).sum(-1).clamp(max=19).long()
     return [index_to_fasta(v) for v in z.view(batch_size, int(length))]
 
 
